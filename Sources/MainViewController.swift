@@ -194,7 +194,7 @@ final class MainViewController: UIViewController {
             sendBtn.widthAnchor.constraint(equalToConstant: 58),
             sendBtn.heightAnchor.constraint(equalToConstant: 36),
 
-            floatSettingsBtn.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
+            floatSettingsBtn.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 46),
             floatSettingsBtn.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -10),
             floatSettingsBtn.widthAnchor.constraint(equalToConstant: 34),
             floatSettingsBtn.heightAnchor.constraint(equalToConstant: 34),
@@ -382,6 +382,27 @@ final class MainViewController: UIViewController {
 
     @objc private func openSettings() {
         let sheet = UIAlertController(title: "ZOOT 投屏设置 (120Hz)", message: "当前地址：\(serverBase)", preferredStyle: .actionSheet)
+        sheet.addAction(UIAlertAction(title: "切换电脑窗口（酒馆1 / 2）", style: .default) { _ in
+            self.openWindowPicker()
+        })
+        sheet.addAction(UIAlertAction(title: "模式：防 HDR 过曝（窗口直采）", style: .default) { _ in
+            self.postAPI("/api/config", body: ["mode": "window"])
+        })
+        sheet.addAction(UIAlertAction(title: "模式：120Hz 极速（DXGI）", style: .default) { _ in
+            self.postAPI("/api/config", body: ["mode": "screen", "target_fps": 120])
+        })
+        sheet.addAction(UIAlertAction(title: "画质：原画最高清 (Q92 · 无缩放)", style: .default) { _ in
+            self.postAPI("/api/config", body: ["quality": 92, "full_res": true])
+        })
+        sheet.addAction(UIAlertAction(title: "画质：极速低延迟 (Q76 · 120Hz)", style: .default) { _ in
+            self.postAPI("/api/config", body: ["quality": 76, "full_res": false])
+        })
+        sheet.addAction(UIAlertAction(title: "帧率：120 FPS (DXGI)", style: .default) { _ in
+            self.postAPI("/api/config", body: ["target_fps": 120])
+        })
+        sheet.addAction(UIAlertAction(title: "帧率：60 FPS", style: .default) { _ in
+            self.postAPI("/api/config", body: ["target_fps": 60])
+        })
         sheet.addAction(UIAlertAction(title: "修改电脑 IP 地址", style: .default) { _ in
             let ipAlert = UIAlertController(title: "电脑端投屏地址", message: nil, preferredStyle: .alert)
             ipAlert.addTextField { tf in tf.text = self.serverBase }
@@ -394,12 +415,6 @@ final class MainViewController: UIViewController {
             })
             self.present(ipAlert, animated: true)
         })
-        sheet.addAction(UIAlertAction(title: "帧率：120 FPS (DXGI)", style: .default) { _ in
-            self.postAPI("/api/config", body: ["target_fps": 120])
-        })
-        sheet.addAction(UIAlertAction(title: "帧率：60 FPS", style: .default) { _ in
-            self.postAPI("/api/config", body: ["target_fps": 60])
-        })
         sheet.addAction(UIAlertAction(title: "重连画面", style: .default) { _ in
             self.streamClient.connect(baseURLString: self.serverBase)
         })
@@ -409,6 +424,32 @@ final class MainViewController: UIViewController {
             pop.sourceRect = floatSettingsBtn.bounds
         }
         present(sheet, animated: true)
+    }
+
+    private func openWindowPicker() {
+        getAPI("/api/windows") { [weak self] obj in
+            guard let self = self,
+                  let wins = obj["windows"] as? [[String: Any]] else { return }
+            let curHwnd = (obj["current"] as? [String: Any])?["hwnd"] as? Int ?? 0
+            DispatchQueue.main.async {
+                let picker = UIAlertController(title: "选择投屏窗口", message: "开多个酒馆窗口可在此自由切换", preferredStyle: .actionSheet)
+                for (idx, w) in wins.prefix(12).enumerated() {
+                    let hwnd = w["hwnd"] as? Int ?? 0
+                    let title = (w["title"] as? String ?? "窗口").prefix(28)
+                    let mark = (hwnd == curHwnd) ? "✓ " : ""
+                    let label = "\(mark)[\(idx + 1)] \(title)"
+                    picker.addAction(UIAlertAction(title: label, style: .default) { _ in
+                        self.postAPI("/api/select", body: ["hwnd": hwnd])
+                    })
+                }
+                picker.addAction(UIAlertAction(title: "取消", style: .cancel))
+                if let pop = picker.popoverPresentationController {
+                    pop.sourceView = self.floatSettingsBtn
+                    pop.sourceRect = self.floatSettingsBtn.bounds
+                }
+                self.present(picker, animated: true)
+            }
+        }
     }
 
     private func postAPI(_ path: String, body: [String: Any]) {

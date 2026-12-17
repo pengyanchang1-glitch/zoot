@@ -1,0 +1,44 @@
+name: Build ZOOTCast Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned .app
+        run: |
+          xcodebuild \
+            -project ZOOTCast.xcodeproj \
+            -scheme ZOOTCast \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package ZOOTCast.ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/ZOOTCast.app Payload/
+          zip -r ZOOTCast.ipa Payload
+
+      - name: Upload ZOOTCast.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZOOTCast-IPA
+          path: ZOOTCast.ipa

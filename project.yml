@@ -1,0 +1,22 @@
+name: ZOOTCast
+options:
+  bundleIdPrefix: com.zoot
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  ZOOTCast:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zoot.cast
+        PRODUCT_NAME: ZOOTCast
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_FILE: Sources/Info.plist
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"

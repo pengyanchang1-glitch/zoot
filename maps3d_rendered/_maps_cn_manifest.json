@@ -1,0 +1,834 @@
+{
+  "hub_count": 23,
+  "stage_count": 45,
+  "stage_with_scene": 9,
+  "hubs": [
+    {
+      "id": "sixth",
+      "name": "六分街",
+      "full": "六分街 · Random Play 录像店",
+      "zh": "六分街",
+      "en": "SIXTH STREET",
+      "keywords": [
+        "六分街"
+      ],
+      "map3d": "maps3d_rendered/sixth_street.png",
+      "scene": "local_scenes/sixth.jpg",
+      "badge": "local_icons/Map02_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Night.png"
+    },
+    {
+      "id": "rp",
+      "name": "录像店",
+      "full": "Random Play 录像店（室内 3D 平面）",
+      "zh": "录像店",
+      "en": "RANDOM PLAY",
+      "keywords": [
+        "录像店",
+        "Random Play 录像店（室内 3D 平面）"
+      ],
+      "map3d": "maps3d_rendered/random_play.png",
+      "scene": "local_scenes/rp.jpg",
+      "badge": "local_icons/Map04_Pic.png",
+      "banner": "local_icons/IconRandom.png"
+    },
+    {
+      "id": "lumina",
+      "name": "光映广场",
+      "full": "光映广场 · 引力电影院",
+      "zh": "光映广场",
+      "en": "LUMINA SQUARE",
+      "keywords": [
+        "光映广场"
+      ],
+      "map3d": "maps3d_rendered/lumina_square.png",
+      "scene": "local_scenes/lumina.jpg",
+      "badge": "local_icons/Map05_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Evening.png"
+    },
+    {
+      "id": "failume",
+      "name": "澄辉坪",
+      "full": "卫非地 · 澄辉坪 / 随便观",
+      "zh": "澄辉坪",
+      "en": "FAILUME HEIGHTS",
+      "keywords": [
+        "澄辉坪",
+        "卫非地"
+      ],
+      "map3d": "maps3d_rendered/failume_heights.png",
+      "scene": "local_scenes/failume.jpg",
+      "badge": "local_icons/Map16_Pic.png",
+      "banner": "local_icons/banner_zenkov.png"
+    },
+    {
+      "id": "port",
+      "name": "厄匹斯港",
+      "full": "厄匹斯港 · 旧工厂码头",
+      "zh": "厄匹斯港",
+      "en": "ELPS PORT",
+      "keywords": [
+        "厄匹斯港"
+      ],
+      "map3d": "maps3d_rendered/port_factory.png",
+      "scene": "local_scenes/port.jpg",
+      "badge": "local_icons/Map13_Pic.png",
+      "banner": "local_icons/banner_airship.png"
+    },
+    {
+      "id": "brant",
+      "name": "黑雁工地",
+      "full": "黑雁工地旧址 · 白祇重工",
+      "zh": "黑雁工地",
+      "en": "CONSTRUCTION SITE",
+      "keywords": [
+        "黑雁工地",
+        "黑雁工地旧址"
+      ],
+      "map3d": "maps3d_rendered/construction_site.png",
+      "scene": "local_scenes/brant.jpg",
+      "badge": "local_icons/Map01_Pic.png",
+      "banner": "local_icons/banner_datacenter.png"
+    },
+    {
+      "id": "beach",
+      "name": "绮梦海滨",
+      "full": "绮梦度假村 · 海滨栈道",
+      "zh": "绮梦度假村",
+      "en": "FANTASY RESORT",
+      "keywords": [
+        "绮梦海滨",
+        "绮梦度假村"
+      ],
+      "map3d": "maps3d_rendered/beach.png",
+      "scene": "local_scenes/beach.jpg",
+      "badge": "local_icons/Map18_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Evening.png"
+    },
+    {
+      "id": "rosc",
+      "name": "罗斯凯利法",
+      "full": "罗斯凯利法 · 天空都市",
+      "zh": "罗斯凯利法",
+      "en": "ROSCAELIFER",
+      "keywords": [
+        "罗斯凯利法"
+      ],
+      "map3d": "maps3d_rendered/roscaelifer.png",
+      "scene": "local_scenes/rosc.jpg",
+      "badge": "local_icons/Map28_Pic.png",
+      "banner": "local_icons/banner_airship.png"
+    },
+    {
+      "id": "outer",
+      "name": "野火镇",
+      "full": "外环 · 野火镇 / 火狱公路",
+      "zh": "野火镇",
+      "en": "BLAZEWOOD",
+      "keywords": [
+        "野火镇",
+        "外环"
+      ],
+      "map3d": "maps3d_rendered/outer_ring.png",
+      "scene": "local_scenes/outer.jpg",
+      "badge": "local_icons/Map10_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Evening.png"
+    },
+    {
+      "id": "reverb",
+      "name": "热望角",
+      "full": "热望角 · 地下音乐现场",
+      "zh": "热望角",
+      "en": "REVERB ARENA",
+      "keywords": [
+        "热望角"
+      ],
+      "map3d": "maps3d_rendered/reverb_arena.png",
+      "scene": "local_scenes/reverb.jpg",
+      "badge": "local_icons/Map14_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Night.png"
+    },
+    {
+      "id": "hand",
+      "name": "H.A.N.D.",
+      "full": "H.A.N.D. 总部 · 对空六课",
+      "zh": "H.A.N.D.",
+      "en": "H.A.N.D. HQ",
+      "keywords": [
+        "H.A.N.D.",
+        "H.A.N.D. 总部"
+      ],
+      "map3d": "maps3d_rendered/hand_hq.png",
+      "scene": "local_scenes/hand.jpg",
+      "badge": "local_icons/Map12_Pic.png",
+      "banner": "local_icons/banner_datacenter.png"
+    },
+    {
+      "id": "hia",
+      "name": "HIA俱乐部",
+      "full": "HIA 俱乐部 · VR 模拟训练场",
+      "zh": "HIA 俱乐部",
+      "en": "HIA CLUB",
+      "keywords": [
+        "HIA俱乐部",
+        "HIA 俱乐部"
+      ],
+      "map3d": "maps3d_rendered/hia_club.png",
+      "scene": "local_scenes/hia.jpg",
+      "badge": "local_icons/Map08_Pic.png",
+      "banner": "local_icons/banner_datacenter.png"
+    },
+    {
+      "id": "neps",
+      "name": "治安局",
+      "full": "新艾利都治安局 · N.E.P.S.",
+      "zh": "治安局",
+      "en": "N.E.P.S.",
+      "keywords": [
+        "治安局",
+        "新艾利都治安局"
+      ],
+      "map3d": "maps3d_rendered/neps_hq.png",
+      "scene": "local_scenes/neps.jpg",
+      "badge": "local_icons/Map09_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Evening.png"
+    },
+    {
+      "id": "subway",
+      "name": "地铁站",
+      "full": "新艾利都地铁 · 快轨枢纽",
+      "zh": "地铁枢纽",
+      "en": "METRO STATION",
+      "keywords": [
+        "地铁站",
+        "地铁枢纽",
+        "新艾利都地铁"
+      ],
+      "map3d": "maps3d_rendered/subway.png",
+      "scene": "local_scenes/subway.jpg",
+      "badge": "local_icons/Map07_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Night.png"
+    },
+    {
+      "id": "airship",
+      "name": "QISD港",
+      "full": "QISD 空天货运港 · 飞艇平台",
+      "zh": "QISD港",
+      "en": "AIRSHIP PORT",
+      "keywords": [
+        "QISD港",
+        "QISD 空天货运港"
+      ],
+      "map3d": "maps3d_rendered/airship_port.png",
+      "scene": "local_scenes/airship.jpg",
+      "badge": "local_icons/Map28_Pic.png",
+      "banner": "local_icons/banner_airship.png"
+    },
+    {
+      "id": "starloop",
+      "name": "星环塔",
+      "full": "星环塔 · 演出穹顶",
+      "zh": "星环塔",
+      "en": "STARLOOP TOWER",
+      "keywords": [
+        "星环塔"
+      ],
+      "map3d": "maps3d_rendered/starloop.png",
+      "scene": "local_scenes/starloop.jpg",
+      "badge": "local_icons/Map15_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Night.png"
+    },
+    {
+      "id": "scott",
+      "name": "斯科特哨站",
+      "full": "斯科特哨站 · 零号空洞前哨",
+      "zh": "斯科特哨站",
+      "en": "SCOTT OUTPOST",
+      "keywords": [
+        "斯科特哨站"
+      ],
+      "map3d": "maps3d_rendered/scott_outpost.png",
+      "scene": "local_scenes/scott.jpg",
+      "badge": "local_icons/Map06_Pic.png",
+      "banner": "local_icons/banner_datacenter.png"
+    },
+    {
+      "id": "booa",
+      "name": "布亚斯特",
+      "full": "布亚斯特城区 · 邦布乐园",
+      "zh": "布亚斯特",
+      "en": "BOOASTRUM",
+      "keywords": [
+        "布亚斯特",
+        "布亚斯特城区"
+      ],
+      "map3d": "maps3d_rendered/booastrum.png",
+      "scene": "local_scenes/booa.jpg",
+      "badge": "local_icons/Map22_Pic.png",
+      "banner": "local_icons/banner_zenkov.png"
+    },
+    {
+      "id": "hoff",
+      "name": "六课办公室",
+      "full": "H.A.N.D. 对空六课办公室",
+      "zh": "六课办公室",
+      "en": "HSOS6 OFFICE",
+      "keywords": [
+        "六课办公室",
+        "H.A.N.D. 对空六课办公室"
+      ],
+      "map3d": "maps3d_rendered/hand_office.png",
+      "scene": "local_scenes/hoff.jpg",
+      "badge": "local_icons/Map12_Pic.png",
+      "banner": "local_icons/banner_datacenter.png"
+    },
+    {
+      "id": "sunb",
+      "name": "挽昼密室",
+      "full": "罗斯凯利法 · 挽昼辉金密室",
+      "zh": "挽昼密室",
+      "en": "SUNBRINGER ROOM",
+      "keywords": [
+        "挽昼密室",
+        "罗斯凯利法"
+      ],
+      "map3d": "maps3d_rendered/sunbringer_room.png",
+      "scene": "local_scenes/sunb.jpg",
+      "badge": "local_icons/Map28_Pic.png",
+      "banner": "local_icons/banner_airship.png"
+    },
+    {
+      "id": "banq",
+      "name": "澄辉宴会厅",
+      "full": "卫非地 · 澄辉坪宴会厅",
+      "zh": "宴会厅",
+      "en": "BANQUET HALL",
+      "keywords": [
+        "澄辉宴会厅",
+        "宴会厅",
+        "卫非地"
+      ],
+      "map3d": "maps3d_rendered/whitfield_banquet.png",
+      "scene": "local_scenes/banq.jpg",
+      "badge": "local_icons/Map16_Pic.png",
+      "banner": "local_icons/banner_zenkov.png"
+    },
+    {
+      "id": "bbbase",
+      "name": "邦布机甲",
+      "full": "邦布机甲基地 · White Base",
+      "zh": "机甲基地",
+      "en": "WHITE BASE",
+      "keywords": [
+        "邦布机甲",
+        "机甲基地",
+        "邦布机甲基地"
+      ],
+      "map3d": "maps3d_rendered/bangboo_whitebase.png",
+      "scene": "local_scenes/bbbase.jpg",
+      "badge": "local_icons/Map22_Pic.png",
+      "banner": "local_icons/banner_datacenter.png"
+    },
+    {
+      "id": "skysite",
+      "name": "芭莱大楼",
+      "full": "芭莱大厦前 · 摩天楼据点",
+      "zh": "芭莱大厦",
+      "en": "BALLET TWINS",
+      "keywords": [
+        "芭莱大楼",
+        "芭莱大厦",
+        "芭莱大厦前"
+      ],
+      "map3d": "maps3d_rendered/skyscraper_site.png",
+      "scene": "local_scenes/skysite.jpg",
+      "badge": "local_icons/Map03_Pic.png",
+      "banner": "local_icons/MainCityStreet01_Night.png"
+    }
+  ],
+  "stages": [
+    {
+      "file": "stage_abandonedmine_1_1.png",
+      "zh": "废弃矿井 · 1-1",
+      "keywords": [
+        "废弃矿井",
+        "旧矿井",
+        "矿道"
+      ],
+      "map3d": "maps3d_rendered/stage_abandonedmine_1_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_datacenter_mainhall.png",
+      "zh": "数据中心 · 主大厅",
+      "keywords": [
+        "数据中心",
+        "主大厅",
+        "机房大厅"
+      ],
+      "map3d": "maps3d_rendered/stage_datacenter_mainhall.png",
+      "scene": "local_scenes/stage_datacenter_mainhall.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_datacenter_maintower.png",
+      "zh": "数据中心 · 主塔",
+      "keywords": [
+        "数据中心主塔",
+        "主塔"
+      ],
+      "map3d": "maps3d_rendered/stage_datacenter_maintower.png",
+      "scene": "local_scenes/stage_datacenter_maintower.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_exploration_1_1.png",
+      "zh": "空洞勘探区 · 1-1",
+      "keywords": [
+        "空洞勘探",
+        "勘探区"
+      ],
+      "map3d": "maps3d_rendered/stage_exploration_1_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_forbiddenarea_1_1.png",
+      "zh": "禁区空洞 · 1-1",
+      "keywords": [
+        "禁区",
+        "封锁区"
+      ],
+      "map3d": "maps3d_rendered/stage_forbiddenarea_1_1.png",
+      "scene": "local_scenes/stage_forbiddenarea_1_1.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_hiddenreef.png",
+      "zh": "隐礁海岸 · 礁石区",
+      "keywords": [
+        "隐礁",
+        "暗礁",
+        "礁石海岸"
+      ],
+      "map3d": "maps3d_rendered/stage_hiddenreef.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_hivelord_part1.png",
+      "zh": "巢穴领主 · 外围区",
+      "keywords": [
+        "巢穴",
+        "巢主外围"
+      ],
+      "map3d": "maps3d_rendered/stage_hivelord_part1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_hivelord_part2.png",
+      "zh": "巢穴领主 · 核心区",
+      "keywords": [
+        "巢主核心",
+        "巢穴核心"
+      ],
+      "map3d": "maps3d_rendered/stage_hivelord_part2.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_offshore_energycenter.png",
+      "zh": "近海能源中心",
+      "keywords": [
+        "海上能源",
+        "能源中心",
+        "近海能源"
+      ],
+      "map3d": "maps3d_rendered/stage_offshore_energycenter.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_pursenas_1_1.png",
+      "zh": "普赛纳斯遗迹 · 1-1",
+      "keywords": [
+        "普赛纳斯1-1",
+        "遗迹1-1"
+      ],
+      "map3d": "maps3d_rendered/stage_pursenas_1_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_pursenas_1_2.png",
+      "zh": "普赛纳斯遗迹 · 1-2",
+      "keywords": [
+        "普赛纳斯1-2",
+        "遗迹1-2"
+      ],
+      "map3d": "maps3d_rendered/stage_pursenas_1_2.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_pursenas_1_3.png",
+      "zh": "普赛纳斯遗迹 · 1-3",
+      "keywords": [
+        "普赛纳斯1-3",
+        "遗迹1-3"
+      ],
+      "map3d": "maps3d_rendered/stage_pursenas_1_3.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_pursenas_1_4.png",
+      "zh": "普赛纳斯遗迹 · 1-4",
+      "keywords": [
+        "普赛纳斯1-4",
+        "遗迹1-4"
+      ],
+      "map3d": "maps3d_rendered/stage_pursenas_1_4.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_roscaeliferhollow.png",
+      "zh": "罗斯凯利法 · 伴生空洞",
+      "keywords": [
+        "罗斯凯利法空洞",
+        "天空岛空洞"
+      ],
+      "map3d": "maps3d_rendered/stage_roscaeliferhollow.png",
+      "scene": "local_scenes/stage_roscaeliferhollow.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_story_monsterfantasy_1.png",
+      "zh": "怪奇幻境 · 章节 1",
+      "keywords": [
+        "怪奇幻境1",
+        "怪物幻想1"
+      ],
+      "map3d": "maps3d_rendered/stage_story_monsterfantasy_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_story_monsterfantasy_2.png",
+      "zh": "怪奇幻境 · 章节 2",
+      "keywords": [
+        "怪奇幻境2",
+        "怪物幻想2"
+      ],
+      "map3d": "maps3d_rendered/stage_story_monsterfantasy_2.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_1_1.png",
+      "zh": "郊区废墟 · 1-1",
+      "keywords": [
+        "郊区1-1",
+        "郊外废墟"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_1_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_1_2.png",
+      "zh": "郊区废墟 · 1-2",
+      "keywords": [
+        "郊区1-2"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_1_2.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_1_3.png",
+      "zh": "郊区废墟 · 1-3",
+      "keywords": [
+        "郊区1-3"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_1_3.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_1_4.png",
+      "zh": "郊区废墟 · 1-4",
+      "keywords": [
+        "郊区1-4"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_1_4.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_1_5.png",
+      "zh": "郊区废墟 · 1-5",
+      "keywords": [
+        "郊区1-5"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_1_5.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_1_6.png",
+      "zh": "郊区废墟 · 1-6",
+      "keywords": [
+        "郊区1-6"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_1_6.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_2_1.png",
+      "zh": "郊区废墟 · 2-1",
+      "keywords": [
+        "郊区2-1"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_2_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_2_2.png",
+      "zh": "郊区废墟 · 2-2",
+      "keywords": [
+        "郊区2-2"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_2_2.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_2_3.png",
+      "zh": "郊区废墟 · 2-3",
+      "keywords": [
+        "郊区2-3"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_2_3.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_3_1.png",
+      "zh": "郊区废墟 · 3-1",
+      "keywords": [
+        "郊区3-1"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_3_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_3_2.png",
+      "zh": "郊区废墟 · 3-2",
+      "keywords": [
+        "郊区3-2"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_3_2.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_suburbs_3_3.png",
+      "zh": "郊区废墟 · 3-3",
+      "keywords": [
+        "郊区3-3"
+      ],
+      "map3d": "maps3d_rendered/stage_suburbs_3_3.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_tops_lab.png",
+      "zh": "TOPS · 秘密实验室",
+      "keywords": [
+        "TOPS实验室",
+        "秘密实验室"
+      ],
+      "map3d": "maps3d_rendered/stage_tops_lab.png",
+      "scene": "local_scenes/stage_tops_lab.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_tops_prison.png",
+      "zh": "TOPS · 拘留设施",
+      "keywords": [
+        "TOPS监狱",
+        "拘留设施"
+      ],
+      "map3d": "maps3d_rendered/stage_tops_prison.png",
+      "scene": "local_scenes/stage_tops_prison.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_underground_bangboo.png",
+      "zh": "地下邦布工厂",
+      "keywords": [
+        "邦布工厂",
+        "地下工厂"
+      ],
+      "map3d": "maps3d_rendered/stage_underground_bangboo.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_volcanicmine_1_1.png",
+      "zh": "火山矿坑 · 1-1",
+      "keywords": [
+        "火山矿坑",
+        "辉瓷矿区1-1"
+      ],
+      "map3d": "maps3d_rendered/stage_volcanicmine_1_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_volcanicmine_1_2_down.png",
+      "zh": "火山矿坑 · 1-2 下层",
+      "keywords": [
+        "火山矿坑下层"
+      ],
+      "map3d": "maps3d_rendered/stage_volcanicmine_1_2_down.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_volcanicmine_1_2_up.png",
+      "zh": "火山矿坑 · 1-2 上层",
+      "keywords": [
+        "火山矿坑上层"
+      ],
+      "map3d": "maps3d_rendered/stage_volcanicmine_1_2_up.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_volcanicmine_1_3_01.png",
+      "zh": "火山矿坑 · 1-3 区 1",
+      "keywords": [
+        "火山矿坑1-3-1"
+      ],
+      "map3d": "maps3d_rendered/stage_volcanicmine_1_3_01.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_volcanicmine_1_3_02.png",
+      "zh": "火山矿坑 · 1-3 区 2",
+      "keywords": [
+        "火山矿坑1-3-2"
+      ],
+      "map3d": "maps3d_rendered/stage_volcanicmine_1_3_02.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_volcanicmine_1_3_03.png",
+      "zh": "火山矿坑 · 1-3 区 3",
+      "keywords": [
+        "火山矿坑1-3-3"
+      ],
+      "map3d": "maps3d_rendered/stage_volcanicmine_1_3_03.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_whitfield_1_1.png",
+      "zh": "卫非地 · 伴生空洞 1-1",
+      "keywords": [
+        "卫非地空洞",
+        "澄辉坪空洞"
+      ],
+      "map3d": "maps3d_rendered/stage_whitfield_1_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_wilderness_1_1.png",
+      "zh": "外环荒野 · 1-1",
+      "keywords": [
+        "外环荒野1-1",
+        "荒野1-1"
+      ],
+      "map3d": "maps3d_rendered/stage_wilderness_1_1.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_wilderness_1_2.png",
+      "zh": "外环荒野 · 1-2",
+      "keywords": [
+        "外环荒野1-2",
+        "荒野1-2"
+      ],
+      "map3d": "maps3d_rendered/stage_wilderness_1_2.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_wilderness_1_3.png",
+      "zh": "外环荒野 · 1-3",
+      "keywords": [
+        "外环荒野1-3",
+        "荒野1-3"
+      ],
+      "map3d": "maps3d_rendered/stage_wilderness_1_3.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_zenkov1_1.png",
+      "zh": "泽科夫工业区 · 1-1",
+      "keywords": [
+        "泽科夫1-1",
+        "工业区1-1"
+      ],
+      "map3d": "maps3d_rendered/stage_zenkov1_1.png",
+      "scene": "local_scenes/stage_zenkov1_1.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_zenkov1_2.png",
+      "zh": "泽科夫工业区 · 1-2",
+      "keywords": [
+        "泽科夫1-2",
+        "工业区1-2"
+      ],
+      "map3d": "maps3d_rendered/stage_zenkov1_2.png",
+      "scene": "local_scenes/stage_zenkov1_2.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_zenkov1_3.png",
+      "zh": "泽科夫工业区 · 1-3",
+      "keywords": [
+        "泽科夫1-3",
+        "工业区1-3"
+      ],
+      "map3d": "maps3d_rendered/stage_zenkov1_3.png",
+      "scene": "local_scenes/stage_zenkov1_3.jpg",
+      "badge": "local_icons/Map24_Pic.png"
+    },
+    {
+      "file": "stage_zenkovsanctuary.png",
+      "zh": "泽科夫圣所",
+      "keywords": [
+        "泽科夫圣所",
+        "圣所"
+      ],
+      "map3d": "maps3d_rendered/stage_zenkovsanctuary.png",
+      "scene": null,
+      "badge": "local_icons/Map24_Pic.png"
+    }
+  ]
+}

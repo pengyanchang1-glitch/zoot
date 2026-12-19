@@ -1,0 +1,258 @@
+{
+  "sixth": {
+    "file": "local_scenes/sixth.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/0/09/Area_Sixth_Street.png",
+    "size": [
+      1200,
+      675
+    ]
+  },
+  "lumina": {
+    "file": "local_scenes/lumina.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a4/Area_Lumina_Square.png",
+    "size": [
+      800,
+      384
+    ]
+  },
+  "failume": {
+    "file": "local_scenes/failume.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/d/d0/Area_Failume_Heights.png",
+    "size": [
+      1200,
+      675
+    ]
+  },
+  "brant": {
+    "file": "local_scenes/brant.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/f/fd/Area_Brant_Street_Construction_Site.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "beach": {
+    "file": "local_scenes/beach.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/c/cb/Area_Fantasy_Resort.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "rosc": {
+    "file": "local_scenes/rosc.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/95/Roscaelifer.png",
+    "size": [
+      1200,
+      505
+    ]
+  },
+  "outer": {
+    "file": "local_scenes/outer.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/a/a9/Area_Blazewood.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "reverb": {
+    "file": "local_scenes/reverb.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/1/1e/Area_Reverb_Arena.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "hand": {
+    "file": "local_scenes/hand.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/2/21/Area_HAND_Headquarters.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "hia": {
+    "file": "local_scenes/hia.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/ef/Area_HIA_Club.png",
+    "size": [
+      800,
+      510
+    ]
+  },
+  "neps": {
+    "file": "local_scenes/neps.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/e/e2/Area_Public_Security_Office.png",
+    "size": [
+      800,
+      510
+    ]
+  },
+  "subway": {
+    "file": "local_scenes/subway.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/7/79/Area_Sixth_Street_Station.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "starloop": {
+    "file": "local_scenes/starloop.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/5/56/Area_Starloop.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "scott": {
+    "file": "local_scenes/scott.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/3/35/Area_Scott_Outpost.png",
+    "size": [
+      1000,
+      480
+    ]
+  },
+  "booa": {
+    "file": "local_scenes/booa.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/6/61/Area_Booastrum_District.png",
+    "size": [
+      1200,
+      675
+    ]
+  },
+  "skysite": {
+    "file": "local_scenes/skysite.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/4/4c/Area_Ballet_Twins_Road.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "rp": {
+    "file": "local_scenes/rp.jpg",
+    "source": "c14\\Texture2D\\Galgame_Street_Cam01_01.png",
+    "size": [
+      1200,
+      376
+    ]
+  },
+  "airship": {
+    "file": "local_scenes/airship.jpg",
+    "source": "c06\\Texture2D\\AirshipPort_MapBanner02.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "sunb": {
+    "file": "local_scenes/sunb.jpg",
+    "source": "c07\\Texture2D\\SunbringerRoom_Mapbanner01.png",
+    "size": [
+      1200,
+      534
+    ]
+  },
+  "banq": {
+    "file": "local_scenes/banq.jpg",
+    "source": "c06\\Texture2D\\Zenkov_MapBanner02.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "bbbase": {
+    "file": "local_scenes/bbbase.jpg",
+    "source": "c06\\Texture2D\\HACMecha_MapBanner01.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "hoff": {
+    "file": "local_scenes/hoff.jpg",
+    "source": "c06\\Texture2D\\DataCenterMainTower_MapBanner02.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "port": {
+    "file": "local_scenes/port.jpg",
+    "source": "https://static.wikia.nocookie.net/zenless-zone-zero/images/9/97/Port_Elpis_Overview.png",
+    "size": [
+      1200,
+      765
+    ]
+  },
+  "stage_datacenter_mainhall": {
+    "file": "local_scenes/stage_datacenter_mainhall.jpg",
+    "source": "c06\\Texture2D\\DataCenterMainTower_MapBanner03.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_datacenter_maintower": {
+    "file": "local_scenes/stage_datacenter_maintower.jpg",
+    "source": "c06\\Texture2D\\DataCenterMainTower_MapBanner02.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_tops_lab": {
+    "file": "local_scenes/stage_tops_lab.jpg",
+    "source": "c06\\Texture2D\\DataCenterMainTower_MapBanner06.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_tops_prison": {
+    "file": "local_scenes/stage_tops_prison.jpg",
+    "source": "c06\\Texture2D\\DataCenterMainTower_MapBanner05.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_forbiddenarea_1_1": {
+    "file": "local_scenes/stage_forbiddenarea_1_1.jpg",
+    "source": "c06\\Texture2D\\DataCenterMainTower_MapBanner04.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_roscaeliferhollow": {
+    "file": "local_scenes/stage_roscaeliferhollow.jpg",
+    "source": "c06\\Texture2D\\AirshipPort_MapBanner03.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_zenkov1_1": {
+    "file": "local_scenes/stage_zenkov1_1.jpg",
+    "source": "c06\\Texture2D\\Zenkov_MapBanner04.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_zenkov1_2": {
+    "file": "local_scenes/stage_zenkov1_2.jpg",
+    "source": "c06\\Texture2D\\Zenkov_MapBanner02.png",
+    "size": [
+      556,
+      248
+    ]
+  },
+  "stage_zenkov1_3": {
+    "file": "local_scenes/stage_zenkov1_3.jpg",
+    "source": "c06\\Texture2D\\Zenkov_MapBanner03.png",
+    "size": [
+      556,
+      248
+    ]
+  }
+}

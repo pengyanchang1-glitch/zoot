@@ -450,6 +450,19 @@
 .custom-tb-shell .custom-dos-skin-form:has(.custom-dos-sk-r1:checked) .custom-dos-sk-img1 { display:block!important }
 .custom-tb-shell .custom-stage-pills label.custom-sk-pill { cursor:pointer;user-select:none;flex:1;text-align:center;padding:5px 10px;border-radius:999px;border:1px solid rgba(223,192,123,.42);background:rgba(16,24,42,.88);color:#dcd4c2;font-size:11.5px;font-weight:800 }
 .custom-tb-shell .custom-stage-pills label.custom-sk-pill:has(.custom-dos-sk-rad:checked) { background:var(--gold-hi)!important;color:#0b101d!important;border-color:#fff!important }
+.custom-tb-shell .custom-ln-cm-form { margin:0;padding:0 }
+.custom-tb-shell .custom-ln-cm-rad { display:none!important }
+.custom-tb-shell .custom-ln-cm-lbl { cursor:pointer;display:block }
+.custom-tb-shell .custom-ln-cm-modal { display:none;position:fixed;inset:0;z-index:99999;background:rgba(8,10,16,.82);align-items:center;justify-content:center;padding:20px }
+.custom-tb-shell .custom-ln-cm-form:has(.custom-ln-cm-r1:checked) .custom-ln-cm-m1, .custom-tb-shell .custom-ln-cm-form:has(.custom-ln-cm-r2:checked) .custom-ln-cm-m2, .custom-tb-shell .custom-ln-cm-form:has(.custom-ln-cm-r3:checked) .custom-ln-cm-m3 { display:flex!important }
+.custom-tb-shell .custom-ln-cm-card { width:min(960px,94vw);max-height:90vh;overflow:auto;background:#f5eedc;border:2px solid #2b241c;border-radius:10px;padding:12px 14px;color:#1d1914;box-shadow:0 20px 60px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:10px }
+.custom-tb-shell .custom-ln-cm-top { display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #c9bc9d;padding-bottom:8px;font-weight:900;font-size:14px }
+.custom-tb-shell .custom-ln-cm-close { cursor:pointer;background:#262019;color:#f5eedc;border:1px solid #262019;border-radius:5px;padding:4px 12px;font-size:12px;font-weight:800 }
+.custom-tb-shell .custom-ln-cm-img { width:100%;max-height:68vh;object-fit:contain;background:#fff;border:1px solid #2b241c;border-radius:4px;display:block }
+.custom-tb-shell .custom-ln-cm-foot { display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:#5c4e38 }
+.custom-tb-shell .custom-ln-cm-nav { display:flex;gap:8px }
+.custom-tb-shell .custom-ln-cm-nbtn { cursor:pointer;background:#fff8e8;color:#1d1914;border:1.5px solid #2b241c;border-radius:5px;padding:4px 12px;font-size:12px;font-weight:800 }
+.custom-tb-shell .custom-ln-cm-nbtn:hover { background:#262019;color:#f5eedc }
 .custom-tb-shell .custom-map-flip-chk { display:none!important }
 .custom-tb-shell .custom-map-glass .custom-map-img-scene { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .32s ease;z-index:1 }
 .custom-tb-shell .custom-map-glass .custom-map-img-cal { position:relative;z-index:0;width:100%;height:100%;object-fit:cover;transition:opacity .32s ease }

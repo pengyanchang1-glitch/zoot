@@ -1,0 +1,627 @@
+{
+  "version": "3.0",
+  "note": "狸狸日报扩充图池：含迁入剧情CG、立绘拼合特刊、活动实拍、报社原创与四格漫画",
+  "items": [
+    {
+      "category": "limao_original",
+      "world": "express",
+      "tags": [
+        "头版",
+        "列车"
+      ],
+      "caption": "列车泊港头版实拍",
+      "file": "local_hsr/limao_post_express.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1069264
+    },
+    {
+      "category": "limao_original",
+      "world": "paradise",
+      "tags": [
+        "灰狸",
+        "热点"
+      ],
+      "caption": "灰毛狸面具街头热潮",
+      "file": "local_hsr/limao_post_raccoon.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1027085
+    },
+    {
+      "category": "limao_original",
+      "world": "penacony",
+      "tags": [
+        "知更鸟",
+        "演出"
+      ],
+      "caption": "谐乐巡演特派镜头",
+      "file": "local_hsr/limao_post_robin.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1218373
+    },
+    {
+      "category": "limao_original",
+      "world": "paradise",
+      "tags": [
+        "花火",
+        "演播厅"
+      ],
+      "caption": "演播厅可疑按钮现场",
+      "file": "local_hsr/limao_post_sparkle.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1503149
+    },
+    {
+      "category": "limao_original",
+      "world": "amphoreus",
+      "tags": [
+        "摄影",
+        "金树"
+      ],
+      "caption": "《星海浮岛与琥珀金树》头赏",
+      "file": "local_hsr/limao_news_goldtree.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1330991
+    },
+    {
+      "category": "limao_original",
+      "world": "express",
+      "tags": [
+        "周边",
+        "Q版"
+      ],
+      "caption": "列车小动物木雕立牌",
+      "file": "local_hsr/limao_news_mascot_crew.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1050343
+    },
+    {
+      "category": "limao_original",
+      "world": "paradise",
+      "tags": [
+        "机甲",
+        "漫展"
+      ],
+      "caption": "二相乐园粉黑重装机甲巡演",
+      "file": "local_hsr/limao_news_mecha.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1558649
+    },
+    {
+      "category": "limao_original",
+      "world": "luofu",
+      "tags": [
+        "记者",
+        "编辑部"
+      ],
+      "caption": "紫镜阿狸广角镜试拍",
+      "file": "local_hsr/limao_news_reporter.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1078866
+    },
+    {
+      "category": "limao_original",
+      "world": "luofu",
+      "tags": [
+        "美食",
+        "探店"
+      ],
+      "caption": "星槎海冷饮窗实探",
+      "file": "local_hsr/limao_news_teashop.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 834852
+    },
+    {
+      "category": "limao_original",
+      "world": "luofu",
+      "tags": [
+        "快闪",
+        "列车"
+      ],
+      "caption": "长乐天仿列车餐车快闪亭",
+      "file": "local_hsr/limao_news_train_booth.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1359400
+    },
+    {
+      "category": "comic",
+      "world": "all",
+      "tags": [
+        "四格漫画",
+        "连载1"
+      ],
+      "caption": "狸狸剧场第 1 篇",
+      "file": "local_hsr/limao_comic1.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 775604
+    },
+    {
+      "category": "comic",
+      "world": "all",
+      "tags": [
+        "四格漫画",
+        "连载2"
+      ],
+      "caption": "狸狸剧场第 2 篇",
+      "file": "local_hsr/limao_comic2.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 856999
+    },
+    {
+      "category": "comic",
+      "world": "all",
+      "tags": [
+        "四格漫画",
+        "连载3"
+      ],
+      "caption": "狸狸剧场第 3 篇",
+      "file": "local_hsr/limao_comic3.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 682272
+    },
+    {
+      "category": "story_cg",
+      "world": "luofu",
+      "tags": [
+        "剧情CG",
+        "卡芙卡",
+        "竹林",
+        "原地图迁入"
+      ],
+      "caption": "星核猎手卡芙卡竹林微笑特写（原误挂罗浮地图，现迁入狸狸日报独家图池）",
+      "file": "local_hsr/limao_pool/cg_kafka_bamboo.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 714802
+    },
+    {
+      "category": "story_cg",
+      "world": "penacony",
+      "tags": [
+        "剧情CG",
+        "战斗",
+        "原地图迁入"
+      ],
+      "caption": "街区激战与巨猿压境速写分镜",
+      "file": "local_hsr/limao_pool/cg_battle_monkey.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 917640
+    },
+    {
+      "category": "story_cg",
+      "world": "penacony",
+      "tags": [
+        "剧情CG",
+        "星期日",
+        "原地图迁入"
+      ],
+      "caption": "星期日与神秘身影对峙剧情剪影",
+      "file": "local_hsr/limao_pool/cg_sunday_phantom.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1236636
+    },
+    {
+      "category": "story_cg",
+      "world": "amphoreus",
+      "tags": [
+        "剧情CG",
+        "昔涟",
+        "原地图迁入"
+      ],
+      "caption": "星海微光中的粉色少女特写（原误挂二相乐园地图，现迁入狸狸日报图池）",
+      "file": "local_hsr/limao_pool/cg_cyrene_portrait.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 828138
+    },
+    {
+      "category": "story_cg",
+      "world": "amphoreus",
+      "tags": [
+        "剧情CG",
+        "三月七",
+        "丹恒",
+        "星",
+        "日常"
+      ],
+      "caption": "露天茶座小憩：星、三月七与丹恒阅报时光",
+      "file": "local_hsr/limao_pool/cg_crew_cafe.png",
+      "width": 1280,
+      "height": 732,
+      "size_bytes": 1181064
+    },
+    {
+      "category": "story_cg",
+      "world": "penacony",
+      "tags": [
+        "剧情CG",
+        "流萤",
+        "星",
+        "自拍",
+        "热门"
+      ],
+      "caption": "筑梦边境晚风下：流萤与开拓者的难忘合照",
+      "file": "local_hsr/limao_pool/cg_firefly_selfie.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1065097
+    },
+    {
+      "category": "story_cg",
+      "world": "amphoreus",
+      "tags": [
+        "剧情CG",
+        "阿格莱雅",
+        "翁法罗斯"
+      ],
+      "caption": "金丝轻拂：奥赫玛裁衣师阿格莱雅",
+      "file": "local_hsr/limao_pool/cg_aglaea_threads.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1275251
+    },
+    {
+      "category": "story_cg",
+      "world": "amphoreus",
+      "tags": [
+        "剧情CG",
+        "遐蝶",
+        "翁法罗斯"
+      ],
+      "caption": "花海与蝴蝶环绕的遐蝶回眸",
+      "file": "local_hsr/limao_pool/cg_castorice_flowers.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1191386
+    },
+    {
+      "category": "story_cg",
+      "world": "luofu",
+      "tags": [
+        "剧情CG",
+        "飞霄",
+        "椒丘",
+        "演武仪典"
+      ],
+      "caption": "竞锋舰上：曜青天击将军飞霄与椒丘",
+      "file": "local_hsr/limao_pool/cg_wardance_generals.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1315704
+    },
+    {
+      "category": "story_cg",
+      "world": "penacony",
+      "tags": [
+        "剧情CG",
+        "星期日",
+        "真理医生",
+        "朝露公馆"
+      ],
+      "caption": "朝露公馆秘谈：星期日与真理医生交锋",
+      "file": "local_hsr/limao_pool/cg_sunday_ratio.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1740525
+    },
+    {
+      "category": "story_cg",
+      "world": "paradise",
+      "tags": [
+        "剧情CG",
+        "群像",
+        "幻月",
+        "二相乐园"
+      ],
+      "caption": "霓虹幕布下的二相乐园群像剪影",
+      "file": "local_hsr/limao_pool/cg_40_silhouette.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1321495
+    },
+    {
+      "category": "story_cg",
+      "world": "paradise",
+      "tags": [
+        "剧情CG",
+        "灰狸",
+        "花火",
+        "漫感"
+      ],
+      "caption": "头版漫感决斗：球棒灰狸 VS 双马尾乐子人",
+      "file": "local_hsr/limao_pool/cg_41_raccoon_sparkle.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1440726
+    },
+    {
+      "category": "story_cg",
+      "world": "paradise",
+      "tags": [
+        "剧情CG",
+        "星",
+        "二相乐园",
+        "街头"
+      ],
+      "caption": "霓虹楼宇之间腾空跃起的开拓者",
+      "file": "local_hsr/limao_pool/cg_41_street_jump.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1463391
+    },
+    {
+      "category": "story_cg",
+      "world": "paradise",
+      "tags": [
+        "剧情CG",
+        "瓦尔特",
+        "姬子",
+        "金树"
+      ],
+      "caption": "金色巨树前驻足远眺的姬子与瓦尔特",
+      "file": "local_hsr/limao_pool/cg_41_goldtree_crew.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1131001
+    },
+    {
+      "category": "story_cg",
+      "world": "express",
+      "tags": [
+        "剧情CG",
+        "列车",
+        "三月七",
+        "星"
+      ],
+      "caption": "观景车厢巨幅落地窗前的并肩守望",
+      "file": "local_hsr/limao_pool/cg_46_express_window.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1538212
+    },
+    {
+      "category": "story_cg",
+      "world": "paradise",
+      "tags": [
+        "剧情CG",
+        "群像",
+        "史诗"
+      ],
+      "caption": "金焰华盖之下并肩而立的星海群像",
+      "file": "local_hsr/limao_pool/cg_47_goldtree_group.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1224216
+    },
+    {
+      "category": "story_cg",
+      "world": "amphoreus",
+      "tags": [
+        "剧情CG",
+        "星门",
+        "翁法罗斯"
+      ],
+      "caption": "跃入镜面彼端：翁法罗斯初临时刻",
+      "file": "local_hsr/limao_pool/cg_30_mirror_gate.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1079688
+    },
+    {
+      "category": "story_cg",
+      "world": "amphoreus",
+      "tags": [
+        "剧情CG",
+        "白厄",
+        "翁法罗斯"
+      ],
+      "caption": "蔚蓝长空下的逐火英雄白厄",
+      "file": "local_hsr/limao_pool/cg_34_phainon_sun.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1357184
+    },
+    {
+      "category": "story_cg",
+      "world": "amphoreus",
+      "tags": [
+        "剧情CG",
+        "麦田",
+        "昔涟",
+        "哀丽秘榭"
+      ],
+      "caption": "夕照麦浪中的哀丽秘榭故乡剪影",
+      "file": "local_hsr/limao_pool/cg_35_wheatfield.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1197056
+    },
+    {
+      "category": "event_photo",
+      "world": "express",
+      "tags": [
+        "活动合照",
+        "列车组",
+        "全家福"
+      ],
+      "caption": "星穹列车五人正式纪念大合照",
+      "file": "local_hsr/limao_pool/ev_express_family.png",
+      "width": 936,
+      "height": 456,
+      "size_bytes": 688099
+    },
+    {
+      "category": "event_photo",
+      "world": "penacony",
+      "tags": [
+        "活动合照",
+        "砂金",
+        "真理医生",
+        "桂乃芬"
+      ],
+      "caption": "折纸大学与异乡嘉宾欢闹合影",
+      "file": "local_hsr/limao_pool/ev_penacony_gang.png",
+      "width": 936,
+      "height": 456,
+      "size_bytes": 773548
+    },
+    {
+      "category": "event_photo",
+      "world": "penacony",
+      "tags": [
+        "活动实拍",
+        "苏乐达",
+        "匹诺康尼"
+      ],
+      "caption": "梦幻气泡与苏乐达瓶阵喷泉夜景",
+      "file": "local_hsr/limao_pool/ev_soulglad_fountain.png",
+      "width": 936,
+      "height": 456,
+      "size_bytes": 565978
+    },
+    {
+      "category": "event_photo",
+      "world": "luofu",
+      "tags": [
+        "活动实拍",
+        "星槎",
+        "罗浮"
+      ],
+      "caption": "晴空飞檐之上掠过的星槎编队",
+      "file": "local_hsr/limao_pool/ev_starskiff_squad.png",
+      "width": 936,
+      "height": 456,
+      "size_bytes": 369963
+    },
+    {
+      "category": "event_photo",
+      "world": "penacony",
+      "tags": [
+        "活动彩蛋",
+        "花火玩偶",
+        "趣图"
+      ],
+      "caption": "沙发上端坐的可疑「花火」手办玩偶",
+      "file": "local_hsr/limao_pool/ev_sparkle_doll.png",
+      "width": 936,
+      "height": 456,
+      "size_bytes": 395483
+    },
+    {
+      "category": "event_photo",
+      "world": "herta",
+      "tags": [
+        "活动彩蛋",
+        "猫猫糕",
+        "萌宠"
+      ],
+      "caption": "慵懒趴在真皮沙发上的阮·梅猫猫糕",
+      "file": "local_hsr/limao_pool/ev_catcake_couch.png",
+      "width": 936,
+      "height": 456,
+      "size_bytes": 348105
+    },
+    {
+      "category": "event_photo",
+      "world": "amphoreus",
+      "tags": [
+        "活动彩蛋",
+        "迷迷",
+        "萌宠"
+      ],
+      "caption": "好奇望向镜头的迷迷软萌抓拍",
+      "file": "local_hsr/limao_pool/ev_mem_couch.png",
+      "width": 936,
+      "height": 456,
+      "size_bytes": 354043
+    },
+    {
+      "category": "key_visual",
+      "world": "express",
+      "tags": [
+        "官图海报",
+        "星穹列车",
+        "主视觉"
+      ],
+      "caption": "星穹列车月台启程官方典藏海报",
+      "file": "local_hsr/limao_pool/ev_ps5_station.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1522199
+    },
+    {
+      "category": "composite",
+      "world": "jarilo",
+      "tags": [
+        "立绘拼接",
+        "三月七",
+        "冬日礼服",
+        "贝洛伯格"
+      ],
+      "caption": "【立绘拼合特刊】三月七冬日礼服 × 贝洛伯格永冬铭碑广场",
+      "file": "local_hsr/limao_pool/comp_m7_dress_belobog.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1050380
+    },
+    {
+      "category": "composite",
+      "world": "luofu",
+      "tags": [
+        "立绘拼接",
+        "停云",
+        "金人巷",
+        "罗浮"
+      ],
+      "caption": "【立绘拼合特刊】天舶司停云 × 长乐天金人巷红枫灯火",
+      "file": "local_hsr/limao_pool/comp_ty_luofu.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 944081
+    },
+    {
+      "category": "composite",
+      "world": "luofu",
+      "tags": [
+        "立绘拼接",
+        "忘归人",
+        "双层合成",
+        "鳞渊境"
+      ],
+      "caption": "【立绘拼合特刊】忘归人（前景层）× 鳞渊境波月古海",
+      "file": "local_hsr/limao_pool/comp_fugue_scalegorge.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 898461
+    },
+    {
+      "category": "composite",
+      "world": "penacony",
+      "tags": [
+        "立绘拼接",
+        "星",
+        "同谐",
+        "匹诺康尼"
+      ],
+      "caption": "【立绘拼合特刊】开拓者·星（同谐礼帽）× 黄金的时刻夜街",
+      "file": "local_hsr/limao_pool/comp_stelle_harm_penacony.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 953947
+    }
+  ]
+}

@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>崩坏：星穹铁道 TRAILBLAZE 3.0 · A 版精工 UI · 全细化预览版（三版狸狸日报 / 全校准地图 / 满血档案）</title>
+<style>
+  :root {
+    --bg: #080b14;
+    --shell: #101625;
+    --shell-2: #0c111e;
+    --line: rgba(218, 186, 118, 0.30);
+    --line-hi: rgba(245, 224, 170, 0.62);
+    --ink: #eee9de;
+    --muted: #9da8be;
+    --gold: #dfc07b;
+    --gold-hi: #f7e4b4;
+    --cyan: #59c8f2;
+    --orange: #f4a442;
+    --red: #e5534b;
+    --env-bar: url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/bar_luofu.png');
+    --asset-note: "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/";
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; color: var(--ink);
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+    font-size: 14.2px; line-height: 1.7;
+    background:
+      radial-gradient(ellipse at 50% -4%, rgba(223,192,123,0.09), transparent 46%),
+      url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/bg_databank.png') center top / cover fixed no-repeat,
+      var(--bg);
+    overflow-x: hidden;
+  }
+
+  /* ── 顶部控制台 ── */
+  .ctrl-dock {
+    position: sticky; top: 0; z-index: 95;
+    background: rgba(8,11,20,0.94); backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid rgba(223,192,123,0.38);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    padding: 8px 14px 9px;
+  }
+  .ctrl-inner { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 6px; }
+  .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl-lbl {
+    font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--gold-hi);
+    background: rgba(223,192,123,0.12); border: 1px solid rgba(223,192,123,0.4);
+    border-radius: 4px; padding: 2px 9px; flex: 0 0 auto;
+  }
+  .map-btn-grp { display: flex; gap: 5px; flex-wrap: wrap; flex: 1; }
+  .map-top-btn {
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.14); background: rgba(16,22,38,0.9);
+    color: #c1cadc; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 5px; transition: .15s;
+  }
+  .map-top-btn img { width: 17px; height: 17px; object-fit: contain; }
+  .map-top-btn:hover { border-color: var(--cyan); color: #fff; }
+  .map-top-btn.active { background: var(--cyan); color: #09101c; border-color: #fff; }
+  .copy-css-btn {
+    cursor: pointer; border: 1px solid var(--gold); background: transparent; color: var(--gold-hi);
+    padding: 3px 11px; border-radius: 5px; font-size: 11px; font-weight: 800; margin-left: auto;
+  }
+  .copy-css-btn:hover { background: var(--gold); color: #0c101b; }
+  .dock-note { font-size: 11px; color: #cfd8ec; font-weight: 700; }
+  .dock-note b { color: var(--gold-hi); }
+
+  /* ── 公共徽标与外壳 ── */
+  .led {
+    display: inline-block; width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg);
+    background: var(--cyan); box-shadow: 0 0 8px var(--cyan); margin-right: 8px; vertical-align: middle; flex: 0 0 auto;
+  }
+  .sum-chip {
+    display: inline-block; padding: 1px 8px; border-radius: 2px;
+    background: rgba(223,192,123,0.16); color: var(--gold-hi); border: 1px solid rgba(223,192,123,0.45);
+    font-size: 10px; margin-right: 7px; font-weight: 900; letter-spacing: .08em;
+  }
+  .sr-shell {
+    position: relative; z-index: 1;
+    max-width: 990px; margin: 16px auto 52px;
+    padding: 18px 20px 26px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(14,19,34,0.93), rgba(9,13,24,0.97));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(223,192,123,0.42);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.6), 0 28px 75px rgba(0,0,0,0.72), inset 0 1px 0 rgba(247,228,180,0.22);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .clasp { position: absolute; width: 16px; height: 16px; pointer-events: none; z-index: 12; display: block; }
+  .clasp::before, .clasp::after { content: ""; position: absolute; background: var(--gold-hi); }
+  .clasp.tl { top: -1px; left: -1px; } .clasp.tl::before { top: 0; left: 0; width: 16px; height: 2px; } .clasp.tl::after { top: 0; left: 0; width: 2px; height: 16px; }
+  .clasp.tr { top: -1px; right: -1px; } .clasp.tr::before { top: 0; right: 0; width: 16px; height: 2px; } .clasp.tr::after { top: 0; right: 0; width: 2px; height: 16px; }
+  .clasp.bl { bottom: -1px; left: -1px; } .clasp.bl::before { bottom: 0; left: 0; width: 16px; height: 2px; } .clasp.bl::after { bottom: 0; left: 0; width: 2px; height: 16px; }
+  .clasp.br { bottom: -1px; right: -1px; } .clasp.br::before { bottom: 0; right: 0; width: 16px; height: 2px; } .clasp.br::after { bottom: 0; right: 0; width: 2px; height: 16px; }
+
+  .top-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 9px 16px; border-radius: 4px;
+    background: linear-gradient(90deg, rgba(223,192,123,0.16), rgba(14,20,36,0.92) 48%, rgba(89,200,242,0.11));
+    border: 1px solid rgba(223,192,123,0.42); border-left: 4px solid var(--gold-hi);
+  }
+  .tp-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 900; }
+  .tp-left img { height: 24px; width: 24px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(223,192,123,0.5)); }
+  .tp-badge {
+    background: var(--gold-hi); color: #0c111e; font-size: 10px; font-weight: 900;
+    padding: 2px 9px; letter-spacing: .08em;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  }
+  .tp-right { font-size: 11px; color: var(--cyan); font-weight: 800; letter-spacing: 0.08em; font-family: Consolas, monospace; }
+
+  .sr-panel {
+    position: relative; background: var(--shell);
+    border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.42);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .sr-panel > summary {
+    list-style: none; cursor: pointer; padding: 10px 30px 10px 15px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 900; color: var(--gold-hi);
+    background: linear-gradient(90deg, rgba(223,192,123,0.14), rgba(255,255,255,0.01) 68%);
+    border-bottom: 1px solid rgba(223,192,123,0.18);
+  }
+  .sr-panel > summary > span:last-child { white-space: nowrap; flex-shrink: 0; }
+  .sr-panel > summary::-webkit-details-marker { display: none; }
+
+  /* ── 00 // 思维链双层面板 ── */
+  details.cot-box {
+    background: rgba(9,13,23,0.92); border: 1px solid rgba(89,200,242,0.32); border-left: 4px solid var(--gold);
+    border-radius: 6px; overflow: hidden;
+  }
+  details.cot-box > summary {
+    list-style: none; cursor: pointer; padding: 9px 14px;
+    font-size: 12.5px; font-weight: 900; color: var(--ink);
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(90deg, rgba(223,192,123,0.12), transparent 64%);
+  }
+  details.cot-box > summary::-webkit-details-marker { display: none; }
+  .cot-sub-wrap { padding: 8px 12px 10px; border-top: 1px dashed rgba(223,192,123,0.22); display: flex; flex-direction: column; gap: 6px; background: rgba(5,8,15,0.72); }
+  details.cot-sub {
+    background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.09); border-left: 2.5px solid var(--cyan);
+    border-radius: 4px; overflow: hidden;
+  }
+  details.cot-sub > summary {
+    list-style: none; cursor: pointer; padding: 5px 10px; font-size: 11.5px; font-weight: 800; color: #dce4f5;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details.cot-sub > summary::-webkit-details-marker { display: none; }
+  .sub-tag { font-size: 10px; color: var(--gold); font-weight: 900; font-family: Consolas, monospace; }
+  details.cot-sub pre.mind-log {
+    margin: 0; padding: 7px 10px; border-top: 1px dashed rgba(255,255,255,0.08);
+    font-family: Consolas, "Microsoft YaHei UI", monospace; font-size: 11.5px; line-height: 1.62;
+    color: #bac6dd; white-space: pre-wrap; word-break: break-word;
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     01 // 全校准星轨地图仪（去命途角标 · 无 invert 过曝 · 纯 CSS 1+3 切换）
+     ════════════════════════════════════════════════════════════════════ */
+  .map-css-host, .forum-css-host { position: relative; }
+  .mv-radio { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+  .mv-inline-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 8px 12px 0;
+  }
+  .mv-tabs {
+    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px;
+    background: rgba(7,11,20,0.88); border: 1px solid rgba(223,192,123,0.34); border-radius: 999px;
+  }
+  .mv-tab {
+    cursor: pointer; user-select: none; padding: 3px 11px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; color: #b8c3da; transition: .15s;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .mv-tab:hover { color: #fff; background: rgba(223,192,123,0.12); }
+  .mv-hint {
+    font-size: 10px; color: var(--cyan); font-family: Consolas, monospace;
+    background: rgba(89,200,242,0.08); border: 1px solid rgba(89,200,242,0.3);
+    border-radius: 4px; padding: 2px 8px;
+  }
+  .fusion-tag {
+    font-size: 9px; font-weight: 900; padding: 0 5px; border-radius: 3px;
+    background: var(--cyan); color: #09101c; margin-left: 2px;
+  }
+
+  .radar-unit { display: flex; align-items: stretch; padding: 12px; gap: 10px; position: relative; }
+  .map-glass {
+    position: relative; flex: 1; min-width: 0; aspect-ratio: 16 / 9.6; min-height: 332px; max-height: 410px;
+    background: radial-gradient(ellipse at 50% 45%, #19243d 0%, #090e1a 78%);
+    border: 2px solid var(--gold); border-radius: 8px;
+    box-shadow: inset 0 0 42px rgba(0,0,0,0.48), 0 8px 24px rgba(0,0,0,0.52);
+    overflow: hidden; transition: border-radius .2s ease;
+  }
+  .map-glass::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background:
+      linear-gradient(155deg, rgba(255,255,255,0.05) 0%, transparent 30%),
+      radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,0.34) 100%);
+  }
+  /* 官方多层合成暗金航图原色透出：彻底取消盲目 invert()，每张星图通透清晰！ */
+  #mapBgImg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center;
+    padding: 4px; transition: opacity .2s ease, filter .2s ease;
+    filter: drop-shadow(0 0 10px rgba(223,192,123,0.18));
+  }
+  .map-glass.scene-mode #mapBgImg { object-fit: cover; padding: 0; filter: none; }
+  .map-glass.scene-mode .map-pins, .map-glass.scene-mode .map-wm, .map-glass.scene-mode .m3-compass-wm { display: none !important; }
+
+  .map-hd-badge { position: absolute; top: 12px; left: 13px; z-index: 8; display: flex; align-items: center; gap: 8px; }
+  .map-hd-back {
+    cursor: pointer; width: 38px; height: 28px; border-radius: 999px;
+    border: 1.5px solid var(--gold-hi); background: rgba(12,17,30,0.92); color: var(--gold-hi);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.55); transition: .15s;
+  }
+  .map-hd-back:hover { background: var(--gold-hi); color: #0b101d; }
+  .map-glass.scene-mode .map-hd-back { background: var(--cyan); border-color: #fff; color: #08101c; }
+  .map-hd-txt b { display: block; font-size: 15.5px; color: #fff; line-height: 1.08; text-shadow: 0 2px 8px rgba(0,0,0,0.95); }
+  .map-hd-txt small { display: block; font-size: 9.5px; color: var(--gold-hi); letter-spacing: .08em; font-weight: 800; text-shadow: 0 1px 6px #000; }
+  .map-mode-chip {
+    display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+    font-size: 9px; background: rgba(8,12,22,0.88); color: var(--cyan); border: 1px solid rgba(89,200,242,0.55);
+  }
+  .map-glass.scene-mode .map-mode-chip { background: var(--cyan); color: #07101c; border-color: #fff; }
+  .map-wm { position: absolute; right: 16px; bottom: 10px; z-index: 4; pointer-events: none; text-align: right; line-height: .96; color: rgba(247,228,180,0.72); }
+  .map-wm small { display: block; font-size: 10px; letter-spacing: .12em; font-weight: 800; }
+  .map-wm b { display: block; font-size: 26px; font-weight: 900; letter-spacing: .06em; }
+
+  @keyframes pinPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(247,228,180,0.75), 0 0 12px rgba(89,200,242,0.85); }
+    70%  { box-shadow: 0 0 0 13px rgba(247,228,180,0), 0 0 16px rgba(89,200,242,0.65); }
+    100% { box-shadow: 0 0 0 0 rgba(247,228,180,0), 0 0 12px rgba(89,200,242,0.85); }
+  }
+  .map-pin {
+    position: absolute; transform: translate(-50%,-50%); z-index: 5; cursor: pointer;
+    background: none; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .mp-lbl {
+    font-size: 10.5px; font-weight: 900; color: #fff; white-space: nowrap;
+    background: rgba(9,13,24,0.88); border: 1px solid rgba(223,192,123,0.58); padding: 1px 7px; border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.65); transition: .15s;
+  }
+  .mp-dot {
+    width: 11px; height: 11px; transform: rotate(45deg);
+    background: var(--gold-hi); border: 2px solid #09101c; box-shadow: 0 0 10px rgba(247,228,180,0.85); transition: .15s;
+  }
+  .map-pin:hover .mp-dot, .map-pin.active .mp-dot { background: var(--cyan); transform: rotate(45deg) scale(1.25); }
+  .map-pin.active .mp-dot { animation: pinPulse 1.8s infinite; border-color: #fff; }
+  .map-pin.active .mp-lbl { background: linear-gradient(90deg, #f7e4b4, #dfc07b); color: #0c101b; border-color: #fff; }
+
+  /* M1 竖版乘车存根 */
+  .m1-stub {
+    display: none; position: relative; width: 178px; flex: 0 0 178px;
+    border: 2px solid var(--gold); border-left: 1.5px dashed rgba(247,228,180,0.58);
+    border-radius: 0 8px 8px 0;
+    background:
+      linear-gradient(180deg, rgba(11,17,31,0.84) 0%, rgba(12,26,34,0.86) 66%, rgba(10,36,42,0.94) 100%),
+      url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ticket_express_vert.png') center / cover no-repeat;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.5);
+    padding: 12px 13px 10px; flex-direction: column; justify-content: space-between; color: var(--ink);
+  }
+  .m1-notch {
+    position: absolute; left: -9px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--shell); border: 1.5px solid var(--gold); z-index: 9; pointer-events: none;
+  }
+  .m1-notch.top { top: -9px; clip-path: inset(50% 0 0 0); }
+  .m1-notch.bot { bottom: -9px; clip-path: inset(0 0 50% 0); }
+  .m1-head { display: flex; align-items: center; gap: 7px; padding-bottom: 7px; border-bottom: 1px solid rgba(223,192,123,0.34); }
+  .m1-head img { width: 30px; height: 28px; object-fit: contain; filter: sepia(0.85) saturate(1.4) hue-rotate(6deg) brightness(1.05); }
+  .m1-brand b { display: block; font-size: 9.5px; letter-spacing: .1em; color: var(--gold-hi); font-family: Consolas, monospace; }
+  .m1-brand small { display: block; font-size: 9px; color: var(--muted); font-family: Consolas, monospace; }
+  .m1-route { display: flex; flex-direction: column; gap: 3px; padding: 6px 8px; border-radius: 5px; background: rgba(7,11,20,0.68); border: 1px solid rgba(223,192,123,0.28); }
+  .m1-ep span { display: block; font-size: 8.5px; letter-spacing: .12em; color: var(--cyan); font-weight: 900; font-family: Consolas, monospace; }
+  .m1-ep b { display: block; font-size: 12.5px; color: #fff; font-weight: 900; line-height: 1.2; }
+  .m1-ep.dest b { font-size: 13.5px; color: var(--gold-hi); }
+  .m1-arrow { display: flex; align-items: center; gap: 6px; padding: 1px 0; font-size: 9px; color: var(--gold); font-family: Consolas, monospace; }
+  .m1-arrow::before, .m1-arrow::after { content: ""; flex: 1; height: 1px; border-top: 1px dashed rgba(223,192,123,0.45); }
+  .m1-tear { position: relative; border-top: 1.5px dashed rgba(247,228,180,0.46); margin: 2px -13px; }
+  .m1-tear::before, .m1-tear::after { content: ""; position: absolute; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--shell); border: 1px solid rgba(223,192,123,0.55); }
+  .m1-tear::before { left: -5px; } .m1-tear::after { right: -5px; }
+  .m1-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; }
+  .m1-kv span { display: block; font-size: 8.5px; color: var(--muted); font-family: Consolas, monospace; }
+  .m1-kv b { display: block; font-size: 10.5px; color: #fff; font-weight: 900; line-height: 1.2; }
+  .m1-kv.hi b { color: var(--gold-hi); }
+  .m1-foot { display: flex; flex-direction: column; gap: 5px; }
+  .m1-stamp-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .m1-pass-ico { width: 32px; height: 32px; object-fit: contain; }
+  .m1-valid { font-size: 9px; font-weight: 900; letter-spacing: .1em; color: var(--gold-hi); border: 1.5px solid var(--gold-hi); padding: 2px 6px; border-radius: 3px; transform: rotate(-5deg); background: rgba(13,36,42,0.72); font-family: Consolas, monospace; }
+  .m1-barcode { height: 22px; width: 100%; border-radius: 2px; opacity: .88; background: repeating-linear-gradient(90deg, #f7e4b4 0 2px, transparent 2px 4px, #f7e4b4 4px 5px, transparent 5px 8px, #f7e4b4 8px 11px, transparent 11px 13px, #f7e4b4 13px 14px, transparent 14px 17px, #f7e4b4 17px 20px, transparent 20px 22px); }
+  .m1-bc-txt { display: flex; justify-content: space-between; font-size: 8px; color: rgba(247,228,180,0.72); font-family: Consolas, monospace; }
+  .m1-fusion-extra { display: none; flex-direction: column; gap: 4px; padding: 7px 8px; border-radius: 5px; background: rgba(7,11,20,0.72); border: 1px solid rgba(223,192,123,0.34); }
+  .m1-fe-row { display: flex; justify-content: space-between; font-size: 9.5px; line-height: 1.25; }
+  .m1-fe-row span { color: var(--muted); font-family: Consolas, monospace; }
+  .m1-fe-row b { color: var(--gold-hi); font-weight: 900; }
+  .m1-fe-status { margin-top: 2px; text-align: center; font-size: 9.5px; font-weight: 900; letter-spacing: .12em; color: var(--cyan); background: rgba(89,200,242,0.1); border: 1px solid rgba(89,200,242,0.36); border-radius: 3px; padding: 2px 4px; font-family: Consolas, monospace; }
+
+  /* M2 星轨站牌 */
+  .m2-board {
+    display: none; width: 222px; flex: 0 0 222px; border-radius: 8px; padding: 11px 12px 10px;
+    background: radial-gradient(circle at 80% 10%, rgba(89,200,242,0.12), transparent 55%), linear-gradient(180deg, #161f36 0%, #0b101e 100%);
+    border: 1.5px solid var(--gold); flex-direction: column; justify-content: space-between; gap: 7px;
+  }
+  .m2-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px; border-bottom: 1.5px solid rgba(223,192,123,0.36); }
+  .m2-head-l { display: flex; align-items: center; gap: 7px; }
+  .m2-train-ico { width: 34px; height: 18px; object-fit: contain; filter: sepia(0.75) saturate(1.4) hue-rotate(8deg) brightness(1.08); }
+  .m2-line-code { font-size: 11px; font-weight: 900; color: var(--gold-hi); font-family: Consolas, monospace; line-height: 1.1; }
+  .m2-line-sub { font-size: 9px; color: var(--cyan); font-weight: 800; }
+  .m2-era-pill { font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 3px; background: rgba(223,192,123,0.14); border: 1px solid rgba(223,192,123,0.45); color: var(--gold-hi); font-family: Consolas, monospace; }
+  .m2-cur-bar { font-size: 10.5px; color: var(--muted); background: rgba(7,10,19,0.75); border: 1px solid rgba(89,200,242,0.32); border-radius: 4px; padding: 4px 8px; display: flex; justify-content: space-between; }
+  .m2-cur-bar b { color: var(--cyan); }
+  .m2-stops { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 3px 0 3px 18px; overflow-y: auto; }
+  .m2-stops::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 2.5px; background: linear-gradient(180deg, var(--cyan), var(--gold-hi)); border-radius: 99px; }
+  .m2-stop { position: relative; cursor: pointer; text-align: left; width: 100%; padding: 5px 8px; border-radius: 5px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); color: #d6deed; }
+  .m2-stop::before { content: ""; position: absolute; left: -16px; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; border-radius: 50%; background: #0c1222; border: 2px solid var(--cyan); }
+  .m2-stop.active { background: linear-gradient(90deg, rgba(223,192,123,0.22), rgba(89,200,242,0.1)); border-color: var(--gold-hi); color: #fff; }
+  .m2-stop.active::before { background: var(--gold-hi); border-color: #fff; box-shadow: 0 0 0 4px rgba(247,228,180,0.28); }
+  .m2-stop b { display: block; font-size: 11.5px; font-weight: 900; line-height: 1.2; }
+  .m2-stop small { display: block; font-size: 9px; color: var(--muted); line-height: 1.2; }
+  .m2-foot { display: flex; align-items: center; gap: 7px; padding-top: 6px; border-top: 1px dashed rgba(223,192,123,0.32); }
+  .m2-compass { width: 32px; height: 32px; object-fit: contain; filter: sepia(0.45) saturate(1.25) brightness(1.12); }
+  .m2-foot-txt { flex: 1; font-size: 9px; color: var(--muted); line-height: 1.25; }
+  .m2-foot-txt b { display: block; color: var(--gold-hi); font-size: 9.5px; }
+  .m2-mini-btn { cursor: pointer; border: 1px solid var(--cyan); background: rgba(89,200,242,0.12); color: var(--cyan); border-radius: 4px; padding: 3px 7px; font-size: 9.5px; font-weight: 900; }
+
+  /* M3 全景角花 + 双层铭牌 */
+  .m3-corner, .m3-compass-wm { display: none; pointer-events: none; position: absolute; z-index: 4; }
+  .m3-corner.tl { top: 4px; left: 4px; } .m3-corner.tr { top: 4px; right: 4px; transform: scaleX(-1); }
+  .m3-corner.bl { bottom: 4px; left: 4px; transform: scaleY(-1); } .m3-corner.br { bottom: 4px; right: 4px; transform: scale(-1,-1); }
+  .m3-plaque {
+    display: none; margin: 0 12px 10px; border-radius: 6px; padding: 9px 14px;
+    background: linear-gradient(90deg, rgba(223,192,123,0.16), rgba(14,20,36,0.96) 36%, rgba(12,26,38,0.94) 72%, rgba(223,192,123,0.13));
+    border: 1.5px solid var(--gold); align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .m3-left { display: flex; align-items: center; gap: 10px; }
+  .m3-crest { width: 46px; height: 58px; object-fit: contain; margin: -6px 0; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.75)); }
+  .m3-title b { display: block; font-size: 13px; color: var(--gold-hi); line-height: 1.2; }
+  .m3-title small { display: block; font-size: 10px; color: #cbd4e6; font-family: Consolas, monospace; }
+  .m3-center { flex: 1; min-width: 210px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .m3-dest-pill { width: 100%; max-width: 340px; padding: 4px 12px; border-radius: 4px; background: rgba(7,11,20,0.86); border: 1px solid rgba(223,192,123,0.46); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 900; font-family: Consolas, monospace; }
+  .m3-dest-pill span.orig { color: var(--muted); } .m3-dest-pill span.dest { color: var(--gold-hi); font-size: 12px; }
+  .m3-dest-pill img { width: 32px; height: 15px; object-fit: contain; filter: sepia(0.8) brightness(1.1); }
+  .m3-rail-div { width: 100%; max-width: 360px; height: 6px; object-fit: fill; opacity: .75; }
+  .m3-subline { font-size: 9.5px; color: var(--cyan); font-family: Consolas, monospace; }
+  .m3-ticket-btn { cursor: pointer; border: 1px solid rgba(223,192,123,0.45); border-radius: 6px; padding: 4px 7px; display: flex; align-items: center; gap: 8px; background: rgba(8,13,22,0.85); }
+  .m3-ticket-btn img { height: 40px; width: auto; display: block; }
+  .m3-ticket-btn span { font-size: 9.5px; color: var(--gold-hi); font-weight: 900; line-height: 1.25; text-align: left; }
+  .m3-ticket-btn small { display: block; color: var(--cyan); font-weight: 700; font-size: 8.5px; }
+
+  /* 纯 CSS 地图切换状态机 */
+  #mvR1:checked ~ .mv-inline-bar label[for="mvR1"],
+  #mvR2:checked ~ .mv-inline-bar label[for="mvR2"],
+  #mvR3:checked ~ .mv-inline-bar label[for="mvR3"],
+  #mvR13:checked ~ .mv-inline-bar label[for="mvR13"] { background: linear-gradient(90deg, #e7c982, #f8e5b4); color: #0c101b; font-weight: 900; }
+  #mvR1:checked ~ .radar-unit, #mvR13:checked ~ .radar-unit { gap: 0; }
+  #mvR1:checked ~ .radar-unit .map-glass, #mvR13:checked ~ .radar-unit .map-glass { border-radius: 8px 0 0 8px; border-right: none; }
+  #mvR1:checked ~ .radar-unit .m1-stub, #mvR13:checked ~ .radar-unit .m1-stub { display: flex; }
+  #mvR2:checked ~ .radar-unit .m2-board { display: flex; }
+  #mvR3:checked ~ .radar-unit .m3-corner, #mvR13:checked ~ .radar-unit .m3-corner { display: block; width: 40px; height: 40px; object-fit: contain; opacity: .72; filter: sepia(0.55) saturate(1.4) brightness(1.08); }
+  #mvR3:checked ~ .radar-unit .m3-compass-wm, #mvR13:checked ~ .radar-unit .m3-compass-wm { display: block; top: 14px; right: 18px; width: 72px; height: 72px; object-fit: contain; opacity: .22; filter: sepia(0.5) saturate(1.3) brightness(1.2); }
+  #mvR3:checked ~ .radar-unit .map-hd-badge, #mvR13:checked ~ .radar-unit .map-hd-badge { left: 26px; top: 16px; }
+  #mvR3:checked ~ .m3-plaque, #mvR13:checked ~ .m3-plaque { display: flex; }
+  #mvR13:checked ~ .radar-unit .m1-route { display: none; }
+  #mvR13:checked ~ .radar-unit .m1-fusion-extra { display: flex; }
+  #mvR13:checked ~ .radar-unit .map-glass, #mvR13:checked ~ .radar-unit .m1-stub, #mvR13:checked ~ .m3-plaque { border-color: var(--gold-hi); }
+  #mvR13:checked ~ .m3-plaque { margin-top: -2px; }
+  #mvR13:checked ~ .m3-plaque .m3-subline { color: var(--gold-hi); }
+
+  .env-deck { background: rgba(8,12,22,0.92); border-top: 1px dashed rgba(223,192,123,0.35); padding: 9px 16px; }
+  .env-rail {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border: 1px solid rgba(223,192,123,0.42); border-radius: 999px; padding: 6px 15px;
+    background: linear-gradient(90deg, rgba(7,11,22,0.88) 0%, rgba(7,11,22,0.54) 50%, rgba(7,11,22,0.90) 100%), var(--env-bar) center / cover no-repeat, #0c1222;
+    font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,0.92);
+  }
+  .ev-tag { background: var(--gold-hi); color: #0c101b; font-size: 10px; font-weight: 900; padding: 1px 8px; border-radius: 999px; margin-right: 6px; text-shadow: none; }
+  .env-sec-pill { font-size: 11px; color: var(--gold-hi); font-weight: 900; background: rgba(8,12,22,0.82); border: 1px solid rgba(223,192,123,0.44); border-radius: 999px; padding: 1px 10px; text-shadow: none; }
+  .vcr-prog { height: 4px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+  .vcr-prog > i { display: block; width: 62%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--gold-hi)); }
+  .navi-body { padding: 10px 18px; font-size: 12.2px; line-height: 1.72; background: rgba(9,13,24,0.55); }
+  .tb-hd { display: inline-block; margin: 2px 0 3px; padding: 1px 9px; font-size: 10.5px; font-weight: 900; color: #0b101d; background: linear-gradient(90deg, var(--gold-hi), var(--gold)); border-radius: 2px; }
+
+  /* ── 02 // 正文与大圆头像气泡 ── */
+  .sr-story {
+    padding: 18px 22px; display: flex; flex-direction: column; gap: 12px;
+    background: linear-gradient(rgba(223,192,123,0.03) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(180deg, rgba(10,14,26,0.95), rgba(11,16,28,0.92));
+    border-top: 1.5px dashed rgba(223,192,123,0.38); border-bottom: 1.5px dashed rgba(223,192,123,0.38);
+  }
+  .story-p { margin: 0; font-size: 14.4px; line-height: 1.84; color: #eae6dc; text-indent: 2em; }
+  .dlg { display: flex; align-items: center; margin: 6px 0; }
+  .dlg.u { justify-content: flex-end; }
+  .dlg-bubble { position: relative; display: flex; align-items: center; max-width: 88%; padding: 11px 22px 11px 82px; border-radius: 999px; background: linear-gradient(90deg, rgba(24,33,56,0.95), rgba(15,21,38,0.92)); border: 1.5px solid rgba(223,192,123,0.46); box-shadow: 0 8px 22px rgba(0,0,0,0.48); }
+  .dlg.u .dlg-bubble { padding: 11px 82px 11px 22px; background: linear-gradient(270deg, rgba(35,78,120,0.88), rgba(18,30,52,0.92)); border-color: var(--cyan); }
+  .dlg-ava { position: absolute; left: -10px; top: 50%; transform: translateY(-50%); width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--gold-hi); background: #141b2d; box-shadow: 0 0 0 3px #0a0f1c, 0 8px 18px rgba(0,0,0,0.65); }
+  .dlg.u .dlg-ava { left: auto; right: -10px; border-color: var(--cyan); }
+  .dlg-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dlg-name { font-size: 11px; font-weight: 900; color: var(--gold-hi); margin-bottom: 1px; }
+  .dlg.u .dlg-name { color: #9ee3ff; text-align: right; }
+  .dlg-text { font-size: 13.8px; font-weight: 700; color: #fff; line-height: 1.5; }
+
+  /* ── 02-B // 个人手机 SMS（严格上限：私信 5 条 · 群聊 10 条 · FIFO 自动删除最旧） ── */
+  .sms-body { display: grid; grid-template-columns: 230px 1fr; gap: 14px; padding: 14px; background: rgba(9,13,24,0.85); }
+  .sms-left { display: flex; flex-direction: column; gap: 7px; }
+  .sms-contact { cursor: pointer; display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(20,27,46,0.9); color: #c2cbe0; font-size: 12.2px; font-weight: 800; width: 100%; text-align: left; }
+  .sms-contact.active { background: linear-gradient(90deg, var(--gold-hi), var(--gold)); color: #0b101d; border-color: #fff; }
+  .sms-cava { width: 42px; height: 42px; border-radius: 50%; flex: 0 0 42px; overflow: hidden; border: 2px solid rgba(223,192,123,0.6); }
+  .sms-cava img { width: 100%; height: 100%; object-fit: cover; }
+  .sms-csub { display: block; font-size: 9.8px; opacity: .78; }
+  .sms-cap-rule {
+    margin-top: auto; padding: 7px 9px; border-radius: 7px; font-size: 10.5px; line-height: 1.48;
+    background: rgba(89,200,242,0.07); border: 1px dashed rgba(89,200,242,0.38); color: #b7d7eb;
+  }
+  .sms-cap-rule b { color: var(--gold-hi); }
+  .sms-right { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .sms-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 900; padding-bottom: 5px; border-bottom: 1.5px solid var(--gold); color: var(--gold-hi); }
+  .sms-counter { font-size: 10px; font-family: Consolas, monospace; padding: 1px 8px; border-radius: 999px; background: rgba(89,200,242,0.12); border: 1px solid rgba(89,200,242,0.45); color: var(--cyan); }
+  .sms-counter.full { background: rgba(229,83,75,0.18); border-color: var(--red); color: #ffb4ae; }
+  .sms-stream { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; padding-right: 4px; }
+  .sms-msg { display: flex; align-items: flex-end; gap: 8px; }
+  .sms-msg.me { flex-direction: row-reverse; }
+  .sms-mava { width: 36px; height: 36px; border-radius: 50%; flex: 0 0 36px; overflow: hidden; border: 1.5px solid rgba(223,192,123,0.5); }
+  .sms-mava img { width: 100%; height: 100%; object-fit: cover; }
+  .sms-pill { padding: 7px 12px; border-radius: 13px; font-size: 12.2px; font-weight: 700; max-width: 82%; line-height: 1.48; }
+  .sms-msg.them .sms-pill { background: #f2f4f9; color: #161c2c; border-bottom-left-radius: 4px; }
+  .sms-msg.me .sms-pill { background: #3b7be6; color: #fff; border-bottom-right-radius: 4px; }
+  .sms-trim-toast { font-size: 10px; color: var(--orange); font-family: Consolas, monospace; min-height: 14px; }
+  .sms-replies { display: flex; flex-direction: column; gap: 5px; padding: 8px; border-radius: 10px; background: rgba(30,40,66,0.65); border: 1px solid rgba(89,200,242,0.28); }
+  .sms-opt { cursor: pointer; border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 5px 11px; background: rgba(12,17,30,0.88); color: #eee9de; font-size: 11.8px; font-weight: 700; text-align: left; }
+  .sms-opt:hover { background: var(--gold-hi); color: #0c101b; }
+
+  /* ════════════════════════════════════════════════════════════════════
+     03 // 狸狸日报 · 定稿可滚动报刊版（保留已认可上半区 + 下方第2~4版可滚动副刊/热议/来信）
+     ════════════════════════════════════════════════════════════════════ */
+  .ln-wrap { padding: 12px 14px 14px; }
+  .ln-scroll {
+    position: relative;
+    max-height: 600px; overflow-y: auto; overflow-x: hidden;
+    border: 2px solid #2b241c; border-radius: 6px;
+    background: linear-gradient(180deg, #f3ecda 0%, #eae0c7 52%, #e5d8b8 100%);
+    box-shadow: inset 0 0 0 2px rgba(43,36,28,0.16), 0 10px 26px rgba(0,0,0,0.45);
+    scrollbar-width: thin; scrollbar-color: #7a4b1f #e8dcc0;
+  }
+  .ln-scroll::-webkit-scrollbar { width: 7px; }
+  .ln-scroll::-webkit-scrollbar-track { background: #e8dcc0; }
+  .ln-scroll::-webkit-scrollbar-thumb { background: #7a4b1f; border-radius: 99px; border: 1px solid #f3ecda; }
+  .ln-paper { color: #1c1915; padding: 12px 14px 14px; }
+  .ln-masthead {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    border-top: 3px double #2b241c; border-bottom: 3px double #2b241c; padding: 6px 8px; margin-bottom: 12px;
+  }
+  .ln-brand { display: flex; align-items: center; gap: 10px; }
+  .ln-brand img.mascot { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.22)); }
+  .ln-brand h3 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: .12em; color: #1f1912; line-height: 1; }
+  .ln-brand small { display: block; font-size: 9.5px; letter-spacing: .16em; color: #7a4b1f; font-weight: 900; font-family: Consolas, monospace; margin-top: 2px; }
+  .ln-meta { text-align: right; font-size: 10px; font-weight: 900; color: #47392b; font-family: Consolas, monospace; line-height: 1.4; }
+  .ln-meta .ln-vol { background: #2b241c; color: #f7e4b4; padding: 1px 7px; border-radius: 2px; display: inline-block; margin-bottom: 2px; }
+  .ln-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; }
+  .ln-lead { border: 1.5px solid #2b241c; background: #fbf6e9; border-radius: 4px; overflow: hidden; }
+  .ln-lead-img { position: relative; height: 192px; overflow: hidden; border-bottom: 1.5px solid #2b241c; }
+  .ln-lead-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .ln-stamp { position: absolute; top: 8px; left: 8px; background: #c83e2b; color: #fff; font-size: 10px; font-weight: 900; padding: 2px 8px; border: 1.5px solid #1c1915; transform: rotate(-3deg); }
+  .ln-lead-body { padding: 10px 12px; }
+  .ln-lead-body h4 { margin: 0 0 4px; font-size: 16px; font-weight: 900; color: #19140f; line-height: 1.28; }
+  .ln-lead-body p { margin: 0; font-size: 12px; line-height: 1.58; color: #3a3026; }
+  .ln-byline { margin-top: 7px; padding-top: 6px; border-top: 1px dashed #a7967f; display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: #5c4c3a; font-weight: 800; }
+  .ln-byline img { width: 24px; height: 24px; object-fit: contain; }
+  .ln-side { display: flex; flex-direction: column; gap: 8px; }
+  .ln-comic-box { border: 1.5px solid #2b241c; background: #fbf6e9; border-radius: 4px; padding: 7px 9px; }
+  .ln-sec-hd { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 900; color: #fff; background: #2b241c; padding: 2px 8px; margin: -7px -9px 7px; }
+  .ln-sec-hd img { height: 15px; width: auto; }
+  .ln-comic-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ln-comic-btn {
+    position: relative; padding: 0; border: 1px solid #2b241c; border-radius: 2px; background: #fff;
+    cursor: zoom-in; overflow: hidden; display: block; transition: transform .14s ease, box-shadow .14s ease;
+  }
+  .ln-comic-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(43,36,28,0.38); }
+  .ln-comic-btn img { width: 100%; height: 92px; object-fit: cover; display: block; }
+  .ln-comic-zoom {
+    position: absolute; right: 3px; bottom: 3px; font-size: 8.5px; font-weight: 900;
+    background: rgba(43,36,28,0.88); color: #f7e4b4; padding: 1px 4px; border-radius: 2px; line-height: 1.2;
+  }
+  /* ── 四格漫画独立放大弹窗（Lightbox） ── */
+  .comic-modal {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(7,10,18,0.88); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 18px;
+  }
+  .comic-modal.open { display: flex; }
+  .comic-dialog {
+    width: min(980px, 100%); max-height: 92vh; overflow: auto;
+    background: linear-gradient(180deg, #f6efe0, #eadec3); color: #1c1915;
+    border: 2.5px solid #dfc07b; border-radius: 8px;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.82); padding: 12px 14px 14px;
+  }
+  .comic-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-bottom: 2px solid #2b241c; padding-bottom: 7px; margin-bottom: 10px;
+  }
+  .comic-head b { font-size: 14.5px; font-weight: 900; color: #1c1915; }
+  .comic-head small { font-size: 10.5px; color: #7a4b1f; font-family: Consolas, monospace; font-weight: 900; margin-left: 6px; }
+  .comic-close {
+    cursor: pointer; background: #2b241c; color: #f7e4b4; border: none; border-radius: 4px;
+    padding: 3px 10px; font-size: 12px; font-weight: 900;
+  }
+  .comic-close:hover { background: #c83e2b; color: #fff; }
+  .comic-stage {
+    background: #fff; border: 1.5px solid #2b241c; border-radius: 4px; padding: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .comic-stage img { max-width: 100%; max-height: 70vh; width: auto; height: auto; display: block; object-fit: contain; }
+  .comic-foot {
+    margin-top: 9px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 11.5px; color: #47392b;
+  }
+  .comic-nav { display: inline-flex; gap: 6px; }
+  .comic-nav button {
+    cursor: pointer; border: 1.5px solid #2b241c; background: #fbf6e9; color: #1c1915;
+    border-radius: 4px; padding: 4px 12px; font-size: 11.5px; font-weight: 900;
+  }
+  .comic-nav button:hover { background: #2b241c; color: #f7e4b4; }
+  .ln-hot-item { display: flex; align-items: flex-start; gap: 7px; padding: 5px 0; border-bottom: 1px dotted #b7a58d; font-size: 11.5px; line-height: 1.38; }
+  .ln-hot-item:last-child { border-bottom: none; }
+  .ln-hot-item img { width: 26px; height: 26px; object-fit: contain; flex: 0 0 26px; }
+  .ln-hot-item b { color: #1d1711; }
+  .ln-hot-item small { display: block; color: #6e5c48; font-size: 10px; }
+  .ln-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 11px; padding-top: 10px; border-top: 2px solid #2b241c; }
+  .ln-mini-card { background: #fbf6e9; border: 1px solid #3a3026; border-radius: 3px; padding: 7px 8px; font-size: 11px; }
+  .ln-mini-card b { display: block; font-size: 12px; color: #1c1915; margin-bottom: 2px; line-height: 1.3; }
+  .ln-mini-card span { color: #4b3e30; line-height: 1.45; }
+
+  /* ── 下半区：翻版目录条（吸顶） + 第2~4版可滚动报纸内容 ── */
+  .ln-fold-hint {
+    margin: 10px 0 0; text-align: center; font-size: 10.5px; font-weight: 900; color: #7a4b1f;
+    letter-spacing: .08em; font-family: Consolas, "Microsoft YaHei UI", monospace;
+    border-top: 1.5px dashed #8a7558; padding-top: 6px;
+  }
+  .ln-sticky-nav {
+    position: sticky; top: 0; z-index: 12;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: #2b241c; color: #f7e4b4; padding: 5px 12px;
+    border-top: 1px solid #594937; border-bottom: 2px solid #7a4b1f;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+  }
+  .ln-nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .ln-nav-btn {
+    cursor: pointer; border: 1px solid rgba(247,228,180,0.35); background: rgba(255,255,255,0.06);
+    color: #f7e4b4; border-radius: 3px; padding: 2px 9px; font-size: 10.5px; font-weight: 800;
+  }
+  .ln-nav-btn:hover { background: #f7e4b4; color: #2b241c; }
+  .ln-nav-tip { font-size: 9.5px; color: #d6c5a3; font-family: Consolas, monospace; }
+
+  .ln-lower { padding: 12px 14px 16px; color: #1c1915; display: flex; flex-direction: column; gap: 14px; }
+  .ln-page-hd {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    border-top: 3px double #2b241c; border-bottom: 1.5px solid #2b241c; padding: 4px 4px;
+  }
+  .ln-page-hd b { font-size: 13.5px; font-weight: 900; color: #1f1810; letter-spacing: .06em; }
+  .ln-page-hd small { font-size: 10px; font-weight: 900; color: #7a4b1f; font-family: Consolas, monospace; }
+
+  /* 第二版：6 张报道图文卡片（点击展开报刊读者跟帖） */
+  .ln-news-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ln-story-card {
+    cursor: pointer; background: #fbf6e9; border: 1.5px solid #2b241c; border-radius: 4px; overflow: hidden;
+    display: flex; flex-direction: column; transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .ln-story-card:hover { box-shadow: 0 4px 12px rgba(43,36,28,0.28); transform: translateY(-1px); }
+  .ln-sc-cov { position: relative; height: 126px; overflow: hidden; border-bottom: 1px solid #2b241c; background: #221d17; }
+  .ln-sc-cov img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; display: block; }
+  .ln-sc-tag { position: absolute; top: 6px; left: 6px; background: #2b241c; color: #f7e4b4; font-size: 9.5px; font-weight: 900; padding: 1px 7px; border-radius: 2px; }
+  .ln-sc-tag.red { background: #c83e2b; color: #fff; }
+  .ln-sc-tag.teal { background: #1d5c57; color: #fff; }
+  .ln-sc-read { position: absolute; right: 6px; bottom: 5px; background: rgba(28,25,21,0.82); color: #f7e4b4; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+  .ln-sc-body { padding: 8px 10px 7px; }
+  .ln-sc-body h5 { margin: 0 0 3px; font-size: 13px; font-weight: 900; color: #19140f; line-height: 1.3; }
+  .ln-sc-body p { margin: 0; font-size: 11.2px; color: #473b2f; line-height: 1.48; }
+  .ln-sc-foot { margin-top: 6px; padding-top: 5px; border-top: 1px dotted #b7a58d; display: flex; justify-content: space-between; align-items: center; font-size: 9.8px; color: #7a4b1f; font-weight: 800; }
+  .ln-sc-replies { display: none; padding: 7px 10px; border-top: 1.5px dashed #8a7558; background: #efe5cc; font-size: 11px; color: #2b241c; }
+  .ln-story-card.open .ln-sc-replies { display: flex; flex-direction: column; gap: 5px; }
+  .ln-rep-row { display: flex; align-items: flex-start; gap: 6px; padding-bottom: 4px; border-bottom: 1px dotted #b8a68d; line-height: 1.42; }
+  .ln-rep-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ln-rep-row img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #2b241c; flex: 0 0 28px; margin-top: 1px; background: #fbf6e9; }
+  .ln-rep-row b { color: #7a2c1e; }
+
+  /* 第三版：三栏报刊分类副刊（悬赏委托 / 食肆推荐 / 跨星气象与列车时刻） */
+  .ln-classified {
+    display: grid; grid-template-columns: repeat(3, 1fr); background: #fbf6e9;
+    border: 1.5px solid #2b241c; border-radius: 4px; overflow: hidden;
+  }
+  .ln-cls-col { padding: 9px 11px; border-right: 1px dashed #8a7558; display: flex; flex-direction: column; gap: 6px; }
+  .ln-cls-col:last-child { border-right: none; }
+  .ln-cls-hd { background: #2b241c; color: #f7e4b4; font-size: 11px; font-weight: 900; padding: 2px 8px; margin: -9px -11px 2px; display: flex; justify-content: space-between; }
+  .ln-cls-item { font-size: 11px; line-height: 1.42; padding-bottom: 5px; border-bottom: 1px dotted #c5b49b; }
+  .ln-cls-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .ln-cls-item b { color: #1c1915; }
+  .ln-cls-item em { font-style: normal; color: #c83e2b; font-weight: 900; }
+  .ln-cls-item small { display: block; color: #6c5b47; font-size: 9.8px; }
+
+  /* 第四版：读者来信 & 编辑部回音壁 + 报纸印厂落款 */
+  .ln-letters { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .ln-qa { background: #fbf6e9; border: 1.5px solid #2b241c; border-left: 4px solid #7a4b1f; border-radius: 3px; padding: 8px 10px; font-size: 11.2px; line-height: 1.5; }
+  .ln-qa-q { display: flex; align-items: center; gap: 6px; font-weight: 900; color: #1c1915; margin-bottom: 4px; }
+  .ln-qa-q img, .ln-qa-a img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid #2b241c; flex: 0 0 28px; background: #fbf6e9; }
+  .ln-qa-a { display: flex; align-items: flex-start; gap: 6px; color: #47392b; padding-top: 5px; border-top: 1px dotted #b7a58d; }
+  .ln-colophon {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-top: 3px double #2b241c; padding: 9px 6px 2px; font-size: 10px; color: #5c4c3a; font-family: Consolas, "Microsoft YaHei UI", monospace;
+  }
+  .ln-colophon img { width: 26px; height: 26px; object-fit: contain; vertical-align: middle; margin-right: 6px; }
+  .ln-seal { border: 1.5px solid #c83e2b; color: #c83e2b; font-weight: 900; padding: 1px 7px; border-radius: 2px; transform: rotate(-2deg); }
+
+  /* 第五版：狸狸影像池（可筛选 · 含迁入剧情CG / 立绘拼合特刊 / 活动实拍 · 点击大图浏览） */
+  .ln-pool-tabs { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .ln-ptab {
+    cursor: pointer; border: 1.5px solid #2b241c; background: #fbf6e9; color: #2b241c;
+    border-radius: 3px; padding: 2px 9px; font-size: 10.5px; font-weight: 900; transition: .12s;
+  }
+  .ln-ptab:hover { background: #eadec3; }
+  .ln-ptab.active { background: #2b241c; color: #f7e4b4; }
+  .ln-pool-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ln-pool-card {
+    cursor: zoom-in; padding: 0; border: 1.5px solid #2b241c; border-radius: 3px;
+    background: #fbf6e9; overflow: hidden; text-align: left; display: flex; flex-direction: column;
+    transition: transform .13s ease, box-shadow .13s ease;
+  }
+  .ln-pool-card:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(43,36,28,0.32); }
+  .ln-pc-img { position: relative; aspect-ratio: 16 / 9; background: #1e1a15; overflow: hidden; }
+  .ln-pc-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .ln-pc-badge {
+    position: absolute; top: 4px; left: 4px; font-size: 8.5px; font-weight: 900;
+    padding: 1px 5px; border-radius: 2px; background: rgba(43,36,28,0.9); color: #f7e4b4;
+  }
+  .ln-pc-badge.composite { background: #c83e2b; color: #fff; }
+  .ln-pc-badge.event_photo { background: #1d5c57; color: #fff; }
+  .ln-pc-cap { padding: 5px 6px; font-size: 9.8px; line-height: 1.32; color: #2b241c; font-weight: 800; }
+
+  /* 记忆区 [CFG] 参数配置块 */
+  .mem-cfg-pre {
+    margin: 0; padding: 9px 12px; background: #090e19; color: #c4d0e6;
+    font-family: Consolas, "Microsoft YaHei UI", monospace; font-size: 11.4px; line-height: 1.66;
+    white-space: pre-wrap; border-top: 1px dashed rgba(223,192,123,0.22);
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     04 // 满血全平铺状态栏 & 角色档案（对标用户提供的《铃》模板 + 崩铁专属查漏补缺）
+     ════════════════════════════════════════════════════════════════════ */
+  .dos-wrap { display: flex; gap: 14px; padding: 14px; align-items: flex-start; }
+  .dos-info {
+    flex: 1; min-width: 0; border-radius: 8px; border: 1px solid rgba(223,192,123,0.34);
+    background: rgba(10,15,28,0.82); padding: 13px 15px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .dos-head { display: flex; align-items: center; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid rgba(223,192,123,0.24); }
+  .dos-ava { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--gold-hi); flex: 0 0 78px; background: #141c30; box-shadow: 0 4px 14px rgba(0,0,0,0.55); }
+  .dos-ava img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+  .dos-name { font-size: 17px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .dos-sub { font-size: 11px; color: var(--gold-hi); font-weight: 800; margin-top: 2px; }
+  .dos-badges { display: flex; align-items: center; gap: 10px; margin-left: auto; flex: 0 0 auto; }
+  .elem-ico { width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(255,255,255,0.28)); }
+  .path-emblem { width: 52px; height: 52px; object-fit: contain; opacity: .92; filter: drop-shadow(0 0 10px rgba(223,192,123,0.35)); }
+
+  .stat-row { display: flex; flex-direction: column; gap: 2px; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.11); font-size: 12.2px; }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-k { font-size: 10.5px; color: var(--gold); font-weight: 900; letter-spacing: .04em; font-family: Consolas, "Microsoft YaHei UI", monospace; }
+  .stat-v b { color: var(--orange); }
+  .tier-scale, .trust-stages { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+  .t-pill { font-size: 9.8px; font-weight: 900; padding: 1px 6px; border-radius: 3px; background: rgba(255,255,255,0.05); color: #7e89a2; border: 1px solid rgba(255,255,255,0.12); }
+  .t-pill.done { color: #d5def2; border-color: rgba(223,192,123,0.42); }
+  .t-pill.hit { background: var(--gold-hi); color: #0b101d; border-color: #fff; box-shadow: 0 0 8px rgba(247,228,180,0.45); }
+  .t-pill.burst { background: rgba(244,164,66,0.22); color: var(--orange); border-color: var(--orange); }
+  .bond-bar { height: 7px; background: #0a0f1c; border-radius: 99px; overflow: hidden; border: 1px solid rgba(223,192,123,0.35); margin-top: 4px; }
+  .bond-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--gold-hi)); }
+  .lc-mini { display: flex; align-items: center; gap: 9px; margin-top: 3px; }
+  .lc-mini img { width: 34px; height: 46px; object-fit: cover; border-radius: 3px; border: 1px solid var(--gold); flex: 0 0 34px; }
+
+  /* 右侧统一分层立绘舞台（支持 1 层合图 & 2 层像素对齐叠合视差！） */
+  .stage-card {
+    width: 304px; flex: 0 0 304px; border-radius: 8px; overflow: hidden;
+    border: 1.5px solid var(--gold); background: #0a0f1b;
+    display: flex; flex-direction: column; box-shadow: 0 12px 28px rgba(0,0,0,0.58);
+  }
+  .stage-vp {
+    position: relative; height: 396px; overflow: hidden;
+    background: radial-gradient(ellipse at 52% 42%, rgba(223,192,123,0.2), transparent 65%), #0c1222;
+  }
+  .stage-vp .sv-tattoo { position: absolute; right: -22px; top: 34px; width: 210px; opacity: .14; pointer-events: none; z-index: 1; }
+  .stage-vp .sv-word { position: absolute; left: 10px; top: 34px; font-size: 36px; font-weight: 900; font-style: italic; line-height: .95; color: rgba(255,255,255,0.06); z-index: 1; pointer-events: none; }
+  .stage-chip-l { position: absolute; top: 9px; left: 9px; z-index: 8; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 3px; background: rgba(9,13,24,0.88); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  .stage-chip-r { position: absolute; top: 9px; right: 9px; z-index: 8; font-size: 9.5px; font-weight: 900; padding: 2px 8px; border-radius: 3px; background: var(--gold-hi); color: #0c101b; }
+  .stage-layer-badge { position: absolute; left: 9px; bottom: 30px; z-index: 8; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 3px; background: rgba(8,12,22,0.82); border: 1px solid rgba(89,200,242,0.45); color: var(--cyan); font-family: Consolas, monospace; }
+  /* 像素对齐图层容器 */
+  .stage-layers { position: absolute; inset: 18px 4px 16px; z-index: 4; display: flex; align-items: flex-end; justify-content: center; }
+  .stage-layers img.ly { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transition: transform .35s ease, opacity .2s ease; pointer-events: none; }
+  .stage-layers img.ly-bg { z-index: 1; }
+  .stage-layers img.ly-fg { z-index: 2; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.68)); }
+  .stage-vp:hover .stage-layers.is-dual img.ly-bg { transform: scale(1.025) translateY(-3px); }
+  .stage-vp:hover .stage-layers.is-dual img.ly-fg { transform: scale(1.01) translateY(2px); }
+  .stage-plinth { position: absolute; bottom: 0; left: 0; right: 0; height: 28px; z-index: 7; background: linear-gradient(180deg, transparent, rgba(8,11,20,0.96)); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 11px 5px; font-size: 9.8px; font-weight: 900; color: var(--gold-hi); font-family: Consolas, monospace; }
+  .stage-dock { padding: 8px; background: rgba(7,10,19,0.96); border-top: 1px solid rgba(223,192,123,0.28); display: flex; flex-direction: column; gap: 5px; }
+  .stage-pills { display: flex; gap: 3px; flex-wrap: nowrap; padding: 2px; background: rgba(255,255,255,0.05); border: 1px solid rgba(223,192,123,0.28); border-radius: 999px; }
+  .sk-btn { flex: 1; cursor: pointer; border: none; border-radius: 999px; padding: 4px 3px; font-size: 10.5px; font-weight: 800; background: transparent; color: #b7c2d8; white-space: nowrap; }
+  .sk-btn.active { background: var(--gold-hi); color: #0c101b; font-weight: 900; }
+  .sk-btn.locked { cursor: not-allowed; color: #6d768a; background: rgba(0,0,0,0.32); border: 1px dashed rgba(223,192,123,0.26); }
+  .sp-lock-note { font-size: 9.5px; color: #e2b87c; line-height: 1.38; padding: 4px 7px; border-radius: 4px; background: rgba(223,192,123,0.08); border-left: 2.5px solid var(--orange); }
+
+  /* 无下拉全平铺档案扩展区（100% 还原《铃》模板结构 + 崩铁查漏补缺） */
+  .agent-frame { position: relative; max-height: 620px; overflow: hidden; background-size: cover; background-position: center; }
+  .agent-scroll { max-height: 620px; overflow-y: auto; background: rgba(8,12,24,0.72); backdrop-filter: blur(2px); scrollbar-width: thin; scrollbar-color: var(--gold) rgba(8,11,20,0.5); }
+  .unified-ext { margin: 0 14px 14px; padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(223,192,123,0.34); background: rgba(11,16,29,0.88); font-size: 12.2px; line-height: 1.62; }
+  /* 状态标签胶囊（对标彭言昌 [实时状态] 多标签风格） */
+  .state-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+  .st-tag {
+    font-size: 10.5px; font-weight: 800; padding: 1px 8px; border-radius: 4px;
+    background: rgba(89,200,242,0.11); border: 1px solid rgba(89,200,242,0.38); color: #cdeeff;
+  }
+  .st-tag.gold { background: rgba(223,192,123,0.14); border-color: rgba(223,192,123,0.48); color: var(--gold-hi); }
+  .drive-box {
+    margin-top: 3px; padding: 6px 10px; border-radius: 5px;
+    background: rgba(223,192,123,0.08); border-left: 3px solid var(--gold-hi); color: #f6efe0;
+    font-size: 12px; line-height: 1.5;
+  }
+  .preset-note {
+    font-size: 10px; color: #b8c8e2; padding: 4px 8px; border-radius: 4px;
+    background: rgba(89,200,242,0.08); border: 1px dashed rgba(89,200,242,0.34); line-height: 1.38;
+  }
+  .u-sec { font-size: 11px; font-weight: 900; color: var(--gold-hi); letter-spacing: .06em; padding: 6px 0 3px; border-bottom: 1.5px solid rgba(223,192,123,0.38); margin-top: 8px; font-family: Consolas, "Microsoft YaHei UI", monospace; }
+  .u-sec:first-child { margin-top: 0; }
+  .u-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .u-row { display: flex; flex-direction: column; gap: 1px; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.11); }
+  .u-row.full { grid-column: 1 / -1; }
+  .u-row b { font-size: 10.3px; color: var(--cyan); font-weight: 900; font-family: Consolas, "Microsoft YaHei UI", monospace; }
+  .u-row span { color: #eae6dc; }
+  .u-priv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+
+  /* 智库记忆表 & 行动指令 */
+  details.mem-wrap > details.mem-sec { margin: 8px 12px; border: 1px solid rgba(89,200,242,0.28); border-left: 3px solid var(--gold); border-radius: 5px; background: rgba(8,12,22,0.58); overflow: hidden; }
+  details.mem-wrap > details.mem-sec > summary { list-style: none; cursor: pointer; padding: 6px 10px; font-size: 12px; font-weight: 900; color: var(--gold-hi); }
+  details.mem-wrap > details.mem-sec > summary::-webkit-details-marker { display: none; }
+  table.mem-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.mem-tbl th, table.mem-tbl td { padding: 6px 9px; border-top: 1px solid rgba(255,255,255,0.08); text-align: left; }
+  table.mem-tbl th { background: rgba(223,192,123,0.12); color: var(--gold-hi); }
+
+  .act-box { padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .act-btn { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 9px 13px; text-align: left; font-size: 12.5px; font-weight: 800; color: var(--ink); background: rgba(16,22,38,0.92); border: 1px solid rgba(223,192,123,0.35); border-radius: 4px; transition: .15s; }
+  .act-btn:hover { background: var(--gold-hi); color: #0c101b; transform: translateX(2px); }
+  .act-ico { width: 24px; height: 24px; flex: 0 0 24px; display: flex; align-items: center; justify-content: center; background: rgba(223,192,123,0.16); color: var(--gold-hi); border: 1px solid var(--gold); font-size: 11px; font-weight: 900; }
+  .sr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 18px; font-size: 11px; color: var(--muted); border-top: 1px dashed rgba(223,192,123,0.28); font-family: Consolas, monospace; }
+  .sr-foot b { color: var(--gold-hi); } .sr-foot i { font-style: normal; color: var(--cyan); }
+
+  @media (max-width: 820px) {
+    .radar-unit, .dos-wrap, .ln-grid { flex-direction: column; grid-template-columns: 1fr; }
+    #mvR1:checked ~ .radar-unit, #mvR13:checked ~ .radar-unit { gap: 8px; }
+    #mvR1:checked ~ .radar-unit .map-glass, #mvR13:checked ~ .radar-unit .map-glass { border-radius: 8px; border-right: 2px solid var(--gold); }
+    .m1-stub, .m2-board, .stage-card { width: 100%; flex: none; }
+    .m1-notch { display: none; }
+    .sms-body, .act-box, .u-grid, .u-priv-grid, .ln-bottom, .ln-news-grid, .ln-classified, .ln-letters { grid-template-columns: 1fr; }
+    .ln-pool-grid { grid-template-columns: repeat(2, 1fr); }
+    .ln-cls-col { border-right: none; border-bottom: 1px dashed #8a7558; }
+  }
+</style>
+</head>
+<body>
+
+<header class="ctrl-dock">
+  <div class="ctrl-inner">
+    <div class="ctrl-row">
+      <span class="ctrl-lbl">细化版</span>
+      <div class="dock-note">已去地图剧情CG（全换纯建筑/风景） · <b>狸狸日报扩充 44 图影像池</b> · <b>完整 8 阶段思维链 + 4 区记忆仓</b> · <b>SP 锁已归入世界书分卷 1</b></div>
+      <button class="copy-css-btn" onclick="copyThemeCSS(this)">复制样式 CSS</button>
+    </div>
+    <div class="ctrl-row">
+      <span class="ctrl-lbl">星系 6 图</span>
+      <div class="map-btn-grp" id="mapSwitch"></div>
+    </div>
+  </div>
+</header>
+
+<main class="sr-shell">
+  <i class="clasp tl"></i><i class="clasp tr"></i><i class="clasp bl"></i><i class="clasp br"></i>
+
+  <div class="top-pill">
+    <span class="tp-left">
+      <img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ico_aeons.png" alt="HSR" />
+      <span class="tp-badge">A · 细化版</span>
+      <span>TRAILBLAZE 3.0 · 星穹车票精工 UI（对标 ZOOT 2.0 &amp; V2-A）</span>
+    </span>
+    <span class="tp-right">LOCAL_HSR // GITHUB READY</span>
+  </div>
+
+  <!-- 00 // 完整思维链 NOUS_CALC（全 8 阶段对齐 build_card.py 与 V2-A） -->
+  <details class="cot-box">
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">00</span>TRAILBLAZE // 质量管控与推演思维链（默认折叠 · 点击展开全 8 阶段）</span>
+      <span style="color:var(--gold);font-size:10.5px;font-weight:900;font-family:Consolas,monospace">NOUS_CALC // PHASE 0–5</span>
+    </summary>
+    <div class="cot-sub-wrap">
+      <details class="cot-sub" open>
+        <summary><span>▸ PHASE 0 // 输入辨析 · 防抢话与禁词锁</span><span class="sub-tag">// INPUT_GUARD</span></summary>
+        <pre class="mind-log">├─ 原始输入逐字锚定："先坐下来喝一口仙人快乐茶，顺便问停云小姐最近航道封锁的风声。"
+├─ 三维拆解：[台词]="挺提神的。顺便问一句，停云小姐待会儿有空聊聊最近航道封锁的事吗？" ｜ [动作]="端茶歇脚并望向星槎海" ｜ [系统指令]="无"
+├─ 防抢话双态：TB_GUARD = 关闭 → 允许补写 1~3 句自然衔接言行并用 [dlg u] 右气泡渲染（自设 OC 禁写 data-c="开拓者"）
+└─ 字数与文风：正文 1800~3000 纯汉字（叙述 ≥60% / 对话 ≤40%）｜ 全篇统一仅用「信用点」｜ 清零现实违和词（微信/人民币/高铁等）✓</pre>
+      </details>
+      <details class="cot-sub">
+        <summary><span>▸ PHASE 1 // 星历连续性 · 剧情坐标 · 经济与模式判定</span><span class="sub-tag">// TIME_SYNC</span></summary>
+        <pre class="mind-log">├─ 编年史定位：1.当前琥珀纪=第2158琥珀纪·罗浮初泊；2.当前剧情坐标=无（自由探索，预备衔接[剧情坐标：仙舟罗浮｜第一幕]）
+├─ 模式：【非战斗模式】 ｜ 推进：上轮 17:00 → 本轮 +15分 → 17:15（第1天·天幕微金）
+├─ 经济与停滞：信用点 5,000 → 茶饮支出 -120（示例待结算）→ 维持 5,000 基准预览 ｜ 停滞计数：0→0 ｜ 世界偏移新增：否
+├─ 命途共鸣波动：主·开拓（初触 28%）｜ 当前激活：物理·毁灭（星核安定，波动 0%）
+├─ 私信 FIFO 审计：姬子私信 4/5（≤5）· 停云私信 3/5（≤5）· 列车群聊 4/10（≤10）→ 下轮超出按序删前条 ✓
+└─ 远端星海脉动：工造司与流云渡今日傍晚星槎流量收紧，天舶司已增派巡检机巧鸟核验入港货单。</pre>
+      </details>
+      <details class="cot-sub">
+        <summary><span>▸ PHASE 2 // 战力分级（0–28 四维解耦）· 时间线与 SP 截断审计</span><span class="sub-tag">// POWER_AND_SP</span></summary>
+        <pre class="mind-log">├─ 战力三段锁定：
+│ ├─ 主控：星｜星穹列车｜常态层级4(战线骨干) +0 = 实战层级4｜物理·毁灭·近战削韧（星核爆发态另计 7）
+│ ├─ 三月七｜星穹列车｜常态层级5(地方精锐) +0 = 实战层级5｜冰·存护·六相冰盾与反击箭雨
+│ └─ 停云｜仙舟罗浮·天舶司｜常态层级4(战线骨干) +0 = 实战层级4｜雷·同谐·外交商略 S
+├─ 时间线与 SP 异格规则审计（详见世界书分卷 1 [01_SP异格锁]）：
+│ ├─ 三月七｜当前时期=1.x罗浮初泊｜相识=数周｜切除未来：禁提演武仪典巡猎(1224)与翁法罗斯长夜月，仅允许同形态真皮肤(1100101)
+│ └─ 停云｜当前时期=建木生变前夜｜相识=初见｜切除未来：严禁剧透幻胧伪装，严禁提前启用忘归人(1225)
+├─ 势力在籍与空间核验：星、三月七、丹恒、停云均确处星槎海中枢宣夜茶肆；丹恒同席静观其变 ✓
+└─ 在场共 4 人 → 锁定完整档案卡：星（精简主角） / 三月七（13+7全量） / 停云（接渡使）｜ 泛用路人：茶肆伙计（禁开档案）</pre>
+      </details>
+      <details class="cot-sub">
+        <summary><span>▸ PHASE 3 // 角色标定 · Anti-OOC · 200% 阻尼羁绊 · 故事暗写</span><span class="sub-tag">// CHAR_CALIB</span></summary>
+        <pre class="mind-log">├─ 逐人标定：三月七｜挚友｜桌边举相机｜形态=base(1001)；停云｜初见｜待入座｜形态=base(1202)
+├─ Anti-OOC 底线：
+│ ├─ 三月七 → 1.绝不刻薄冷血或长期消极摆烂；2.绝不自称知道六相冰之前的身世
+│ └─ 停云 → 1.绝不无缘无故失礼摆谱；2.当前节点绝不露出毁灭绝灭大君破绽
+├─ 角色故事分档暗写：
+│ ├─ 三月七 → 故事一｜体裁=拍立得留念｜75%铺垫：兴致勃勃给快乐茶挑逆光角度 → 25%暗收：偷偷检查丹恒闭眼照笑嘻嘻护着相册
+│ └─ 停云 → 故事一｜体裁=玉兆商讯｜75%铺垫：清点司辰宫礼单与茶点 → 25%暗收：指尖轻叩玉兆边缘，把停航真相轻巧压在笑意里
+└─ 同行羁绊结算：三月七 68% +0% → 68%（值得信赖｜1.x阻尼） ｜ 停云 42% +0% → 42%（萍水相逢｜初见）</pre>
+      </details>
+      <details class="cot-sub">
+        <summary><span>▸ PHASE 4A // NPC 四步认知流</span><span class="sub-tag">// COGNITION</span></summary>
+        <pre class="mind-log">三月七：1.感知 仙人快乐茶冷气与琥珀夕阳 ｜ 2.评估 主角总能找对地方歇脚，拍一张绝美合照正好发群里 ｜ 3.稳态 轻快雀跃 ｜ 4.先动与口吻 举高茶杯晃了晃 / “哎呀丹恒你别光看玉兆啦，快来合影！”
+停云：1.感知 刚登港的无名客主动打听航道封锁 ｜ 2.评估 此事牵涉仙舟防务却需稳住贵客礼遇 ｜ 3.稳态 温润从容 ｜ 4.先动与口吻 摇开折扇半掩笑意 / 轻声周旋、点到即止不漏机密</pre>
+      </details>
+      <details class="cot-sub">
+        <summary><span>▸ PHASE 4B // 星穹演算协议 (NOUS_CALC)</span><span class="sub-tag">// WORLD_SIM</span></summary>
+        <pre class="mind-log">基石锚定：星槎海中枢宣夜茶肆靠窗桌位；称谓维持“恩公/停云小姐/三月”；纯实景视觉锚点=金人巷/星槎海建筑夜景（禁误挂剧情人像CG）
+真实审查与星球物象：真实7条自检✓｜①视觉 琉璃天幕琥珀斜阳与青芒星槎尾焰 ②听觉 醒木与茶汤沸腾轻响 ③触觉 玻璃茶杯凉润水汽 ④嗅味觉 桂花甜香与微辣烤串油烟
+自主权议程：丹恒在侧安静核对太卜司通告；景元正在神策府阅卷暂不露面；阿狸二号在巷口偷拍头版
+动态推演：[现场演进]茶肆渐入晚市高峰 ｜ [远端回响]流云渡宵禁前核检趋严 ｜ [下轮伏笔]①停云或顺势引荐至司辰宫 ②远处货运星槎突然偏航预警</pre>
+      </details>
+      <details class="cot-sub">
+        <summary><span>▸ PHASE 4C // 战斗裁定与跨世界观对标</span><span class="sub-tag">// COMBAT</span></summary>
+        <pre class="mind-log">未触发（当前为非战斗模式；若进入交战，将按层级差 Δ、属性弱点韧性条、动作经济与伤损锁死四步展开裁定）。</pre>
+      </details>
+      <details class="cot-sub">
+        <summary><span>▸ PHASE 5 // 基线回读 · 去重 · 四幕 · 频道与 ASTRA_VAULT</span><span class="sub-tag">// FINAL_AUDIT</span></summary>
+        <pre class="mind-log">├─ 基线与去重：7项基线承接✓ ｜ 近三轮去重（茶肆开篇/拍照动作/天幕微金光影）✓
+├─ 正文四幕：一幕（星槎入港夕照） → 二幕（快乐茶打趣） → 三幕（丹恒与停云切入） → 四幕（白描定格，零鸡汤零提问）
+├─ 频道本地化：狸狸日报 VOL.2158 第042期（全 5 版含 44 图影像池 + 可缩放四格漫画 + Q版评论头像 + 信用点分类副刊）✓
+└─ ASTRA_VAULT 9变量：上L=1 上S=1 上总=否 → 清空=否 本S=2 剩=4 本总=否 本L=1 ✓</pre>
+      </details>
+    </div>
+  </details>
+
+  <!-- 01 // 全校准星轨地图仪 -->
+  <details class="sr-panel map-panel" open>
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">MAP-3.0</span><span id="locName">仙舟「罗浮」· 星槎海中枢</span></span>
+      <span style="font-size:11px;color:var(--muted)" id="locMeta">官方多层航图 · 安全区 · 信用点 5,000</span>
+    </summary>
+    <div class="map-css-host">
+      <input type="radio" class="mv-radio" name="tb_map_mv" id="mvR1" />
+      <input type="radio" class="mv-radio" name="tb_map_mv" id="mvR2" />
+      <input type="radio" class="mv-radio" name="tb_map_mv" id="mvR3" />
+      <input type="radio" class="mv-radio" name="tb_map_mv" id="mvR13" checked />
+      <div class="mv-inline-bar">
+        <div class="mv-tabs" role="tablist">
+          <label class="mv-tab" for="mvR1">M1 · 车票存根</label>
+          <label class="mv-tab" for="mvR2">M2 · 星轨站牌</label>
+          <label class="mv-tab" for="mvR3">M3 · 全景铭牌</label>
+          <label class="mv-tab" for="mvR13">M1+M3 · 融合<span class="fusion-tag">默认</span></label>
+        </div>
+        <span class="mv-hint">PURE CSS · 已去除左下命途图标</span>
+      </div>
+      <div class="radar-unit">
+        <div class="map-glass" id="mapGlass">
+          <img id="mapBgImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_cal_luofu.png" alt="星系地图" />
+          <img class="m3-corner tl" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_corner_deco.png" alt="" />
+          <img class="m3-corner tr" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_corner_deco.png" alt="" />
+          <img class="m3-corner bl" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_corner_deco.png" alt="" />
+          <img class="m3-corner br" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_corner_deco.png" alt="" />
+          <img class="m3-compass-wm" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_compass_real.png" alt="" />
+          <div class="map-hd-badge">
+            <button type="button" class="map-hd-back" id="mapViewToggle" title="切换：官方多层航图 / 实景剧情画面">↩</button>
+            <div class="map-hd-txt">
+              <b id="mapHdZh">仙舟「罗浮」</b>
+              <small><span id="mapHdEn">THE XIANZHOU LUOFU</span><span class="map-mode-chip" id="mapModeChip">校准航图 · 点 ↩ 看实景</span></small>
+            </div>
+          </div>
+          <div class="map-wm"><small id="mapWmEn">XIANZHOU LUOFU</small><b id="mapWmZh">罗浮</b></div>
+          <div class="map-pins" id="mapPins"></div>
+        </div>
+
+        <aside class="m1-stub">
+          <i class="m1-notch top"></i><i class="m1-notch bot"></i>
+          <div class="m1-head">
+            <img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/train_crest_front.png" alt="列车徽记" />
+            <div class="m1-brand"><b>ASTRAL EXPRESS</b><small id="m1PassNo">NO. 2158-LF02</small></div>
+          </div>
+          <div class="m1-route">
+            <div class="m1-ep"><span>FROM · 始发</span><b id="m1From">雅利洛-VI</b></div>
+            <div class="m1-arrow">✦ 跃迁 ✦</div>
+            <div class="m1-ep dest"><span>TO · 抵达</span><b id="m1To">仙舟「罗浮」</b></div>
+          </div>
+          <div class="m1-fusion-extra">
+            <div class="m1-fe-row"><span>CLASS</span><b>观景头等席</b></div>
+            <div class="m1-fe-row"><span>TICKET</span><b>星轨专票</b></div>
+            <div class="m1-fe-row"><span>BERTH</span><b id="m1FeBerth">罗浮星轨线</b></div>
+            <div class="m1-fe-status">● SIGNAL ONLINE</div>
+          </div>
+          <div class="m1-tear"></div>
+          <div class="m1-grid">
+            <div class="m1-kv"><span>CAR / GATE</span><b id="m1CarGate">01 · G04</b></div>
+            <div class="m1-kv hi"><span>AMBER ERA</span><b>2158</b></div>
+            <div class="m1-kv"><span>信用点</span><b id="m1Curr">5,000 信用点</b></div>
+            <div class="m1-kv"><span>当前站</span><b id="m1Stop">星槎海中枢</b></div>
+          </div>
+          <div class="m1-foot">
+            <div class="m1-stamp-row"><img class="m1-pass-ico" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/pass_special.png" alt="星轨专票" /><span class="m1-valid">VALID · 已验</span></div>
+            <div class="m1-barcode"></div>
+            <div class="m1-bc-txt"><span>TRAILBLAZE 3.0</span><span id="m1LineCode">LINE-02</span></div>
+          </div>
+        </aside>
+
+        <aside class="m2-board">
+          <div class="m2-head">
+            <div class="m2-head-l">
+              <img class="m2-train-ico" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ico_train.png" alt="星穹列车" />
+              <div><div class="m2-line-code" id="m2LineCode">LINE-02</div><div class="m2-line-sub" id="m2LineName">罗浮星轨线</div></div>
+            </div>
+            <span class="m2-era-pill">AE 2158</span>
+          </div>
+          <div class="m2-cur-bar"><span>当前锚点</span><b id="m2CurStop">星槎海中枢</b></div>
+          <div class="m2-stops" id="stationList"></div>
+          <div class="m2-foot">
+            <img class="m2-compass" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_compass_real.png" alt="星轨罗盘" />
+            <div class="m2-foot-txt"><b>轨道畅通 · 已泊港</b><span>点击站点联动航图</span></div>
+            <button type="button" class="m2-mini-btn" id="m2SceneBtn">看实景</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="m3-plaque">
+        <div class="m3-left">
+          <img class="m3-crest" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/bp_badge_gold.png" alt="无名客勋章" />
+          <div class="m3-title"><b>星穹列车 · 观景航图车牌</b><small id="m3RouteEn">ASTRAL EXPRESS // LINE-02 · AE 2158</small></div>
+        </div>
+        <div class="m3-center">
+          <div class="m3-dest-pill"><span class="orig" id="m3From">雅利洛-VI</span><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ico_train.png" alt="" /><span class="dest" id="m3To">仙舟「罗浮」</span></div>
+          <img class="m3-rail-div" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/rail_jump_line.png" alt="" />
+          <div class="m3-subline" id="m3CurStop">当前停靠：星槎海中枢 · 安全区 · 5,000 信用点</div>
+        </div>
+        <button type="button" class="m3-ticket-btn" id="m3TicketToggle"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ticket_express.png" alt="车票" /><span>检票切换<small id="m3TicketHint">航图 → 实景</small></span></button>
+      </div>
+    </div>
+    <div class="env-deck">
+      <div class="env-rail">
+        <div><span class="ev-tag">NOW</span><span id="envText">仙舟「罗浮」· 晴朗 · 天幕微金 ｜ 17:15 ｜ 星槎海中枢</span></div>
+        <span class="env-sec-pill" id="envSec">安全区 · 5,000 信用点</span>
+      </div>
+      <div class="vcr-prog"><i></i></div>
+    </div>
+    <div class="navi-body">
+      <div class="tb-hd">[STAR_RAIL_NAVI · 剧情节点]</div>
+      当前坐标：<span id="naviStop">星槎海中枢</span>（自由探索） ｜ 下一主线：`[剧情坐标：仙舟罗浮｜第一幕]` ｜ 世界偏离：暂无不可逆变动
+    </div>
+  </details>
+
+  <!-- 02 // 正文与大圆头像气泡 -->
+  <section class="sr-panel sr-story">
+    <p class="story-p">斜阳把星槎海中枢的琉璃天幕染成一层温热的琥珀色。无数客运星槎沿着玉界航道缓缓滑落，尾焰拖出的细碎青芒落在青石长阶上，混着街角烤饼与茶汤沸腾的热气，把这座悬停星海的巨舰酿出了人间集市最踏实的烟火味。</p>
+    <div class="dlg">
+      <div class="dlg-bubble">
+        <div class="dlg-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_m7.png" alt="三月七" /></div>
+        <div><div class="dlg-name">三月七 // 存护 · 冰</div><div class="dlg-text">“哇！这杯叫『仙人快乐茶』的东西还在冒凉气呢——丹恒你别光看玉兆啦，快来合影！”</div></div>
+      </div>
+    </div>
+    <div class="dlg u">
+      <div class="dlg-bubble">
+        <div class="dlg-ava"><img class="js-tb-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_stelle.png" alt="开拓者" /></div>
+        <div><div class="dlg-name" id="dlgTbName">星 // 星穹列车 · 无名客</div><div class="dlg-text">“挺提神的。顺便问一句，停云小姐待会儿有空聊聊最近航道封锁的事吗？”</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02-B // 个人手机 SMS（严格上限：单聊 5 条 / 群聊 10 条 · FIFO 自动清除最旧） -->
+  <details class="sr-panel" open>
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">PHONE SMS</span>个人手机短信与群聊（私信 ≤5 条 · 群聊 ≤10 条 · 超出按序删除前条）</span>
+      <span style="font-size:11px;color:var(--gold)">实时 FIFO 演练</span>
+    </summary>
+    <div class="sms-body">
+      <div class="sms-left" id="smsContacts">
+        <button class="sms-contact active" data-ch="himeko">
+          <div class="sms-cava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_himeko.png" alt="姬子" /></div>
+          <div>姬子<span class="sms-csub">［私信 · 上限 5 条］</span></div>
+        </button>
+        <button class="sms-contact" data-ch="ty">
+          <div class="sms-cava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_ty.png" alt="停云" /></div>
+          <div>停云<span class="sms-csub">［私信 · 上限 5 条］</span></div>
+        </button>
+        <button class="sms-contact" data-ch="group">
+          <div class="sms-cava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_pom.png" alt="帕姆" /></div>
+          <div>列车一家人群聊<span class="sms-csub">［群聊 · 上限 10 条］</span></div>
+        </button>
+        <div class="sms-cap-rule">
+          <b>滚动留存规则：</b><br>
+          · 单条私信最多保留 <b>5</b> 条<br>
+          · 群聊最多保留 <b>10</b> 条<br>
+          · 下一轮回复超出上限时，自动<b>按序删除最前面旧消息</b>。点右侧选项可连点实测！
+        </div>
+      </div>
+      <div class="sms-right">
+        <div class="sms-head"><span id="smsHeadTitle">姬子 · 星穹列车（私信）</span><span class="sms-counter" id="smsCounter">4 / 5</span></div>
+        <div class="sms-stream" id="smsStream"></div>
+        <div class="sms-trim-toast" id="smsToast"></div>
+        <div class="sms-replies" id="smsReplies"></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 03 // 狸狸日报 · 定稿可滚动报刊（第 1 版头版 + 第 2~4 版街巷热议/分类副刊/读者来信） -->
+  <details class="sr-panel" open>
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">LIMAO NEWS</span>狸狸日报 · VOL.2158 第 042 期（可滚动翻阅第 1~4 版）</span>
+      <span style="font-size:11px;color:var(--gold)">下滑翻阅副刊 ▾</span>
+    </summary>
+    <div class="ln-wrap">
+      <div class="ln-scroll" id="limaoScroll">
+        <!-- ══ 第 1 版 · 头版（保持已认可上半区原样） ══ -->
+        <div class="ln-paper" id="lnPage1">
+          <div class="ln-masthead">
+            <div class="ln-brand">
+              <img class="mascot" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_mascot.png" alt="狸狸日报" />
+              <div>
+                <h3>狸狸日报 · LIMAO NEWS</h3>
+                <small>INTERASTRAL EXPRESS EDITION // 星际特刊 · 仙舟罗浮同步号</small>
+              </div>
+            </div>
+            <div class="ln-meta">
+              <span class="ln-vol">VOL. 2158 · 第 042 期</span><br>
+              晴朗 · 天幕微金 ｜ 17:15
+            </div>
+          </div>
+          <div class="ln-grid">
+            <article class="ln-lead">
+              <div class="ln-lead-img">
+                <img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_post_express.png" alt="列车头版" />
+                <span class="ln-stamp">头版独家</span>
+              </div>
+              <div class="ln-lead-body">
+                <h4>星穹列车泊港罗浮！无名客现身星槎海宣夜茶肆</h4>
+                <p>本社前线狸记者直击：列车观景车厢于今日傍晚准点停靠，姬子小姐确认航线无异常。两位年轻乘客刚下星槎便直奔宣夜茶肆体验「仙人快乐茶」，随行粉色头发少女更是连拍十七张合照。</p>
+                <div class="ln-byline"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff2.png" alt="记者" /><span>特派员：阿狸二号 ｜ 摄影：三月七（代供）｜ 热度 9,420</span></div>
+              </div>
+            </article>
+            <div class="ln-side">
+              <div class="ln-comic-box">
+                <div class="ln-sec-hd"><span>今日四格连载 · 狸狸剧场</span><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_jelly1.png" alt="" /></div>
+                <div class="ln-comic-row">
+                  <button type="button" class="ln-comic-btn" onclick="openComic(0)" title="点击单独放大第 1 篇"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_comic1.png" alt="四格1" /><span class="ln-comic-zoom">🔍 1</span></button>
+                  <button type="button" class="ln-comic-btn" onclick="openComic(1)" title="点击单独放大第 2 篇"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_comic2.png" alt="四格2" /><span class="ln-comic-zoom">🔍 2</span></button>
+                  <button type="button" class="ln-comic-btn" onclick="openComic(2)" title="点击单独放大第 3 篇"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_comic3.png" alt="四格3" /><span class="ln-comic-zoom">🔍 3</span></button>
+                </div>
+              </div>
+              <div class="ln-comic-box">
+                <div class="ln-sec-hd"><span>编辑部快评 · 街巷热榜</span><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_jelly2.png" alt="" /></div>
+                <div class="ln-hot-item"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff6.png" alt="" /><div><b>花火夜袭演播厅？</b><small>二相乐园专讯：某双马尾乐子人又在派发可疑按钮……</small></div></div>
+                <div class="ln-hot-item"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff5.png" alt="" /><div><b>灰毛狸面具潮流兴起！</b><small>罗浮青年争相模仿，太卜司提醒切勿翻找公用垃圾桶。</small></div></div>
+                <div class="ln-hot-item"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff1.png" alt="" /><div><b>青雀午休三缺一告急</b><small>疑似遭符玄大人法眼精准锁定，帝垣琼玉局暂时休战。</small></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="ln-bottom">
+            <div class="ln-mini-card"><b>【天舶司公告】</b><span>傍晚星槎流量密集，请沿玉界航标有序泊港，切勿竞速超车。</span></div>
+            <div class="ln-mini-card"><b>【金人巷美食】</b><span>高阿姨烤串甜辣酱限时回归，龙女大人已连续三晚偷偷打卡。</span></div>
+            <div class="ln-mini-card"><b>【星际天气】</b><span>匹诺康尼永夜微醺爵士夜；雅利洛-VI 行政区小雪 -12°C。</span></div>
+          </div>
+          <div class="ln-fold-hint">▾▾▾ 继续向下滚动 · 第 2 版街巷热议 / 第 3 版分类副刊 / 第 4 版读者来信 / 第 5 版影像池 ▾▾▾</div>
+        </div>
+
+        <!-- ══ 吸顶翻版目录条 ══ -->
+        <nav class="ln-sticky-nav" aria-label="狸狸日报翻版目录">
+          <div class="ln-nav-links">
+            <button type="button" class="ln-nav-btn" onclick="jumpLimao('lnPage1')">第1版 · 头版</button>
+            <button type="button" class="ln-nav-btn" onclick="jumpLimao('lnPage2')">第2版 · 街巷热议 (6)</button>
+            <button type="button" class="ln-nav-btn" onclick="jumpLimao('lnPage3')">第3版 · 分类副刊</button>
+            <button type="button" class="ln-nav-btn" onclick="jumpLimao('lnPage4')">第4版 · 读者来信</button>
+            <button type="button" class="ln-nav-btn" onclick="jumpLimao('lnPage5')">第5版 · 影像池 (31+)</button>
+          </div>
+          <span class="ln-nav-tip">点击报道卡展开跟帖 · 点击影像放大</span>
+        </nav>
+
+        <!-- ══ 第 2~4 版 · 可滚动下半区 ══ -->
+        <div class="ln-lower">
+          <!-- 第 2 版：街巷热议与特派图文（6 张全新不重复官图 + 点击展开读者跟帖） -->
+          <div class="ln-page-hd" id="lnPage2">
+            <b>第 2 版 · 街巷热议与特派图文</b>
+            <small>LOCAL FEED // 6 STORIES · 点击卡片展开跟帖</small>
+          </div>
+          <div class="ln-news-grid">
+            <article class="ln-story-card open" onclick="this.classList.toggle('open')">
+              <div class="ln-sc-cov"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_news_mascot_crew.png" alt="列车小动物" /><span class="ln-sc-tag red">热门连载</span><span class="ln-sc-read">已读 · 3.8k</span></div>
+              <div class="ln-sc-body">
+                <h5>限量版「列车小动物立牌」抢购空前，球棒灰狸断货！</h5>
+                <p>星槎海杂货摊今晨开售五款 Q 版木雕立牌，其中手扛球棒的灰毛狸猫开摊三分钟售罄，摊主紧急连夜加刻。</p>
+                <div class="ln-sc-foot"><span>记者：阿狸一号</span><span>▾ 3 条跟帖</span></div>
+              </div>
+              <div class="ln-sc-replies">
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_m7.png" alt="三月七Q版" /><span><b>三月七：</b>哼哼，我抢到了最后一只冰蓝色小兔！灰毛那只留给主角了。</span></div>
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_dh.png" alt="丹恒Q版" /><span><b>丹恒：</b>……为什么旁边那只冷脸小猫跟我那么像。</span></div>
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff2.png" alt="" /><span><b>狸小编：</b>据可靠消息，明天中午补货二十套，先到先得！</span></div>
+              </div>
+            </article>
+
+            <article class="ln-story-card" onclick="this.classList.toggle('open')">
+              <div class="ln-sc-cov"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_news_teashop.png" alt="街角茶饮" /><span class="ln-sc-tag teal">市井探店</span><span class="ln-sc-read">未读 · 2.1k</span></div>
+              <div class="ln-sc-body">
+                <h5>实探星槎海新晋冷饮窗：半糖「仙人快乐茶」是否更解暑？</h5>
+                <p>本社编辑暗访柜台，老板拍胸脯表示少冰五分糖才是罗浮本地打工人的续命黄金比例，加冰草更佳。</p>
+                <div class="ln-sc-foot"><span>记者：阿狸四号</span><span>▾ 2 条跟帖</span></div>
+              </div>
+              <div class="ln-sc-replies">
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_qq.png" alt="" /><span><b>青雀：</b>太对了！下午摸鱼来一杯，连打十圈都不困！</span></div>
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_fx.png" alt="符玄Q版" /><span><b>符玄：</b>青雀，明日辰时把太卜司茶饮开销报表交上来。</span></div>
+              </div>
+            </article>
+
+            <article class="ln-story-card" onclick="this.classList.toggle('open')">
+              <div class="ln-sc-cov"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_news_reporter.png" alt="特派狸记者" /><span class="ln-sc-tag">编辑部日记</span><span class="ln-sc-read">已读 · 1.5k</span></div>
+              <div class="ln-sc-body">
+                <h5>本社新配「黄壳广角镜」首拍测试：抓拍星槎绝不糊片！</h5>
+                <p>刚领到装备的紫衣阿狸记者一路狂按快门，结果三百张废片里有两百张都是自己忘摘镜头盖的鼻子特写。</p>
+                <div class="ln-sc-foot"><span>记者：紫镜阿狸</span><span>▾ 2 条跟帖</span></div>
+              </div>
+              <div class="ln-sc-replies">
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff3.png" alt="" /><span><b>主编：</b>本月奖金先扣一罐蜂蜜柚子茶，下不为例。</span></div>
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_gnf.png" alt="" /><span><b>桂乃芬：</b>哈哈哈老铁，这段发视频肯定火！</span></div>
+              </div>
+            </article>
+
+            <article class="ln-story-card" onclick="this.classList.toggle('open')">
+              <div class="ln-sc-cov"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_news_train_booth.png" alt="列车小摊" /><span class="ln-sc-tag teal">文旅快讯</span><span class="ln-sc-read">未读 · 2.4k</span></div>
+              <div class="ln-sc-body">
+                <h5>仿「星穹列车」餐车快闪亭落地长乐天，车票明信片免费盖章</h5>
+                <p>不少旅客专程排起长队打卡车厢木窗造型，摊位旁还出售缩小版帕姆钥匙扣与复古车票夹。</p>
+                <div class="ln-sc-foot"><span>记者：阿狸五号</span><span>▾ 2 条跟帖</span></div>
+              </div>
+              <div class="ln-sc-replies">
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_pom.png" alt="" /><span><b>帕姆：</b>要是能顺便把本列车长的徽章印得威风一点就更好帕！</span></div>
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_himeko.png" alt="姬子Q版" /><span><b>姬子：</b>看来我们也可以把列车周边摊位也支起来呢。</span></div>
+              </div>
+            </article>
+
+            <article class="ln-story-card" onclick="this.classList.toggle('open')">
+              <div class="ln-sc-cov"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_news_mecha.png" alt="街头机甲" /><span class="ln-sc-tag red">街头直击</span><span class="ln-sc-read">热议 · 4.6k</span></div>
+              <div class="ln-sc-body">
+                <h5>二相乐园跨界巡演彩排：粉黑重装机甲现身中心步行街摆拍</h5>
+                <p>围观观众大喊「来个骑士踢！」，演职人员表示装甲自带扩音与彩带喷射器，绝无破坏路面计划。</p>
+                <div class="ln-sc-foot"><span>记者：阿狸六号</span><span>▾ 2 条跟帖</span></div>
+              </div>
+              <div class="ln-sc-replies">
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_yq.png" alt="彦卿Q版" /><span><b>彦卿：</b>这机甲的转身速度……有机会真想切磋两招。</span></div>
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff6.png" alt="" /><span><b>狸小编：</b>巡演门票已开抢，提醒大家带好护目镜防彩带！</span></div>
+              </div>
+            </article>
+
+            <article class="ln-story-card" onclick="this.classList.toggle('open')">
+              <div class="ln-sc-cov"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_news_goldtree.png" alt="金树夜景" /><span class="ln-sc-tag">星空摄影</span><span class="ln-sc-read">置顶 · 6.2k</span></div>
+              <div class="ln-sc-body">
+                <h5>本季最佳投稿：《星海浮岛与琥珀金树》高清壁纸版</h5>
+                <p>无名客线人于夜半航线外廊远摄所得，倒映星河的镜面湖泊与金色华盖如梦似幻，编辑部一致评定头赏。</p>
+                <div class="ln-sc-foot"><span>投稿：匿名星海旅人</span><span>▾ 2 条跟帖</span></div>
+              </div>
+              <div class="ln-sc-replies">
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_welt.png" alt="瓦尔特Q版" /><span><b>瓦尔特：</b>构图沉稳，光影过渡极具星海纵深感，难得佳作。</span></div>
+                <div class="ln-rep-row"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_m7.png" alt="三月七Q版" /><span><b>三月七：</b>呜哇！输了一筹，下次我也要去蹲这个机位！</span></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- 第 3 版：分类副刊（三栏报刊虚线格） -->
+          <div class="ln-page-hd" id="lnPage3">
+            <b>第 3 版 · 分类副刊（悬赏委托 · 市井食肆 · 跨星气象）</b>
+            <small>CLASSIFIEDS &amp; SCHEDULE</small>
+          </div>
+          <div class="ln-classified">
+            <div class="ln-cls-col">
+              <div class="ln-cls-hd"><span>悬赏与委托栏</span><span>BOUNTY</span></div>
+              <div class="ln-cls-item"><em>[急]</em> <b>寻走失机巧鸟一只</b><small>工造司外围 · 酬金 800 信用点（会骂人，勿吓它）</small></div>
+              <div class="ln-cls-item"><em>[募]</em> <b>模拟宇宙内测记录员</b><small>黑塔空间站 · 包食宿 + 信用点 2,000</small></div>
+              <div class="ln-cls-item"><b>金人旧巷商铺盘货帮手</b><small>长乐天 · 酬金 1,200 信用点 + 烤串管够</small></div>
+              <div class="ln-cls-item"><b>演武仪典场地清扫志愿</b><small>星槎海泊港 · 赠送签名木牌一枚</small></div>
+            </div>
+            <div class="ln-cls-col">
+              <div class="ln-cls-hd"><span>市井食肆寻味榜</span><span>FOOD</span></div>
+              <div class="ln-cls-item"><b>宣夜茶肆 · 仙人快乐茶</b><small>TOP 1 ｜ 清爽解暑，冰饮配瓜子最佳</small></div>
+              <div class="ln-cls-item"><b>高阿姨烤串 · 甜辣双拼</b><small>TOP 2 ｜ 晚八点出摊，建议错峰排队</small></div>
+              <div class="ln-cls-item"><b>不夜侯 · 酥酪与清茗</b><small>TOP 3 ｜ 适合约谈公事与安静歇脚</small></div>
+              <div class="ln-cls-item"><b>列车餐车 · 姬子实验咖啡</b><small>特别预警 ｜ 胆量 Lv.19 以上方可挑战</small></div>
+            </div>
+            <div class="ln-cls-col">
+              <div class="ln-cls-hd"><span>跨星航线气象台</span><span>WEATHER</span></div>
+              <div class="ln-cls-item"><b>空间站「黑塔」</b><small>轨道静默 · 星云清晰 ｜ LINE-00 畅通</small></div>
+              <div class="ln-cls-item"><b>雅利洛-VI</b><small>行政区小雪 -12°C ｜ LINE-01 准点</small></div>
+              <div class="ln-cls-item"><b>仙舟「罗浮」</b><small>天幕微金 · 晴 ｜ LINE-02 泊港中</small></div>
+              <div class="ln-cls-item"><b>匹诺康尼 / 翁法罗斯 / 二相乐园</b><small>永夜微醺 · 日冕暖风 · 烟花盛演</small></div>
+            </div>
+          </div>
+
+          <!-- 第 4 版：读者来信 & 编辑部回音壁 + 报社落款 -->
+          <div class="ln-page-hd" id="lnPage4">
+            <b>第 4 版 · 读者来信与编辑部回音壁</b>
+            <small>LETTERS TO LIMAO</small>
+          </div>
+          <div class="ln-letters">
+            <div class="ln-qa">
+              <div class="ln-qa-q"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_stelle.png" alt="星Q版" />来信 01｜「星槎海买的手信咖啡豆，能带回观景车厢吗？」</div>
+              <div class="ln-qa-a"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff2.png" alt="" /><span><b>阿狸回复：</b>可以帕！只要密封好别撒在帕姆刚拖完的地毯上，不然连人带豆都会被请去洗窗！</span></div>
+            </div>
+            <div class="ln-qa">
+              <div class="ln-qa-q"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_bl.png" alt="白露Q版" />来信 02｜「晚上偷溜出来吃夜宵怎么避开丹鼎司前辈？」</div>
+              <div class="ln-qa-a"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_staff4.png" alt="" /><span><b>阿狸回复：</b>龙女大人您这匿名投稿也太明显啦！建议走星槎海东侧石阶……本报绝不泄密（小声）。</span></div>
+            </div>
+          </div>
+
+          <!-- 第 5 版：狸狸日报扩充影像池（原地图迁入剧情 CG + 立绘拼合特刊 + 活动合照） -->
+          <div class="ln-page-hd" id="lnPage5">
+            <b>第 5 版 · 狸狸影像池（剧情 CG · 立绘拼合特刊 · 活动实拍）</b>
+            <div class="ln-pool-tabs" id="lnPoolTabs">
+              <button type="button" class="ln-ptab active" data-cat="all">全部</button>
+              <button type="button" class="ln-ptab" data-cat="composite">立绘拼合 (4)</button>
+              <button type="button" class="ln-ptab" data-cat="story_cg">剧情 CG (19)</button>
+              <button type="button" class="ln-ptab" data-cat="event_photo">活动实拍 (8)</button>
+            </div>
+          </div>
+          <div class="ln-pool-grid" id="lnPoolGrid"></div>
+
+          <div class="ln-colophon">
+            <div><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_mini.png" alt="" />发行：狸狸日报社 × 星穹列车联合特印 ｜ 琥珀纪 2158 第 042 期 ｜ 影像池已收录 44 张官图与拼合特刊！</div>
+            <span class="ln-seal">已校印 · 全 5 版</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 04-A // 主角状态栏（参考明日方舟精炼结构：基础/实时/装备信用点/核心驱动力/势力声望；星↔穹模板可保留作主角或NPC） -->
+  <details class="sr-panel" open>
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">MONITOR</span>主角状态栏 · <span id="tbSumName">星（Stelle）</span>（预设模板 · 自设OC通用 · 已精简）</span>
+      <span style="font-size:11px;color:var(--gold)" id="tbSumMeta">毁灭 · 物理 ｜ 层级 4</span>
+    </summary>
+    <div class="agent-frame">
+      <div class="agent-scroll">
+        <div class="dos-wrap">
+          <div class="dos-info">
+            <div class="dos-head">
+              <div class="dos-ava"><img class="js-tb-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_stelle.png" alt="开拓者" /></div>
+              <div>
+                <div class="dos-name" id="tbName">星（Stelle）</div>
+                <div class="dos-sub" id="tbSub">星穹列车 · 无名客 // 星核宿主 · 物理 · 毁灭</div>
+              </div>
+              <div class="dos-badges">
+                <img class="elem-ico" id="tbElem" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/elem_physical.png" alt="属性" />
+                <img class="path-emblem" id="tbPath" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/path_warrior.png" alt="命途" />
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <span class="stat-k">[基础档案] 名字/代号 ｜ 性别 ｜ 种族 ｜ 阵营 ｜ 当前职能</span>
+              <div class="stat-v" id="tbBasicInfo"><b>星（Stelle）</b> ｜ 女 ｜ 未知（星核载体） ｜ 星穹列车 ｜ 无名客（先遣开拓 · 战线骨干）</div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[命途与战力] 0–28 四维解耦标尺（常态 vs 星核爆发）</span>
+              <div class="stat-v" id="tbPathInfo">主命途：<b>开拓（常驻）</b> ｜ 当前激活：<b>物理 · 毁灭</b> ｜ 星魂 <b>E2</b> ｜ 星核安定度：<b>稳定（波动 0%）</b></div>
+              <div class="tier-scale">
+                <span class="t-pill done">0 平民</span><span class="t-pill done">2 正规</span>
+                <span class="t-pill hit">4 骨干</span><span class="t-pill burst">7 爆发态</span>
+                <span class="t-pill">8 精锐</span><span class="t-pill">12 镇将</span>
+                <span class="t-pill">15 半神</span><span class="t-pill">19 令使</span><span class="t-pill">26 星神</span>
+              </div>
+              <div class="bond-bar"><i id="tbResBar" style="width:28%"></i></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[实时状态] 状态标签 · 精神状态 · 服装风格 · 外观与姿态</span>
+              <div class="state-tags">
+                <span class="st-tag gold">[星槎海初至]</span>
+                <span class="st-tag">[茶肆歇脚]</span>
+                <span class="st-tag">[航道异常待查]</span>
+                <span class="st-tag">[星核平稳无异常]</span>
+              </div>
+              <div class="stat-v" style="margin-top:4px">精神状态：清醒松弛，略有旅途风尘 ｜ 服装风格：<span id="tbOutfit">无名客黑金长风衣与白内搭，战术短靴</span></div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[装备与资产] 光锥 · 随身物品 · 固定资产 · 信用点</span>
+              <div class="lc-mini">
+                <img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/lc_24000.png" alt="光锥" />
+                <div class="stat-v"><b>《记一位星神的陨落》(叠影5)</b> ｜ 随身奇物：降维骰子(待检) ｜ 固定资产：星穹列车个人客厢<br>信用点：<b>5,000 信用点</b>（全星系统一结算）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-vp">
+              <img class="sv-tattoo" id="tbStageTat" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/path_warrior.png" alt="" />
+              <div class="sv-word" id="tbStageWord">STELLE<br>TB</div>
+              <span class="stage-chip-l">预设模板 · 可切形态</span>
+              <span class="stage-chip-r" id="tbStageTag">DESTRUCTION</span>
+              <span class="stage-layer-badge" id="tbLayerBadge">官方合图 · 2048px</span>
+              <div class="stage-layers" id="tbStageLayers">
+                <img class="ly ly-bg" id="tbLyBg" src="" alt="" style="display:none" />
+                <img class="ly ly-fg" id="tbLyFg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/layers/8002_full.png" alt="开拓者立绘" />
+              </div>
+              <div class="stage-plinth"><span id="tbPlinthL">ID: 8002</span><span id="tbPlinthR">TIER 4</span></div>
+            </div>
+            <div class="stage-dock">
+              <div class="stage-pills" id="tbGenderBtns">
+                <button class="sk-btn active" data-g="f">星（Stelle）</button>
+                <button class="sk-btn" data-g="m">穹（Caelus）</button>
+              </div>
+              <div class="stage-pills" id="tbPathBtns">
+                <button class="sk-btn active" data-p="dest">毁灭</button>
+                <button class="sk-btn" data-p="pres">存护</button>
+                <button class="sk-btn" data-p="harm">同谐</button>
+                <button class="sk-btn" data-p="rem">记忆</button>
+                <button class="sk-btn" data-p="ela">欢愉</button>
+              </div>
+              <div class="preset-note">注：主角不限于星/穹，可自由自设 OC；星与穹的完整模板会保留，未选定为自机时可作为 NPC 档案启用。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="unified-ext">
+          <div class="u-sec">[人物内核] 性格 · 核心驱动力 · 当前目标 · 内心活动 · 过往经历</div>
+          <div class="u-grid">
+            <div class="u-row"><b>性格</b><span>冷静随性、自带冷面吐槽幽默感，外冷内热，关键时刻可靠果断。</span></div>
+            <div class="u-row"><b>核心驱动力</b><div class="drive-box">追寻自身来历与星核真相，守护星穹列车与同行伙伴，沿着「开拓」的铁轨亲眼见证并连结不同世界的命运。</div></div>
+            <div class="u-row full"><b>当前目标</b><span>与停云在宣夜茶肆了解星槎航道封锁风声，协助列车一行查明罗浮异常前兆并向姬子/帕姆报平安。</span></div>
+            <div class="u-row full"><b>内心活动</b><span>待玩家指令输入（防抢话开启时严禁代写主角内心与台词）</span></div>
+            <div class="u-row full"><b>过往经历</b><span>于空间站「黑塔」苏醒，体内封存星核却失却全部前尘记忆。随星穹列车启程，先后见证雅利洛-VI 的存护续火与罗浮初泊；在战火与日常间逐步建立起与姬子、瓦尔特、丹恒、三月七的深厚羁绊。</span></div>
+          </div>
+
+          <div class="u-sec">[装备与资产] 携带物品 · 武器 · 随行单元</div>
+          <div class="u-grid">
+            <div class="u-row"><b>外观与姿态</b><span id="tbLook">灰银长发配微扬金瞳，正靠坐宣夜茶肆临街木椅，单手托着微凉玻璃茶杯望向星槎海。</span></div>
+            <div class="u-row"><b>武装 / 武器</b><span id="tbWeap">奇物球棒（物理·毁灭）；随命途切换可唤出存护炎枪、同谐礼帽、记忆翎笔与迷迷、欢愉雷杖。</span></div>
+            <div class="u-row"><b>携带物品/装备</b><span>个人手机（贴满帕姆贴纸）×1、星穹列车车票×1、未开封苏乐达×1、罗浮导览折页×1</span></div>
+            <div class="u-row"><b>随行协同单元</b><span id="tbCompanion">常驻：列车智库实时连线（丹恒 / 帕姆）｜ 未展开忆灵</span></div>
+          </div>
+
+          <div class="u-sec">[势力声望] 各星域与派系当前评价</div>
+          <div class="u-grid">
+            <div class="u-row"><b>星穹列车</b><span>核心无名客（上下高度信任，视为家人般的新锐成员）</span></div>
+            <div class="u-row"><b>仙舟「罗浮」</b><span>礼遇观望（刚持正式泊港函抵达，天舶司接渡使正在对接）</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 04-B1 // 同行档案：三月七（仅展示同形态真皮肤切换；SP 异格锁已归入世界书分卷 1！） -->
+  <details class="sr-panel" open>
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">DOSSIER</span>同行档案：三月七（星穹列车 · 可切换冬日礼服皮肤）</span>
+      <span style="font-size:11px;color:var(--gold)">冰 · 存护 ｜ 羁绊 68%</span>
+    </summary>
+    <div class="agent-frame" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/scenes/express_starfield_window.png')">
+      <div class="agent-scroll">
+        <div class="dos-wrap">
+          <div class="dos-info">
+            <div class="dos-head">
+              <div class="dos-ava"><img id="m7Ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_m7.png" alt="三月七" /></div>
+              <div>
+                <div class="dos-name">三月七 <small style="font-size:11px;color:var(--muted)">March 7th</small></div>
+                <div class="dos-sub" id="m7Sub">星穹列车 · 无名客 // 六相冰少女 · 冰 · 存护</div>
+              </div>
+              <div class="dos-badges">
+                <img class="elem-ico" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/elem_ice.png" alt="冰" />
+                <img class="path-emblem" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/path_knight.png" alt="存护" />
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[01 // 崩铁 0–28 四维解耦战力标尺]</span>
+              <div class="tier-scale">
+                <span class="t-pill done">0 平民</span><span class="t-pill done">2 正规</span>
+                <span class="t-pill done">4 骨干</span><span class="t-pill hit">5 存护常态</span>
+                <span class="t-pill">8 精锐</span><span class="t-pill">15 半神</span><span class="t-pill">19 令使</span><span class="t-pill">26 星神</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[02 // 命途 · 属性 · 星魂 · 光锥 · 遗器 · 长生/记忆属性]</span>
+              <div class="lc-mini">
+                <img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/lc_21000.png" alt="光锥" />
+                <div class="stat-v">命途：<b>冰 · 存护</b> ｜ 星魂 <b>E4</b> ｜ 光锥：<b>《这就是我啦！》</b><br>遗器：净庭教宗的圣骑士4 ｜ 种族/寿命：<b>未知（六相冰苏醒 · 过往记忆空白）</b></div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[03 // 当前情绪与体征]</span>
+              <div class="stat-v">雀跃开心（新拍到绝美星槎倒影照）｜ 体力充沛，无伤势</div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[04 // 当前着装与站位（随右侧真皮肤联动）]</span>
+              <div class="stat-v" id="m7Outfit">列车常规蓝白百褶裙制服｜站立在主角桌边半步，双手捧着相机调光圈</div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[05 // 人物内核 · 核心驱动力]</span>
+              <div class="drive-box"><b>核心驱动力：</b>用相片留住当下每一段与伙伴同行的记忆，守护眼前的「家」，哪怕过往一片空白也不愿辜负此行。</div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-k">[06 // 同行羁绊阻尼阶梯（0–200% · 5 阶）] 当前 68% · 值得信赖</span>
+              <div class="trust-stages">
+                <span class="t-pill done">初见</span><span class="t-pill done">萍水相逢</span><span class="t-pill hit">值得信赖</span><span class="t-pill">并肩同路</span><span class="t-pill">生死之交</span>
+              </div>
+              <div class="bond-bar"><i style="width:34%"></i></div>
+            </div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-vp">
+              <img class="sv-tattoo" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/path_knight.png" alt="" />
+              <div class="sv-word">MARCH<br>7TH</div>
+              <span class="stage-chip-l">星穹列车</span>
+              <span class="stage-chip-r" id="m7Tag">PRESERVATION</span>
+              <span class="stage-layer-badge" id="m7LayerBadge">官方合图 · 1001</span>
+              <div class="stage-layers">
+                <img class="ly ly-fg" id="m7Art" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/layers/1001_full.png" alt="三月七" />
+              </div>
+              <div class="stage-plinth"><span id="m7PlinthL">SKIN: BASE</span><span>68%</span></div>
+            </div>
+            <div class="stage-dock">
+              <div class="stage-pills">
+                <button class="sk-btn active" onclick="setM7Skin('base',this)">存护常服</button>
+                <button class="sk-btn" onclick="setM7Skin('dress',this)">冬日礼服皮肤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="unified-ext">
+          <div class="u-sec">// 外貌与细目（13 项全平铺）</div>
+          <div class="u-grid">
+            <div class="u-row"><b>外貌</b><span>粉色齐肩短发配一缕浅蓝挑染，粉蓝渐变眼眸明亮灵动，笑起来极具感染力。</span></div>
+            <div class="u-row"><b>服装</b><span id="m7Dress">蓝白相间的短裙与深蓝半袖上衣，胸前挂着宝丽来风格随身相机，白色短袜配黑色短靴。</span></div>
+            <div class="u-row"><b>武器</b><span>六相冰凝聚而成的冰晶长弓（存护阶段可施放冰盾与反击箭雨）。</span></div>
+            <div class="u-row"><b>特点</b><span>明朗直率、极爱拍照留念的列车气氛担当，嘴上爱吐槽但永远第一个护住同伴。</span></div>
+            <div class="u-row"><b>战力层级</b><span>常态层级 5（存护援护战力）｜防御与反击节奏稳定。</span></div>
+            <div class="u-row"><b>属性与命途特性</b><span>冰 · 存护（六相冰护盾 + 群体冻结反击）；与记忆命途存在潜在神秘关联。</span></div>
+            <div class="u-row"><b>能力</b><span>精准箭术、六相冰造盾、随身相机抓拍构图、快速融冰破局与氛围活跃。</span></div>
+            <div class="u-row"><b>喜欢</b><span>限定果汁、亮晶晶的贴纸、拍立得合照、漂亮衣服、热闹庆典与列车上的下午茶。</span></div>
+            <div class="u-row"><b>讨厌</b><span>拍糊的合照、冷清孤单的梦境、把人当筹码的坏蛋。</span></div>
+            <div class="u-row"><b>秘密</b><span>对被封在六相冰之前的一切毫无记忆，偶尔会在夜里担心自己的过去并不美好。</span></div>
+            <div class="u-row full"><b>人际</b><span>与主角、丹恒组成铁三角搭档；视姬子、瓦尔特、帕姆为最重要的一家人。</span></div>
+            <div class="u-row full"><b>特写</b><span>微微偏头盯着刚吐出来的相纸，轻轻扇了扇风，待颜色显出来立刻得意地递到你眼前。</span></div>
+            <div class="u-row full"><b>心理</b><span>“嘿嘿，这张光影绝了！等会拿回去贴相册第一页——不对，丹恒那张好像又闭眼了，趁他没发现再补拍一张吧！”</span></div>
+          </div>
+          <div class="u-sec">// 携带物品与日常备忘</div>
+          <div class="u-row"><b>随身携带 / 今日备忘</b><span>随身宝丽来相机、备用相纸盒、彩色手账胶带、半瓶冰镇果汁｜备忘：回列车前拍齐星槎海夕阳三连拍，并把姬子的咖啡豆装好。</span></div>
+          <div class="u-sec">// 私密状态与细节档案（全平铺无下拉 · 日常着装中性状态）</div>
+          <div class="u-priv-grid">
+            <div class="u-row"><b>嘴巴</b><span>唇色红润轻盈，笑意常驻，说话清脆活泼。</span></div>
+            <div class="u-row"><b>胸部</b><span>被列车制服上衣与斜挎相机带妥帖遮挡，线条轻巧。</span></div>
+            <div class="u-row"><b>臀部</b><span>着百褶短裙与安全衬裤，动作轻快利落。</span></div>
+            <div class="u-row"><b>菊穴</b><span>日常着装严密遮蔽，干爽洁净无异常。</span></div>
+            <div class="u-row"><b>腿部</b><span>双腿纤细匀称，搭配不对称腿带与白袜，活力十足。</span></div>
+            <div class="u-row"><b>玉足</b><span>着深色皮质短靴，步履轻快无磨脚异常。</span></div>
+            <div class="u-row full"><b>性器</b><span>日常着装严密遮蔽，干爽洁净无异常。</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 04-B2 // 同行档案：停云（SP 异格解锁规则已归入世界书分卷 1） -->
+  <details class="sr-panel">
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">DOSSIER</span>同行档案：停云（天舶司接渡使）</span>
+      <span style="font-size:11px;color:var(--gold)">雷 · 同谐 ｜ 羁绊 42%</span>
+    </summary>
+    <div class="dos-wrap">
+      <div class="dos-info">
+        <div class="dos-head">
+          <div class="dos-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ava_ty.png" alt="停云" /></div>
+          <div>
+            <div class="dos-name">停云 <small style="font-size:11px;color:var(--muted)">Tingyun</small></div>
+            <div class="dos-sub">仙舟「罗浮」· 天舶司 // 雷 · 同谐 · 层级 4</div>
+          </div>
+          <div class="dos-badges">
+            <img class="elem-ico" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/elem_thunder.png" alt="雷" />
+            <img class="path-emblem" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/path_shaman.png" alt="同谐" />
+          </div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-k">[01 // 崩铁 0–28 战力标尺 &amp; 种族寿限]</span>
+          <div class="stat-v">常态 <b>层级 4（战线骨干 / 谈判外交 S）</b> ｜ 种族：<b>狐人（短生种约三百载）</b></div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-k">[02 // 人物内核 · 核心驱动力]</span>
+          <div class="drive-box"><b>核心驱动力：</b>周旋于仙舟商路与各方势力之间，以笑面与分寸换取星槎航道顺畅与同袍平安。</div>
+        </div>
+        <div class="stat-row">
+          <span class="stat-k">[03 // 当前着装与日程备忘]</span>
+          <div class="stat-v">天舶司绛红云纹接渡常服，手持绘金折扇 ｜ 正在星槎海清点司辰宫迎宾货单，稍后引列车组前往长乐天。</div>
+        </div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-vp">
+          <img class="sv-tattoo" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/path_shaman.png" alt="" />
+          <div class="sv-word">TING<br>YUN</div>
+          <span class="stage-chip-l">天舶司</span>
+          <span class="stage-chip-r">HARMONY</span>
+          <span class="stage-layer-badge">官方合图 · 1202</span>
+          <div class="stage-layers"><img class="ly ly-fg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/layers/1202_full.png" alt="停云" /></div>
+          <div class="stage-plinth"><span>ID: 1202</span><span>42%</span></div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 04-C // 完整记忆区 ASTRA_VAULT（1:1 对齐 V2-A 与 ZOOT 2.0：13项CFG + STM + LTM + LINK） -->
+  <details class="sr-panel mem-wrap" open>
+    <summary>
+      <span><i class="led"></i><span class="sum-chip">ASTRA_VAULT</span>列车智库记忆存储区（LTM 1 ｜ STM 2 / 6）</span>
+      <span style="font-size:11px;color:var(--cyan);font-weight:900">ASTRA_VAULT BUFFER</span>
+    </summary>
+    <details class="mem-sec">
+      <summary><span>▸ [CFG] 忆质封存参数配置（13 项演算）</span><span style="font-size:10px;color:var(--cyan)">LIMIT: 6 STM</span></summary>
+      <pre class="mem-cfg-pre">接收用户明确指令：先坐下来喝一口仙人快乐茶，顺便问停云小姐最近航道封锁的风声
+每条LTM字数要求: [300→500字符]
+每条STM字数要求: [60→100字符]
+短期记忆上限: 6
+上次长期记忆条数: 1
+上次短期记忆条数: 1
+上次总结长期记忆: 否
+是否清空短期记忆: 否
+本次短期记忆条数: 2
+距离总结剩余轮数: 4
+本次总结长期记忆: 否
+本次长期记忆条数: 1
+长期记忆归档条数: 0</pre>
+    </details>
+    <details class="mem-sec" open>
+      <summary><span>▸ [STM] 短期记忆区（严格 [60→100字符]）</span><span style="font-size:10px">2 / 6 条 · 剩 4 轮融合</span></summary>
+      <table class="mem-tbl">
+        <thead><tr><th style="width:48px">No.</th><th style="width:128px">Time</th><th style="width:136px">Scene</th><th>Event（客观事实）</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>17:00 (第1天)</td><td>星槎海中枢·泊港</td><td>星穹列车持正式泊港函准点靠港仙舟「罗浮」，天舶司接渡使停云致意接待，三人经由玉界航道步入星槎海中枢街区。(53字符)</td></tr>
+          <tr><td>2</td><td>17:15 (第1天)</td><td>星槎海中枢·宣夜茶肆</td><td>星与三月七、丹恒点饮仙人快乐茶歇脚，三月七兴致勃勃连拍十七张合照；星借茶叙向停云试探询问近期星槎航道封锁风声。(58字符)</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details class="mem-sec">
+      <summary><span>▸ [LTM] 长期记忆区（严格 [300→500字符] · 满 6 条 STM 融合）</span><span style="font-size:10px">1 条活跃</span></summary>
+      <table class="mem-tbl">
+        <thead><tr><th style="width:74px">No.</th><th style="width:110px">Time</th><th style="width:110px">Scene</th><th>Event（长期记忆摘要）</th></tr></thead>
+        <tbody>
+          <tr><td>1→0</td><td>起始 → 归档截止</td><td>已归档</td><td>已归档（活跃窗口保留最近 1~4 条 LTM 原文可见；指令【归档X-YLTM】手动压缩）</td></tr>
+          <tr><td>1</td><td>第1天 傍晚</td><td>星穹列车 → 罗浮</td><td>第2158琥珀纪，星穹列车圆满结束黑塔空间站与雅利洛-VI开拓旅程后启航抵达仙舟「罗浮」。全员状态平稳，随身统一携带 5,000 信用点；当前暂未进入主线冲突，正围绕近期工造司与流云渡星槎流量收紧异常展开初步走访与情报收集。(114字符 · 示例占位)</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <details class="mem-sec">
+      <summary><span>▸ [LINK] 星际档案 · 联络与因果（原额外关系网）</span><span style="font-size:10px">世界书隔离区</span></summary>
+      <table class="mem-tbl">
+        <thead><tr><th style="width:94px">对象</th><th style="width:96px">所属派系</th><th style="width:86px">羁绊评级</th><th>最近动态 / 未结因果（禁触发深层世界书）</th></tr></thead>
+        <tbody>
+          <tr><td>丹恒</td><td>星穹列车</td><td>值得信赖</td><td>同坐茶肆外侧冷静核对太卜司通告，留意罗浮航道异动</td></tr>
+          <tr><td>姬子 / 瓦尔特</td><td>星穹列车</td><td>并肩同路</td><td>留守观景车厢核验跃迁坐标，嘱咐带回两罐罗浮咖啡豆</td></tr>
+          <tr><td>帕姆</td><td>星穹列车</td><td>并肩同路</td><td>在群聊严禁将小吃渣带回观景车厢，督促晚饭前报平安</td></tr>
+          <tr><td>艾丝妲</td><td>黑塔空间站</td><td>值得信赖</td><td>已同步发送远端星轨安全确认，欢迎随时回站测试模拟宇宙</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </details>
+
+  <!-- 05 // 行动指令 -->
+  <section class="sr-panel">
+    <div class="act-box">
+      <button class="act-btn"><span class="act-ico">A</span>顺着话头请停云入座，侧敲旁击航道停航原因</button>
+      <button class="act-btn"><span class="act-ico">B</span>转头与丹恒低声核对近期仙舟异常线索</button>
+      <button class="act-btn"><span class="act-ico">C</span>回复姬子短信（可实测满 5 条自动删旧！）</button>
+      <button class="act-btn"><span class="act-ico">D</span>绕去泊港边缘观察货柜与云骑换防</button>
+    </div>
+    <div class="sr-foot"><b>TRAILBLAZE // EXPRESS_NET</b><span>防抢话：关</span><span>单聊≤5 · 群聊≤10 · 纯实景地图</span><i>ASTRA_VAULT: ON</i></div>
+  </section>
+</main>
+
+<!-- 四格漫画独立放大浏览页（Lightbox Modal） -->
+<div class="comic-modal" id="comicModal" role="dialog" aria-modal="true" aria-label="狸狸剧场漫画放大浏览" onclick="if(event.target===this)closeComic()">
+  <div class="comic-dialog">
+    <div class="comic-head">
+      <div><b id="comicTitle">狸狸剧场 · 第 1 篇</b><small id="comicIdx">1 / 3</small></div>
+      <button type="button" class="comic-close" onclick="closeComic()">✕ 关闭 (ESC)</button>
+    </div>
+    <div class="comic-stage"><img id="comicImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_comic1.png" alt="漫画放大图" /></div>
+    <div class="comic-foot">
+      <span id="comicDesc">狸狸日报连载四格双页高清原图（1280×720）｜支持键盘 ← / → 切换</span>
+      <div class="comic-nav">
+        <button type="button" onclick="stepComic(-1)">‹ 上一篇</button>
+        <button type="button" onclick="stepComic(1)">下一篇 ›</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ASSET_BASE = 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/'; // 上传 GitHub 后仅需替换为 jsDelivr/Pages 根路径！
+
+const WORLDS = [
+  {
+    id:'luofu', zh:'仙舟「罗浮」', en:'THE XIANZHOU LUOFU', wm:'罗浮',
+    from:'雅利洛-VI', line:'LINE-02', lineName:'罗浮星轨线', passNo:'NO. 2158-LF02', carGate:'01 · G04',
+    map:ASSET_BASE+'map_cal_luofu.png', scene:ASSET_BASE+'scenes/luofu_aurum_alley.png', bar:ASSET_BASE+'bar_luofu.png', ico:ASSET_BASE+'ico_planet2.png',
+    sec:'安全区 · 5,000 信用点', env:'晴朗 · 天幕微金 ｜ 17:15',
+    stops:[
+      ['星槎海中枢', 31, 53, '泊港 · 宣夜茶肆'],
+      ['长乐天',     48, 49, '市井 · 金人旧巷'],
+      ['太卜司',     67, 64, '司衙 · 穷观阵台'],
+      ['鳞渊境',     66, 34, '古海 · 建木根系']
+    ]
+  },
+  {
+    id:'herta', zh:'空间站「黑塔」', en:'HERTA SPACE STATION', wm:'黑塔站',
+    from:'观景车厢', line:'LINE-00', lineName:'近地科研环线', passNo:'NO. 2158-HT00', carGate:'01 · G01',
+    map:ASSET_BASE+'map_cal_herta.png', scene:ASSET_BASE+'scenes/herta_blue_planet.png', bar:ASSET_BASE+'bar_herta.png', ico:ASSET_BASE+'ico_train.png',
+    sec:'科研区 · 信用点 5,000', env:'轨道静默 · 舷窗星云 ｜ 23:40',
+    stops:[
+      ['主控舱段', 26, 24, '舰桥 · 艾丝妲办公室'],
+      ['收容舱段', 44, 45, '奇物 · 模拟宇宙室'],
+      ['支援舱段', 76, 79, '月台 · 列车泊位']
+    ]
+  },
+  {
+    id:'jarilo', zh:'雅利洛-VI', en:'JARILO-VI · BELOBOG', wm:'贝洛伯格',
+    from:'空间站「黑塔」', line:'LINE-01', lineName:'筑城极寒专线', passNo:'NO. 2158-JR01', carGate:'01 · G02',
+    map:ASSET_BASE+'map_cal_jarilo.png', scene:ASSET_BASE+'scenes/jarilo_upper_plaza.png', bar:ASSET_BASE+'bar_jarilo.png', ico:ASSET_BASE+'ico_planet1.png',
+    sec:'极寒城邦 · 5,000 信用点', env:'小雪 · -12°C ｜ 14:20',
+    stops:[
+      ['克里珀堡', 51, 56, '上层 · 大守护者府'],
+      ['行政区',   50, 82, '歌德宾馆 · 广场'],
+      ['残响回廊', 69, 42, '裂界 · 环形旧桥'],
+      ['永冬岭',   81, 26, '城外 · 造物高台']
+    ]
+  },
+  {
+    id:'penacony', zh:'匹诺康尼', en:'PENACONY · PLANET OF FESTIVITIES', wm:'盛会之星',
+    from:'仙舟「罗浮」', line:'LINE-03', lineName:'谐乐梦境特快', passNo:'NO. 2158-PN03', carGate:'02 · G07',
+    map:ASSET_BASE+'map_cal_penacony.png', scene:ASSET_BASE+'scenes/penacony_golden_hour.png', bar:ASSET_BASE+'bar_penacony.png', ico:ASSET_BASE+'ico_city.png',
+    sec:'美梦度假 · 5,000 信用点', env:'永夜霓虹 · 爵士微醺 ｜ 21:00',
+    stops:[
+      ['白日梦酒店',   50, 48, '核心 · 梦境之眼'],
+      ['黄金的时刻',   26, 33, '梦境 · 艾迪恩公园'],
+      ['克劳克影视园', 43, 26, '影城 · 钟表小子'],
+      ['晖长石号',     75, 32, '空艇 · 家族飞船'],
+      ['匹诺康尼剧院', 74, 67, '深梦 · 谐乐舞台'],
+      ['朝露公馆',     26, 68, '宅邸 · 沙盘大厅']
+    ]
+  },
+  {
+    id:'amphoreus', zh:'翁法罗斯', en:'AMPHOREUS · ETERNAL LAND', wm:'奥赫玛',
+    from:'匹诺康尼', line:'LINE-04', lineName:'永恒之地航路', passNo:'NO. 2158-AM04', carGate:'02 · G09',
+    map:ASSET_BASE+'map_cal_amphoreus.png', scene:ASSET_BASE+'scenes/amphoreus_okhema_temple.png', bar:ASSET_BASE+'bar_amphoreus.png', ico:ASSET_BASE+'ico_planet4.png',
+    sec:'圣城庇护 · 5,000 信用点', env:'金色日冕 · 暖风 ｜ 15:30',
+    stops:[
+      ['圣城奥赫玛',   49, 50, '中心 · 负世泰坦下'],
+      ['悬锋城',       24, 65, '西南 · 纷争斗技场'],
+      ['神悟树庭',     76, 69, '东南 · 智识圣树'],
+      ['雅努萨波利斯', 36, 26, '西北 · 命运神殿']
+    ]
+  },
+  {
+    id:'paradise', zh:'二相乐园', en:'PLANAR ARCADIA · 4.X', wm:'幻月舞台',
+    from:'翁法罗斯', line:'LINE-05', lineName:'幻月欢愉快线', passNo:'NO. 2158-PA05', carGate:'03 · G12',
+    map:ASSET_BASE+'map_cal_paradise.png', scene:ASSET_BASE+'scenes/paradise_skyline.png', bar:ASSET_BASE+'bar_paradise.png', ico:ASSET_BASE+'ico_planet5.png',
+    sec:'直播赛场 · 5,000 信用点', env:'弹幕满天 · 烟花 ｜ 20:45',
+    stops:[
+      ['幻月舞台',   50, 49, '中枢 · 欢愉主秀场'],
+      ['观览云岛站', 24, 27, '西北 · 钟楼浮港'],
+      ['珠星大厦',   24, 48, '正西 · 双子摩天塔'],
+      ['偶戏殿堂',   67, 30, '东北 · 假面剧场'],
+      ['绘世街区',   34, 70, '西南 · 绘本巷弄'],
+      ['广播高塔',   57, 71, '东南 · 信号塔群']
+    ]
+  },
+];
+
+let curWorld = WORLDS[0], curStopIdx = 0, sceneMode = false;
+
+function renderMapButtons(){
+  const box = document.getElementById('mapSwitch');
+  box.innerHTML = '';
+  WORLDS.forEach(w=>{
+    const b = document.createElement('button');
+    b.className = 'map-top-btn' + (w.id===curWorld.id?' active':'');
+    b.innerHTML = `<img src="${w.ico}" alt=""/><span>${w.zh}</span>`;
+    b.onclick = ()=>{ curWorld=w; curStopIdx=0; sceneMode=false; applyWorld(); renderMapButtons(); };
+    box.appendChild(b);
+  });
+}
+function selectStop(idx){ curStopIdx = idx; updateStopSync(); }
+function updateStopSync(){
+  const st = curWorld.stops[curStopIdx] || curWorld.stops[0];
+  const nm = st[0];
+  document.getElementById('locName').textContent = curWorld.zh + ' · ' + nm;
+  document.getElementById('envText').textContent = curWorld.zh + ' · ' + curWorld.env + ' ｜ ' + nm;
+  document.getElementById('naviStop').textContent = nm;
+  document.getElementById('m1Stop').textContent = nm;
+  document.getElementById('m2CurStop').textContent = nm;
+  document.getElementById('m3CurStop').textContent = `当前停靠：${nm} · ${curWorld.sec}`;
+  document.querySelectorAll('#mapPins .map-pin').forEach((el,i)=>el.classList.toggle('active', i===curStopIdx));
+  document.querySelectorAll('#stationList .m2-stop').forEach((el,i)=>el.classList.toggle('active', i===curStopIdx));
+}
+function applyWorld(){
+  document.getElementById('mapGlass').classList.toggle('scene-mode', sceneMode);
+  document.documentElement.style.setProperty('--env-bar', `url('${curWorld.bar}')`);
+  document.getElementById('mapBgImg').src = sceneMode ? curWorld.scene : curWorld.map;
+  document.getElementById('mapHdZh').textContent = curWorld.zh;
+  document.getElementById('mapHdEn').textContent = curWorld.en;
+  document.getElementById('mapWmZh').textContent = curWorld.wm;
+  document.getElementById('mapWmEn').textContent = curWorld.en.split('·')[0].trim();
+  document.getElementById('mapModeChip').textContent = sceneMode ? '实景图 · 点 ↩ 回航图' : '校准航图 · 点 ↩ 看实景';
+  document.getElementById('locMeta').textContent = (sceneMode?'实景画面':'官方多层航图') + ' · ' + curWorld.sec;
+  document.getElementById('envSec').textContent = curWorld.sec;
+  document.getElementById('m1PassNo').textContent = curWorld.passNo;
+  document.getElementById('m1From').textContent = curWorld.from;
+  document.getElementById('m1To').textContent = curWorld.zh;
+  document.getElementById('m1CarGate').textContent = curWorld.carGate;
+  document.getElementById('m1Curr').textContent = curWorld.sec.split('·')[1].trim();
+  document.getElementById('m1LineCode').textContent = curWorld.line;
+  document.getElementById('m1FeBerth').textContent = curWorld.lineName;
+  document.getElementById('m2LineCode').textContent = curWorld.line;
+  document.getElementById('m2LineName').textContent = curWorld.lineName;
+  document.getElementById('m2SceneBtn').textContent = sceneMode ? '回航图' : '看实景';
+  document.getElementById('stationList').innerHTML = curWorld.stops.map(([lbl,x,y,sub],i)=>
+    `<button type="button" class="m2-stop${i===curStopIdx?' active':''}" onclick="selectStop(${i})"><b>${lbl}</b><small>${sub}</small></button>`).join('');
+  document.getElementById('m3RouteEn').textContent = `ASTRAL EXPRESS // ${curWorld.line} · AE 2158`;
+  document.getElementById('m3From').textContent = curWorld.from;
+  document.getElementById('m3To').textContent = curWorld.zh;
+  document.getElementById('m3TicketHint').textContent = sceneMode ? '实景 → 航图' : '航图 → 实景';
+  document.getElementById('mapPins').innerHTML = curWorld.stops.map(([lbl,x,y],i)=>
+    `<button type="button" class="map-pin${i===curStopIdx?' active':''}" style="left:${x}%;top:${y}%" onclick="selectStop(${i})"><span class="mp-lbl">${lbl}</span><span class="mp-dot"></span></button>`).join('');
+  updateStopSync();
+}
+function toggleScene(){ sceneMode = !sceneMode; applyWorld(); }
+document.getElementById('mapViewToggle').onclick = toggleScene;
+document.getElementById('m2SceneBtn').onclick = toggleScene;
+document.getElementById('m3TicketToggle').onclick = toggleScene;
+
+/* ── SMS 严格 FIFO 上限：私信 ≤ 5 条 · 群聊 ≤ 10 条 ── */
+const SMS_DATA = {
+  himeko: {
+    head:'姬子 · 星穹列车（私信）', cap:5,
+    msgs:[
+      ['them',ASSET_BASE+'ava_himeko.png','刚收到艾丝妲发来的航线确认。'],
+      ['them',ASSET_BASE+'ava_himeko.png','你们在罗浮慢慢逛，别太赶。'],
+      ['them',ASSET_BASE+'ava_himeko.png','碰到好喝的咖啡豆，替我带两罐回来呀。'],
+      ['me',  ASSET_BASE+'ava_stelle.png','收到！我先帮丹恒和三月七挡一挡试验……'],
+    ],
+    opts:['「放心，挑最香的带回去！」','「罗浮这边好像只盛产仙人快乐茶……」','「帕姆刚刚也在群里催汇报了~」']
+  },
+  ty: {
+    head:'停云 · 天舶司（私信）', cap:5,
+    msgs:[
+      ['them',ASSET_BASE+'ava_ty.png','恩公，司辰宫那边货单刚清点完。'],
+      ['them',ASSET_BASE+'ava_ty.png','稍后小女子便来引路~'],
+      ['me',  ASSET_BASE+'ava_stelle.png','不急，茶已经凉好了，等你聊聊航道的事。'],
+    ],
+    opts:['「听说星槎最近停航不少？」','「金人巷有哪家店值得推荐？」']
+  },
+  group: {
+    head:'列车一家人群聊（5 人）', cap:10,
+    msgs:[
+      ['them',ASSET_BASE+'ava_pom.png','严禁把奇怪的小吃渣带回观景车厢帕！'],
+      ['them',ASSET_BASE+'ava_m7.png','帕姆别凶嘛，我一定用密封袋装好！'],
+      ['them',ASSET_BASE+'ava_dh.png','已记录今日泊港坐标，暂未检出星核异常。'],
+      ['them',ASSET_BASE+'ava_welt.png','注意安全，若遇到异常反应及时联络我们。'],
+    ],
+    opts:['「收到，晚饭前准时汇报。」','「（发一张仙人快乐茶合影）」','「丹恒刚刚又差点闭眼被拍进相册！」']
+  }
+};
+let curSmsKey = 'himeko';
+function renderSMS(key, trimmedCount=0){
+  curSmsKey = key;
+  const d = SMS_DATA[key];
+  document.getElementById('smsHeadTitle').textContent = d.head;
+  const cnt = document.getElementById('smsCounter');
+  cnt.textContent = `${d.msgs.length} / ${d.cap} 条`;
+  cnt.classList.toggle('full', d.msgs.length >= d.cap);
+  const myAva = tbGender === 'm' ? ASSET_BASE+'ava_caelus.png' : ASSET_BASE+'ava_stelle.png';
+  document.getElementById('smsStream').innerHTML = d.msgs.map(([side,ava,tx])=>
+    `<div class="sms-msg ${side}"><div class="sms-mava"><img src="${side==='me'?myAva:ava}" alt=""/></div><div class="sms-pill">${tx}</div></div>`).join('');
+  document.getElementById('smsToast').textContent = trimmedCount > 0 ? `⚠ 超出上限 ${d.cap} 条，已按序删除最前面 ${trimmedCount} 条旧消息` : '';
+  document.getElementById('smsReplies').innerHTML = d.opts.map(o=>`<button type="button" class="sms-opt" onclick="sendSmsReply(this)">${o}</button>`).join('');
+  const st = document.getElementById('smsStream'); st.scrollTop = st.scrollHeight;
+}
+function sendSmsReply(btn){
+  const d = SMS_DATA[curSmsKey];
+  const tx = btn.textContent.replace(/[「」]/g,'');
+  d.msgs.push(['me', '', tx]);
+  let trimmed = 0;
+  while(d.msgs.length > d.cap){ d.msgs.shift(); trimmed++; }
+  renderSMS(curSmsKey, trimmed);
+}
+document.querySelectorAll('#smsContacts .sms-contact').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('#smsContacts .sms-contact').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderSMS(b.getAttribute('data-ch'), 0);
+  };
+});
+
+/* ── 主角：性别 (星↔穹) + 5 大命途随时切换（8007-8010 真双层对齐） ── */
+let tbGender = 'f', tbPathKey = 'dest';
+const TB_PATHS = {
+  dest: { label:'毁灭', elem:'elem_physical.png', path:'path_warrior.png', tag:'DESTRUCTION', zh:'物理 · 毁灭', dual:false, res:28,
+          mId:'8001', fId:'8002', weap:'奇物球棒（物理·毁灭）；高削韧近战重击。', comp:'常驻：列车智库实时连线（丹恒 / 帕姆）｜ 未展开忆灵',
+          trait:'物理·毁灭（高削韧近战）；体内星核赋予极强生存韧性。' },
+  pres: { label:'存护', elem:'elem_fire.png',     path:'path_knight.png',  tag:'PRESERVATION', zh:'火 · 存护', dual:false, res:42,
+          mId:'8003', fId:'8004', weap:'筑城炎枪（火·存护）；引燃意志展开全队护盾。', comp:'常驻：雅利洛-VI 大守护者遗愿共鸣',
+          trait:'火·存护（嘲讽减伤 + 全队护盾），克制高爆发单体威胁。' },
+  harm: { label:'同谐', elem:'elem_imaginary.png',path:'path_shaman.png',  tag:'HARMONY', zh:'虚数 · 同谐', dual:false, res:60,
+          mId:'8005', fId:'8006', weap:'钟表匠礼帽（虚数·同谐）；号召全队共舞超击破。', comp:'常驻：钟表匠遗产 · 谐乐共鸣节拍',
+          trait:'虚数·同谐（全队超击破辅助），擅长扭转群战节奏。' },
+  rem:  { label:'记忆', elem:'elem_ice.png',      path:'path_memory.png',  tag:'REMEMBRANCE', zh:'冰 · 记忆', dual:true, res:76,
+          mId:'8007', fId:'8008', weap:'记忆翎笔 &amp; 书页（冰·记忆）；召唤忆灵「迷迷」协同。', comp:'忆灵：迷迷（Mem · 粉色毛团精灵，双层立绘同框！）',
+          trait:'冰·记忆（召唤忆灵辅助拉条 + 真实伤害增幅）。' },
+  ela:  { label:'欢愉', elem:'elem_thunder.png',  path:'path_joy.png',     tag:'ELATION', zh:'雷 · 欢愉', dual:true, res:88,
+          mId:'8009', fId:'8010', weap:'欢愉雷杖 &amp; 狸猫假面（雷·欢愉）；舞台聚光高能爆破。', comp:'随行：欢愉狸猫面具戏偶（二相乐园 4.x 新形态！）',
+          trait:'雷·欢愉（4.x 欢愉命途 · 追击/演出爆发，双层舞台立绘）。' },
+};
+function updateTrailblazer(){
+  const p = TB_PATHS[tbPathKey];
+  const isM = tbGender === 'm';
+  const cid = isM ? p.mId : p.fId;
+  const zhName = isM ? '穹（Caelus）' : '星（Stelle）';
+  const ava = ASSET_BASE + (isM ? 'ava_caelus.png' : 'ava_stelle.png');
+  document.querySelectorAll('.js-tb-ava').forEach(el=>el.src = ava);
+  document.getElementById('dlgTbName').textContent = (isM?'穹':'星') + ' // 星穹列车 · 无名客';
+  document.getElementById('tbSumName').textContent = zhName;
+  document.getElementById('tbSumMeta').textContent = p.zh + ' ｜ 层级 4';
+  document.getElementById('tbName').textContent = zhName;
+  document.getElementById('tbSub').textContent = `星穹列车 · 无名客 // 星核宿主 · ${p.zh}`;
+  document.getElementById('tbElem').src = ASSET_BASE + p.elem;
+  document.getElementById('tbPath').src = ASSET_BASE + p.path;
+  document.getElementById('tbStageTat').src = ASSET_BASE + p.path;
+  document.getElementById('tbStageWord').innerHTML = (isM?'CAELUS':'STELLE') + '<br>TB';
+  document.getElementById('tbStageTag').textContent = p.tag;
+  document.getElementById('tbPlinthL').textContent = `ID: ${cid}`;
+  document.getElementById('tbPathInfo').innerHTML = `主命途：<b>开拓（常驻）</b> ｜ 当前激活：<b>${p.zh}</b> ｜ 星魂 <b>E2</b> ｜ 开拓等级 <b>LV.64</b> ｜ 命途共鸣 ${p.res}%`;
+  document.getElementById('tbResBar').style.width = p.res + '%';
+  document.getElementById('tbWeap').innerHTML = p.weap;
+  document.getElementById('tbCompanion').textContent = p.comp;
+  document.getElementById('tbBasicInfo').innerHTML = `<b>${zhName}</b> ｜ ${isM?'男':'女'} ｜ 未知（星核载体） ｜ 星穹列车 ｜ 无名客（先遣开拓 · 战线骨干）`;
+  document.getElementById('tbLook').textContent = isM
+    ? '灰银短碎发配清朗金瞳，正靠坐宣夜茶肆临街木椅，神态利落随性，单手轻托玻璃茶杯。'
+    : '灰银长发配微扬金瞳，正靠坐宣夜茶肆临街木椅，单手托着微凉玻璃茶杯望向星槎海。';
+  document.getElementById('tbOutfit').textContent = isM
+    ? '无名客黑金长风衣、白内搭与深色长裤，高帮短靴'
+    : '无名客黑金长风衣与白内搭，战术短靴';
+
+  const wrap = document.getElementById('tbStageLayers');
+  const bg = document.getElementById('tbLyBg');
+  const fg = document.getElementById('tbLyFg');
+  if(p.dual){
+    wrap.classList.add('is-dual');
+    bg.style.display = 'block';
+    bg.src = ASSET_BASE + `layers/${cid}_bg.png`;
+    fg.src = ASSET_BASE + `layers/${cid}_fg.png`;
+    document.getElementById('tbLayerBadge').textContent = `双层对齐 · 悬停视差 (${cid})`;
+  } else {
+    wrap.classList.remove('is-dual');
+    bg.style.display = 'none';
+    fg.src = ASSET_BASE + `layers/${cid}_full.png`;
+    document.getElementById('tbLayerBadge').textContent = `官方合图 · 2048px (${cid})`;
+  }
+  renderSMS(curSmsKey, 0);
+}
+document.querySelectorAll('#tbGenderBtns .sk-btn').forEach(b=>{
+  b.onclick = ()=>{ document.querySelectorAll('#tbGenderBtns .sk-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); tbGender = b.getAttribute('data-g'); updateTrailblazer(); };
+});
+document.querySelectorAll('#tbPathBtns .sk-btn').forEach(b=>{
+  b.onclick = ()=>{ document.querySelectorAll('#tbPathBtns .sk-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); tbPathKey = b.getAttribute('data-p'); updateTrailblazer(); };
+});
+
+/* ── 三月七：仅允许同形态真皮肤切换（1001 ↔ 1100101） ── */
+function setM7Skin(mode, btn){
+  btn.closest('.stage-pills').querySelectorAll('.sk-btn:not(.locked)').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  if(mode === 'dress'){
+    document.getElementById('m7Art').src = ASSET_BASE + 'layers/1100101_full.png';
+    document.getElementById('m7Ava').src = ASSET_BASE + 'ava_m7_skin.png';
+    document.getElementById('m7Tag').textContent = 'SKIN · 1100101';
+    document.getElementById('m7LayerBadge').textContent = '真皮肤 · 冬日礼服';
+    document.getElementById('m7PlinthL').textContent = 'SKIN: 1100101';
+    document.getElementById('m7Outfit').textContent = '冬日礼服皮肤「冬去煦至」｜蓝紫冰晶礼裙与星雪发饰，仍属冰·存护常态';
+    document.getElementById('m7Dress').textContent = '冰蓝渐层冬日礼裙配毛绒薄纱披袖、星雪皇冠发饰与白色长袜高跟鞋。';
+  } else {
+    document.getElementById('m7Art').src = ASSET_BASE + 'layers/1001_full.png';
+    document.getElementById('m7Ava').src = ASSET_BASE + 'ava_m7.png';
+    document.getElementById('m7Tag').textContent = 'PRESERVATION';
+    document.getElementById('m7LayerBadge').textContent = '官方合图 · 1001';
+    document.getElementById('m7PlinthL').textContent = 'SKIN: BASE';
+    document.getElementById('m7Outfit').textContent = '列车常规蓝白百褶裙制服｜站立在主角桌边半步，双手捧着相机调光圈';
+    document.getElementById('m7Dress').textContent = '蓝白相间的短裙与深蓝半袖上衣，胸前挂着宝丽来风格随身相机，白色短袜配黑色短靴。';
+  }
+}
+
+function jumpLimao(id){
+  const box = document.getElementById('limaoScroll');
+  const el = document.getElementById(id);
+  if(box && el){
+    const offset = el.offsetTop - 36;
+    box.scrollTo({ top: Math.max(0, offset), behavior: 'smooth' });
+  }
+}
+
+/* ── 狸狸剧场 & 扩充影像池 Lightbox（支持 3 篇四格漫画 + 31 张 CG/拼合/实拍点击放大） ── */
+const COMICS = [
+  { src:ASSET_BASE+'limao_comic1.png', title:'狸狸剧场 · 第 1 篇《课堂风波与狂奔阿狸》', desc:'双页高清原图（Post_40_2 · 1280×720）｜键盘 ← / → 翻篇，ESC 关闭' },
+  { src:ASSET_BASE+'limao_comic2.png', title:'狸狸剧场 · 第 2 篇《特刊连载 · 星际大作战》', desc:'双页高清原图（Post_40_3 · 1280×720）｜键盘 ← / → 翻篇，ESC 关闭' },
+  { src:ASSET_BASE+'limao_comic3.png', title:'狸狸剧场 · 第 3 篇《编辑部的午后日常》', desc:'双页高清原图（Post_6105 · 1280×720）｜键盘 ← / → 翻篇，ESC 关闭' },
+];
+const LIMAO_POOL = [
+  ['composite', 'limao_pool/comp_m7_dress_belobog.png', '立绘拼合', '三月七冬日礼服 × 贝洛伯格永冬铭碑'],
+  ['composite', 'limao_pool/comp_ty_luofu.png', '立绘拼合', '停云 × 长乐天金人巷红枫灯火'],
+  ['composite', 'limao_pool/comp_fugue_scalegorge.png', '立绘拼合', '忘归人（前景层）× 鳞渊境波月古海'],
+  ['composite', 'limao_pool/comp_stelle_harm_penacony.png', '立绘拼合', '星（同谐礼帽）× 黄金的时刻舞台'],
+  ['story_cg', 'limao_pool/cg_kafka_bamboo.png', '迁入CG', '卡芙卡竹林微笑特写（原地图迁入）'],
+  ['story_cg', 'limao_pool/cg_cyrene_portrait.png', '迁入CG', '星海微光中的粉色少女特写（原地图迁入）'],
+  ['story_cg', 'limao_pool/cg_sunday_phantom.png', '迁入CG', '星期日与神秘身影对峙剪影'],
+  ['story_cg', 'limao_pool/cg_battle_monkey.png', '迁入CG', '街区激战与巨猿压境速写分镜'],
+  ['story_cg', 'limao_pool/cg_crew_cafe.png', '剧情CG', '星、三月七与丹恒露天茶座阅报'],
+  ['story_cg', 'limao_pool/cg_firefly_selfie.png', '剧情CG', '筑梦边境晚风：流萤与星自拍合照'],
+  ['story_cg', 'limao_pool/cg_aglaea_threads.png', '剧情CG', '金丝轻拂：奥赫玛裁衣师阿格莱雅'],
+  ['story_cg', 'limao_pool/cg_castorice_flowers.png', '剧情CG', '花海与蝴蝶环绕的遐蝶回眸'],
+  ['story_cg', 'limao_pool/cg_wardance_generals.png', '剧情CG', '竞锋舰：曜青天击将军飞霄与椒丘'],
+  ['story_cg', 'limao_pool/cg_sunday_ratio.png', '剧情CG', '朝露公馆秘谈：星期日与真理医生'],
+  ['story_cg', 'limao_pool/cg_40_silhouette.png', '剧情CG', '霓虹幕布下的二相乐园群像剪影'],
+  ['story_cg', 'limao_pool/cg_41_raccoon_sparkle.png', '剧情CG', '球棒灰狸 VS 双马尾乐子人'],
+  ['story_cg', 'limao_pool/cg_41_street_jump.png', '剧情CG', '霓虹楼宇之间腾空跃起的开拓者'],
+  ['story_cg', 'limao_pool/cg_41_goldtree_crew.png', '剧情CG', '金色巨树前远眺的姬子与瓦尔特'],
+  ['story_cg', 'limao_pool/cg_46_express_window.png', '剧情CG', '观景车厢巨幅落地窗前并肩守望'],
+  ['story_cg', 'limao_pool/cg_47_goldtree_group.png', '剧情CG', '金焰华盖之下的星海群像'],
+  ['story_cg', 'limao_pool/cg_30_mirror_gate.png', '剧情CG', '跃入镜面彼端：翁法罗斯初临'],
+  ['story_cg', 'limao_pool/cg_34_phainon_sun.png', '剧情CG', '蔚蓝长空下的逐火英雄白厄'],
+  ['story_cg', 'limao_pool/cg_35_wheatfield.png', '剧情CG', '夕照麦浪中的哀丽秘榭故乡剪影'],
+  ['event_photo', 'limao_pool/ev_express_family.png', '活动合照', '星穹列车五人正式纪念大合照'],
+  ['event_photo', 'limao_pool/ev_penacony_gang.png', '活动合照', '折纸大学与异乡嘉宾欢闹合影'],
+  ['event_photo', 'limao_pool/ev_soulglad_fountain.png', '活动实拍', '梦幻气泡与苏乐达瓶阵喷泉夜景'],
+  ['event_photo', 'limao_pool/ev_starskiff_squad.png', '活动实拍', '晴空飞檐之上掠过的星槎编队'],
+  ['event_photo', 'limao_pool/ev_sparkle_doll.png', '活动彩蛋', '沙发上端坐的可疑花火玩偶'],
+  ['event_photo', 'limao_pool/ev_catcake_couch.png', '活动彩蛋', '慵懒趴在真皮沙发上的猫猫糕'],
+  ['event_photo', 'limao_pool/ev_mem_couch.png', '活动彩蛋', '好奇望向镜头的迷迷软萌抓拍'],
+  ['event_photo', 'limao_pool/ev_ps5_station.png', '官图海报', '星穹列车月台启程官方典藏海报'],
+];
+let curModalList = COMICS, curComicIdx = 0;
+function showModalAt(i){
+  curComicIdx = (i + curModalList.length) % curModalList.length;
+  const c = curModalList[curComicIdx];
+  document.getElementById('comicImg').src = c.src;
+  document.getElementById('comicTitle').textContent = c.title;
+  document.getElementById('comicIdx').textContent = `${curComicIdx+1} / ${curModalList.length}`;
+  document.getElementById('comicDesc').textContent = c.desc;
+  document.getElementById('comicModal').classList.add('open');
+}
+function openComic(i){ curModalList = COMICS; showModalAt(i); }
+function openPoolItem(idx){
+  curModalList = LIMAO_POOL.map(x=>({
+    src: ASSET_BASE + x[1],
+    title: `【${x[2]}】${x[3]}`,
+    desc: `狸狸日报扩充影像池（${x[1]}）｜支持键盘 ← / → 切换，ESC 关闭`
+  }));
+  showModalAt(idx);
+}
+function renderLimaoPool(cat){
+  const box = document.getElementById('lnPoolGrid');
+  if(!box) return;
+  box.innerHTML = LIMAO_POOL.map((x, idx)=>{
+    if(cat !== 'all' && x[0] !== cat) return '';
+    return `<button type="button" class="ln-pool-card" onclick="openPoolItem(${idx})"><div class="ln-pc-img"><img src="${ASSET_BASE}${x[1]}" alt="${x[3]}" loading="lazy"/><span class="ln-pc-badge ${x[0]}">${x[2]}</span></div><div class="ln-pc-cap">${x[3]}</div></button>`;
+  }).join('');
+}
+document.querySelectorAll('#lnPoolTabs .ln-ptab').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('#lnPoolTabs .ln-ptab').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderLimaoPool(b.getAttribute('data-cat'));
+  };
+});
+function stepComic(delta){ showModalAt(curComicIdx + delta); }
+function closeComic(){ document.getElementById('comicModal').classList.remove('open'); }
+document.addEventListener('keydown', (e)=>{
+  if(!document.getElementById('comicModal').classList.contains('open')) return;
+  if(e.key === 'Escape') closeComic();
+  if(e.key === 'ArrowLeft') stepComic(-1);
+  if(e.key === 'ArrowRight') stepComic(1);
+});
+
+function copyThemeCSS(btn){
+  navigator.clipboard.writeText(document.querySelector('style').textContent.trim()).then(()=>{
+    const o = btn.textContent; btn.textContent = '✓ 已复制完整 CSS'; setTimeout(()=>btn.textContent=o, 2000);
+  });
+}
+
+renderMapButtons();
+applyWorld();
+updateTrailblazer();
+renderLimaoPool('all');
+</script>
+</body>
+</html>

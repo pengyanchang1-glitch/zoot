@@ -1,0 +1,1256 @@
+{
+  "version": "3.0",
+  "note": "全量人工目检纯风景/建筑实景图，严禁含剧情人像特写 CG",
+  "worlds": {
+    "luofu": [
+      {
+        "world": "luofu",
+        "world_zh": "仙舟「罗浮」",
+        "sub_location": "金人巷 · 长乐天夜景",
+        "primary": true,
+        "tags": [
+          "architecture",
+          "exterior",
+          "night",
+          "lanterns",
+          "street"
+        ],
+        "has_character": false,
+        "caption": "金人巷灯火与飞檐红枫夜色（纯建筑实景，无人像）",
+        "file": "local_hsr/scenes/luofu_aurum_alley.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 897534
+      },
+      {
+        "world": "luofu",
+        "world_zh": "仙舟「罗浮」",
+        "sub_location": "星槎海中枢 · 云港高台",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "sky",
+          "harbor"
+        ],
+        "has_character": false,
+        "caption": "云端高耸的罗浮泊港楼阁与极光天幕",
+        "file": "local_hsr/scenes/luofu_starskiff_haven.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1224660
+      },
+      {
+        "world": "luofu",
+        "world_zh": "仙舟「罗浮」",
+        "sub_location": "鳞渊境 · 建木古海",
+        "primary": false,
+        "tags": [
+          "scenery",
+          "architecture",
+          "exterior",
+          "water",
+          "landmark"
+        ],
+        "has_character": false,
+        "caption": "波月古海之上建木微光与连廊水景",
+        "file": "local_hsr/scenes/luofu_scalegorge.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1366151
+      },
+      {
+        "world": "luofu",
+        "world_zh": "仙舟「罗浮」",
+        "sub_location": "太卜司 · 穷观阵",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "tech",
+          "landmark"
+        ],
+        "has_character": false,
+        "caption": "太卜司巨型紫金星象穹顶与阵盘建筑",
+        "file": "local_hsr/scenes/luofu_divination.png",
+        "width": 1280,
+        "height": 555,
+        "size_bytes": 761488
+      },
+      {
+        "world": "luofu",
+        "world_zh": "仙舟「罗浮」",
+        "sub_location": "绥园 · 雾夜高塔",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "night",
+          "mist"
+        ],
+        "has_character": false,
+        "caption": "青冥薄雾中的绥园楼阁剪影",
+        "file": "local_hsr/scenes/luofu_fyxestroll.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 623571
+      },
+      {
+        "world": "luofu",
+        "world_zh": "仙舟「罗浮」",
+        "sub_location": "星槎海 · 玉界门阙",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "gate",
+          "day"
+        ],
+        "has_character": false,
+        "caption": "云海飞檐与巨型玉界法阵高门（已裁白边，原误标黑塔现归位罗浮）",
+        "file": "local_hsr/scenes/luofu_jade_gate.png",
+        "width": 1280,
+        "height": 555,
+        "size_bytes": 861416
+      }
+    ],
+    "herta": [
+      {
+        "world": "herta",
+        "world_zh": "空间站「黑塔」",
+        "sub_location": "收容/科研舱段 · 舷窗长廊",
+        "primary": true,
+        "tags": [
+          "architecture",
+          "interior",
+          "scifi",
+          "landmark"
+        ],
+        "has_character": false,
+        "caption": "黑塔空间站冷蓝金属长廊与深空舷窗（纯建筑实景，无人像）",
+        "file": "local_hsr/scenes/herta_master_ctrl.png",
+        "width": 1280,
+        "height": 701,
+        "size_bytes": 541925
+      },
+      {
+        "world": "herta",
+        "world_zh": "空间站「黑塔」",
+        "sub_location": "舷窗外 · 湛蓝星轨道",
+        "primary": false,
+        "tags": [
+          "scenery",
+          "space",
+          "stars"
+        ],
+        "has_character": false,
+        "caption": "深蓝星海与星云轨道远景",
+        "file": "local_hsr/scenes/herta_orbital_view.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1162680
+      },
+      {
+        "world": "herta",
+        "world_zh": "空间站「黑塔」",
+        "sub_location": "轨道远眺 · 湛蓝星云海",
+        "primary": false,
+        "tags": [
+          "scenery",
+          "space",
+          "planet",
+          "orbit"
+        ],
+        "has_character": false,
+        "caption": "悬停于湛蓝星高轨俯瞰大气光环与星河",
+        "file": "local_hsr/scenes/herta_blue_planet.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1091086
+      }
+    ],
+    "jarilo": [
+      {
+        "world": "jarilo",
+        "world_zh": "雅利洛-VI",
+        "sub_location": "上层区 · 永冬铭碑与克里珀堡",
+        "primary": true,
+        "tags": [
+          "architecture",
+          "exterior",
+          "snow",
+          "monument",
+          "day"
+        ],
+        "has_character": false,
+        "caption": "阳光下的永冬铭碑、冰晶雕塑与贝洛伯格穹顶建筑（纯建筑实景）",
+        "file": "local_hsr/scenes/jarilo_upper_plaza.png",
+        "width": 1280,
+        "height": 731,
+        "size_bytes": 1300630
+      },
+      {
+        "world": "jarilo",
+        "world_zh": "雅利洛-VI",
+        "sub_location": "雪原远眺 · 贝洛伯格全景",
+        "primary": false,
+        "tags": [
+          "scenery",
+          "panorama",
+          "snow",
+          "city"
+        ],
+        "has_character": false,
+        "caption": "风雪群山环抱下的整座筑城邦俯瞰全景",
+        "file": "local_hsr/scenes/jarilo_panorama.png",
+        "width": 1280,
+        "height": 731,
+        "size_bytes": 952672
+      },
+      {
+        "world": "jarilo",
+        "world_zh": "雅利洛-VI",
+        "sub_location": "行政区 · 喷泉广场",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "snow",
+          "plaza"
+        ],
+        "has_character": false,
+        "caption": "覆雪环形广场与有轨电车轨道俯拍",
+        "file": "local_hsr/scenes/jarilo_admin_square.png",
+        "width": 1280,
+        "height": 731,
+        "size_bytes": 1420774
+      },
+      {
+        "world": "jarilo",
+        "world_zh": "雅利洛-VI",
+        "sub_location": "行政区 · 铸铁街廊",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "street",
+          "winter"
+        ],
+        "has_character": false,
+        "caption": "欧式灰石长街与寒霜铭碑中轴景观",
+        "file": "local_hsr/scenes/jarilo_admin_street.png",
+        "width": 1280,
+        "height": 555,
+        "size_bytes": 876732
+      },
+      {
+        "world": "jarilo",
+        "world_zh": "雅利洛-VI",
+        "sub_location": "下层区 · 大矿区与炉心高塔",
+        "primary": false,
+        "tags": [
+          "scenery",
+          "industrial",
+          "sunset",
+          "underworld"
+        ],
+        "has_character": false,
+        "caption": "晚霞与烟尘中矗立的下层区工业矿塔",
+        "file": "local_hsr/scenes/jarilo_underworld_mine.png",
+        "width": 1280,
+        "height": 731,
+        "size_bytes": 965283
+      },
+      {
+        "world": "jarilo",
+        "world_zh": "雅利洛-VI",
+        "sub_location": "磐岩镇 · 搏击俱乐部",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "neon",
+          "street"
+        ],
+        "has_character": false,
+        "caption": "磐岩镇霓虹招牌林立的搏击俱乐部正门",
+        "file": "local_hsr/scenes/jarilo_fightclub.png",
+        "width": 1280,
+        "height": 701,
+        "size_bytes": 918417
+      }
+    ],
+    "penacony": [
+      {
+        "world": "penacony",
+        "world_zh": "匹诺康尼",
+        "sub_location": "黄金的时刻 · 复古商业街",
+        "primary": true,
+        "tags": [
+          "architecture",
+          "exterior",
+          "neon",
+          "night",
+          "street"
+        ],
+        "has_character": false,
+        "caption": "黄金的时刻巨幅复古招牌与霓虹夜街（纯实景）",
+        "file": "local_hsr/scenes/penacony_golden_hour.png",
+        "width": 1280,
+        "height": 696,
+        "size_bytes": 1168205
+      },
+      {
+        "world": "penacony",
+        "world_zh": "匹诺康尼",
+        "sub_location": "黄金的时刻 · 琥珀大道",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "vintage",
+          "street"
+        ],
+        "has_character": false,
+        "caption": "暖金光影笼罩的爵士年代霓虹大道",
+        "file": "local_hsr/scenes/penacony_avenue.png",
+        "width": 1280,
+        "height": 687,
+        "size_bytes": 981640
+      },
+      {
+        "world": "penacony",
+        "world_zh": "匹诺康尼",
+        "sub_location": "克劳克影视乐园 · 正门",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "themepark",
+          "day"
+        ],
+        "has_character": false,
+        "caption": "克劳克影视乐园红毯入口与彩带广场",
+        "file": "local_hsr/scenes/penacony_clock_park.png",
+        "width": 1280,
+        "height": 718,
+        "size_bytes": 1306459
+      },
+      {
+        "world": "penacony",
+        "world_zh": "匹诺康尼",
+        "sub_location": "匹诺康尼大剧院 · 主舞台",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "grand",
+          "stage"
+        ],
+        "has_character": false,
+        "caption": "红毯延伸而入的宏伟谐乐大剧院舞台",
+        "file": "local_hsr/scenes/penacony_grand_theater.png",
+        "width": 1280,
+        "height": 718,
+        "size_bytes": 788007
+      },
+      {
+        "world": "penacony",
+        "world_zh": "匹诺康尼",
+        "sub_location": "朝露公馆 · 暗木书房",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "mansion",
+          "library"
+        ],
+        "has_character": false,
+        "caption": "橡木家系幽静典雅的木质书房与高架藏书",
+        "file": "local_hsr/scenes/penacony_dewlight_lib.png",
+        "width": 1280,
+        "height": 687,
+        "size_bytes": 563948
+      },
+      {
+        "world": "penacony",
+        "world_zh": "匹诺康尼",
+        "sub_location": "筑梦边境 · 倒悬构筑",
+        "primary": false,
+        "tags": [
+          "scenery",
+          "surreal",
+          "dream",
+          "night"
+        ],
+        "has_character": false,
+        "caption": "重力失衡、砖石悬空的梦境边境奇观",
+        "file": "local_hsr/scenes/penacony_dreams_edge.png",
+        "width": 1280,
+        "height": 555,
+        "size_bytes": 711569
+      },
+      {
+        "world": "penacony",
+        "world_zh": "匹诺康尼",
+        "sub_location": "朝露公馆 · 钟表圆厅",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "gold",
+          "clockwork"
+        ],
+        "has_character": false,
+        "caption": "巨型金色钟表星盘拱门大厅",
+        "file": "local_hsr/scenes/penacony_astrolabe.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1018293
+      }
+    ],
+    "amphoreus": [
+      {
+        "world": "amphoreus",
+        "world_zh": "翁法罗斯",
+        "sub_location": "永恒圣城·奥赫玛 · 神殿长廊",
+        "primary": true,
+        "tags": [
+          "architecture",
+          "exterior",
+          "marble",
+          "day",
+          "temple"
+        ],
+        "has_character": false,
+        "caption": "阳光洒落的大理石柱廊与金色浮雕神殿（纯建筑实景）",
+        "file": "local_hsr/scenes/amphoreus_okhema_temple.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1132843
+      },
+      {
+        "world": "amphoreus",
+        "world_zh": "翁法罗斯",
+        "sub_location": "奥赫玛 · 月桂廊厅",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "marble",
+          "laurel"
+        ],
+        "has_character": false,
+        "caption": "悬挂青翠月桂藤蔓的大理石议事厅",
+        "file": "local_hsr/scenes/amphoreus_palace_hall.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1011871
+      },
+      {
+        "world": "amphoreus",
+        "world_zh": "翁法罗斯",
+        "sub_location": "昏光庭院 · 紫藤火盆",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "garden",
+          "wisteria"
+        ],
+        "has_character": false,
+        "caption": "垂满紫藤花的庭院石门与长明金火盆",
+        "file": "local_hsr/scenes/amphoreus_courtyard.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1122102
+      },
+      {
+        "world": "amphoreus",
+        "world_zh": "翁法罗斯",
+        "sub_location": "神悟树庭 · 书卷与竖琴案",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "library",
+          "classical"
+        ],
+        "has_character": false,
+        "caption": "铺满羊皮卷、星象仪与古竖琴的古典学舍",
+        "file": "local_hsr/scenes/amphoreus_study.png",
+        "width": 1280,
+        "height": 638,
+        "size_bytes": 1093441
+      },
+      {
+        "world": "amphoreus",
+        "world_zh": "翁法罗斯",
+        "sub_location": "奥赫玛 · 公共大浴场",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "steam",
+          "warm"
+        ],
+        "has_character": false,
+        "caption": "水汽氤氲、日光斜映的圣城温暖公共浴池",
+        "file": "local_hsr/scenes/amphoreus_bathhouse.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1128468
+      },
+      {
+        "world": "amphoreus",
+        "world_zh": "翁法罗斯",
+        "sub_location": "神悟树庭 · 石阶庭园",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "stairs",
+          "grove"
+        ],
+        "has_character": false,
+        "caption": "青翠绿荫间蜿蜒而上的白色大理石长阶",
+        "file": "local_hsr/scenes/amphoreus_grove_steps.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 1308814
+      }
+    ],
+    "paradise": [
+      {
+        "world": "paradise",
+        "world_zh": "二相乐园",
+        "sub_location": "千星城 · 浮空云港全景",
+        "primary": true,
+        "tags": [
+          "scenery",
+          "architecture",
+          "exterior",
+          "skycity",
+          "day"
+        ],
+        "has_character": false,
+        "caption": "烈日与流云间的浮空都市与星际飞艇航道（纯建筑远景）",
+        "file": "local_hsr/scenes/paradise_skyline.png",
+        "width": 1280,
+        "height": 731,
+        "size_bytes": 884174
+      },
+      {
+        "world": "paradise",
+        "world_zh": "二相乐园",
+        "sub_location": "绘世街区 · 潮玩大道",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "colorful",
+          "street"
+        ],
+        "has_character": false,
+        "caption": "巨幅波普涂鸦广告牌点缀的二次元商业大道",
+        "file": "local_hsr/scenes/paradise_street.png",
+        "width": 1280,
+        "height": 720,
+        "size_bytes": 597915
+      },
+      {
+        "world": "paradise",
+        "world_zh": "二相乐园",
+        "sub_location": "广播高塔 · 复古荧幕墙",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "interior",
+          "screens",
+          "broadcast"
+        ],
+        "has_character": false,
+        "caption": "弧形排布的数十台复古笑脸演播监视器墙",
+        "file": "local_hsr/scenes/paradise_tvwall.png",
+        "width": 1280,
+        "height": 731,
+        "size_bytes": 1215171
+      },
+      {
+        "world": "paradise",
+        "world_zh": "二相乐园",
+        "sub_location": "幻月舞台 · 庆典拱门",
+        "primary": false,
+        "tags": [
+          "architecture",
+          "exterior",
+          "night",
+          "festival"
+        ],
+        "has_character": false,
+        "caption": "彩灯气球装点的夜间欢庆嘉年华大门",
+        "file": "local_hsr/scenes/paradise_carnival_gate.png",
+        "width": 1280,
+        "height": 555,
+        "size_bytes": 975454
+      },
+      {
+        "world": "paradise",
+        "world_zh": "二相乐园",
+        "sub_location": "轨道外缘 · 紫焰裂隙",
+        "primary": false,
+        "tags": [
+          "scenery",
+          "space",
+          "cosmic",
+          "dramatic"
+        ],
+        "has_character": false,
+        "caption": "惑星大气层外翻涌的紫罗兰星际漩涡",
+        "file": "local_hsr/scenes/paradise_cosmic_rift.png",
+        "width": 1280,
+        "height": 731,
+        "size_bytes": 947834
+      }
+    ],
+    "express": [
+      {
+        "world": "express",
+        "world_zh": "星穹列车",
+        "sub_location": "观景车厢 · 星海长窗案",
+        "primary": true,
+        "tags": [
+          "architecture",
+          "interior",
+          "window",
+          "space"
+        ],
+        "has_character": false,
+        "caption": "静谧星穹列车窗前木案与窗外流转银河（纯实景）",
+        "file": "local_hsr/scenes/express_starfield_window.png",
+        "width": 1280,
+        "height": 682,
+        "size_bytes": 773141
+      }
+    ]
+  },
+  "items": [
+    {
+      "world": "luofu",
+      "world_zh": "仙舟「罗浮」",
+      "sub_location": "金人巷 · 长乐天夜景",
+      "primary": true,
+      "tags": [
+        "architecture",
+        "exterior",
+        "night",
+        "lanterns",
+        "street"
+      ],
+      "has_character": false,
+      "caption": "金人巷灯火与飞檐红枫夜色（纯建筑实景，无人像）",
+      "file": "local_hsr/scenes/luofu_aurum_alley.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 897534
+    },
+    {
+      "world": "luofu",
+      "world_zh": "仙舟「罗浮」",
+      "sub_location": "星槎海中枢 · 云港高台",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "sky",
+        "harbor"
+      ],
+      "has_character": false,
+      "caption": "云端高耸的罗浮泊港楼阁与极光天幕",
+      "file": "local_hsr/scenes/luofu_starskiff_haven.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1224660
+    },
+    {
+      "world": "luofu",
+      "world_zh": "仙舟「罗浮」",
+      "sub_location": "鳞渊境 · 建木古海",
+      "primary": false,
+      "tags": [
+        "scenery",
+        "architecture",
+        "exterior",
+        "water",
+        "landmark"
+      ],
+      "has_character": false,
+      "caption": "波月古海之上建木微光与连廊水景",
+      "file": "local_hsr/scenes/luofu_scalegorge.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1366151
+    },
+    {
+      "world": "luofu",
+      "world_zh": "仙舟「罗浮」",
+      "sub_location": "太卜司 · 穷观阵",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "tech",
+        "landmark"
+      ],
+      "has_character": false,
+      "caption": "太卜司巨型紫金星象穹顶与阵盘建筑",
+      "file": "local_hsr/scenes/luofu_divination.png",
+      "width": 1280,
+      "height": 555,
+      "size_bytes": 761488
+    },
+    {
+      "world": "luofu",
+      "world_zh": "仙舟「罗浮」",
+      "sub_location": "绥园 · 雾夜高塔",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "night",
+        "mist"
+      ],
+      "has_character": false,
+      "caption": "青冥薄雾中的绥园楼阁剪影",
+      "file": "local_hsr/scenes/luofu_fyxestroll.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 623571
+    },
+    {
+      "world": "herta",
+      "world_zh": "空间站「黑塔」",
+      "sub_location": "收容/科研舱段 · 舷窗长廊",
+      "primary": true,
+      "tags": [
+        "architecture",
+        "interior",
+        "scifi",
+        "landmark"
+      ],
+      "has_character": false,
+      "caption": "黑塔空间站冷蓝金属长廊与深空舷窗（纯建筑实景，无人像）",
+      "file": "local_hsr/scenes/herta_master_ctrl.png",
+      "width": 1280,
+      "height": 701,
+      "size_bytes": 541925
+    },
+    {
+      "world": "herta",
+      "world_zh": "空间站「黑塔」",
+      "sub_location": "舷窗外 · 湛蓝星轨道",
+      "primary": false,
+      "tags": [
+        "scenery",
+        "space",
+        "stars"
+      ],
+      "has_character": false,
+      "caption": "深蓝星海与星云轨道远景",
+      "file": "local_hsr/scenes/herta_orbital_view.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1162680
+    },
+    {
+      "world": "jarilo",
+      "world_zh": "雅利洛-VI",
+      "sub_location": "上层区 · 永冬铭碑与克里珀堡",
+      "primary": true,
+      "tags": [
+        "architecture",
+        "exterior",
+        "snow",
+        "monument",
+        "day"
+      ],
+      "has_character": false,
+      "caption": "阳光下的永冬铭碑、冰晶雕塑与贝洛伯格穹顶建筑（纯建筑实景）",
+      "file": "local_hsr/scenes/jarilo_upper_plaza.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1300630
+    },
+    {
+      "world": "jarilo",
+      "world_zh": "雅利洛-VI",
+      "sub_location": "雪原远眺 · 贝洛伯格全景",
+      "primary": false,
+      "tags": [
+        "scenery",
+        "panorama",
+        "snow",
+        "city"
+      ],
+      "has_character": false,
+      "caption": "风雪群山环抱下的整座筑城邦俯瞰全景",
+      "file": "local_hsr/scenes/jarilo_panorama.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 952672
+    },
+    {
+      "world": "jarilo",
+      "world_zh": "雅利洛-VI",
+      "sub_location": "行政区 · 喷泉广场",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "snow",
+        "plaza"
+      ],
+      "has_character": false,
+      "caption": "覆雪环形广场与有轨电车轨道俯拍",
+      "file": "local_hsr/scenes/jarilo_admin_square.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1420774
+    },
+    {
+      "world": "jarilo",
+      "world_zh": "雅利洛-VI",
+      "sub_location": "行政区 · 铸铁街廊",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "street",
+        "winter"
+      ],
+      "has_character": false,
+      "caption": "欧式灰石长街与寒霜铭碑中轴景观",
+      "file": "local_hsr/scenes/jarilo_admin_street.png",
+      "width": 1280,
+      "height": 555,
+      "size_bytes": 876732
+    },
+    {
+      "world": "jarilo",
+      "world_zh": "雅利洛-VI",
+      "sub_location": "下层区 · 大矿区与炉心高塔",
+      "primary": false,
+      "tags": [
+        "scenery",
+        "industrial",
+        "sunset",
+        "underworld"
+      ],
+      "has_character": false,
+      "caption": "晚霞与烟尘中矗立的下层区工业矿塔",
+      "file": "local_hsr/scenes/jarilo_underworld_mine.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 965283
+    },
+    {
+      "world": "jarilo",
+      "world_zh": "雅利洛-VI",
+      "sub_location": "磐岩镇 · 搏击俱乐部",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "neon",
+        "street"
+      ],
+      "has_character": false,
+      "caption": "磐岩镇霓虹招牌林立的搏击俱乐部正门",
+      "file": "local_hsr/scenes/jarilo_fightclub.png",
+      "width": 1280,
+      "height": 701,
+      "size_bytes": 918417
+    },
+    {
+      "world": "penacony",
+      "world_zh": "匹诺康尼",
+      "sub_location": "黄金的时刻 · 复古商业街",
+      "primary": true,
+      "tags": [
+        "architecture",
+        "exterior",
+        "neon",
+        "night",
+        "street"
+      ],
+      "has_character": false,
+      "caption": "黄金的时刻巨幅复古招牌与霓虹夜街（纯实景）",
+      "file": "local_hsr/scenes/penacony_golden_hour.png",
+      "width": 1280,
+      "height": 696,
+      "size_bytes": 1168205
+    },
+    {
+      "world": "penacony",
+      "world_zh": "匹诺康尼",
+      "sub_location": "黄金的时刻 · 琥珀大道",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "vintage",
+        "street"
+      ],
+      "has_character": false,
+      "caption": "暖金光影笼罩的爵士年代霓虹大道",
+      "file": "local_hsr/scenes/penacony_avenue.png",
+      "width": 1280,
+      "height": 687,
+      "size_bytes": 981640
+    },
+    {
+      "world": "penacony",
+      "world_zh": "匹诺康尼",
+      "sub_location": "克劳克影视乐园 · 正门",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "themepark",
+        "day"
+      ],
+      "has_character": false,
+      "caption": "克劳克影视乐园红毯入口与彩带广场",
+      "file": "local_hsr/scenes/penacony_clock_park.png",
+      "width": 1280,
+      "height": 718,
+      "size_bytes": 1306459
+    },
+    {
+      "world": "penacony",
+      "world_zh": "匹诺康尼",
+      "sub_location": "匹诺康尼大剧院 · 主舞台",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "grand",
+        "stage"
+      ],
+      "has_character": false,
+      "caption": "红毯延伸而入的宏伟谐乐大剧院舞台",
+      "file": "local_hsr/scenes/penacony_grand_theater.png",
+      "width": 1280,
+      "height": 718,
+      "size_bytes": 788007
+    },
+    {
+      "world": "penacony",
+      "world_zh": "匹诺康尼",
+      "sub_location": "朝露公馆 · 暗木书房",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "mansion",
+        "library"
+      ],
+      "has_character": false,
+      "caption": "橡木家系幽静典雅的木质书房与高架藏书",
+      "file": "local_hsr/scenes/penacony_dewlight_lib.png",
+      "width": 1280,
+      "height": 687,
+      "size_bytes": 563948
+    },
+    {
+      "world": "penacony",
+      "world_zh": "匹诺康尼",
+      "sub_location": "筑梦边境 · 倒悬构筑",
+      "primary": false,
+      "tags": [
+        "scenery",
+        "surreal",
+        "dream",
+        "night"
+      ],
+      "has_character": false,
+      "caption": "重力失衡、砖石悬空的梦境边境奇观",
+      "file": "local_hsr/scenes/penacony_dreams_edge.png",
+      "width": 1280,
+      "height": 555,
+      "size_bytes": 711569
+    },
+    {
+      "world": "penacony",
+      "world_zh": "匹诺康尼",
+      "sub_location": "朝露公馆 · 钟表圆厅",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "gold",
+        "clockwork"
+      ],
+      "has_character": false,
+      "caption": "巨型金色钟表星盘拱门大厅",
+      "file": "local_hsr/scenes/penacony_astrolabe.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1018293
+    },
+    {
+      "world": "amphoreus",
+      "world_zh": "翁法罗斯",
+      "sub_location": "永恒圣城·奥赫玛 · 神殿长廊",
+      "primary": true,
+      "tags": [
+        "architecture",
+        "exterior",
+        "marble",
+        "day",
+        "temple"
+      ],
+      "has_character": false,
+      "caption": "阳光洒落的大理石柱廊与金色浮雕神殿（纯建筑实景）",
+      "file": "local_hsr/scenes/amphoreus_okhema_temple.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1132843
+    },
+    {
+      "world": "amphoreus",
+      "world_zh": "翁法罗斯",
+      "sub_location": "奥赫玛 · 月桂廊厅",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "marble",
+        "laurel"
+      ],
+      "has_character": false,
+      "caption": "悬挂青翠月桂藤蔓的大理石议事厅",
+      "file": "local_hsr/scenes/amphoreus_palace_hall.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1011871
+    },
+    {
+      "world": "amphoreus",
+      "world_zh": "翁法罗斯",
+      "sub_location": "昏光庭院 · 紫藤火盆",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "garden",
+        "wisteria"
+      ],
+      "has_character": false,
+      "caption": "垂满紫藤花的庭院石门与长明金火盆",
+      "file": "local_hsr/scenes/amphoreus_courtyard.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1122102
+    },
+    {
+      "world": "amphoreus",
+      "world_zh": "翁法罗斯",
+      "sub_location": "神悟树庭 · 书卷与竖琴案",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "library",
+        "classical"
+      ],
+      "has_character": false,
+      "caption": "铺满羊皮卷、星象仪与古竖琴的古典学舍",
+      "file": "local_hsr/scenes/amphoreus_study.png",
+      "width": 1280,
+      "height": 638,
+      "size_bytes": 1093441
+    },
+    {
+      "world": "amphoreus",
+      "world_zh": "翁法罗斯",
+      "sub_location": "奥赫玛 · 公共大浴场",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "steam",
+        "warm"
+      ],
+      "has_character": false,
+      "caption": "水汽氤氲、日光斜映的圣城温暖公共浴池",
+      "file": "local_hsr/scenes/amphoreus_bathhouse.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1128468
+    },
+    {
+      "world": "amphoreus",
+      "world_zh": "翁法罗斯",
+      "sub_location": "神悟树庭 · 石阶庭园",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "stairs",
+        "grove"
+      ],
+      "has_character": false,
+      "caption": "青翠绿荫间蜿蜒而上的白色大理石长阶",
+      "file": "local_hsr/scenes/amphoreus_grove_steps.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1308814
+    },
+    {
+      "world": "paradise",
+      "world_zh": "二相乐园",
+      "sub_location": "千星城 · 浮空云港全景",
+      "primary": true,
+      "tags": [
+        "scenery",
+        "architecture",
+        "exterior",
+        "skycity",
+        "day"
+      ],
+      "has_character": false,
+      "caption": "烈日与流云间的浮空都市与星际飞艇航道（纯建筑远景）",
+      "file": "local_hsr/scenes/paradise_skyline.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 884174
+    },
+    {
+      "world": "paradise",
+      "world_zh": "二相乐园",
+      "sub_location": "绘世街区 · 潮玩大道",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "colorful",
+        "street"
+      ],
+      "has_character": false,
+      "caption": "巨幅波普涂鸦广告牌点缀的二次元商业大道",
+      "file": "local_hsr/scenes/paradise_street.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 597915
+    },
+    {
+      "world": "paradise",
+      "world_zh": "二相乐园",
+      "sub_location": "广播高塔 · 复古荧幕墙",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "interior",
+        "screens",
+        "broadcast"
+      ],
+      "has_character": false,
+      "caption": "弧形排布的数十台复古笑脸演播监视器墙",
+      "file": "local_hsr/scenes/paradise_tvwall.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 1215171
+    },
+    {
+      "world": "paradise",
+      "world_zh": "二相乐园",
+      "sub_location": "幻月舞台 · 庆典拱门",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "night",
+        "festival"
+      ],
+      "has_character": false,
+      "caption": "彩灯气球装点的夜间欢庆嘉年华大门",
+      "file": "local_hsr/scenes/paradise_carnival_gate.png",
+      "width": 1280,
+      "height": 555,
+      "size_bytes": 975454
+    },
+    {
+      "world": "paradise",
+      "world_zh": "二相乐园",
+      "sub_location": "轨道外缘 · 紫焰裂隙",
+      "primary": false,
+      "tags": [
+        "scenery",
+        "space",
+        "cosmic",
+        "dramatic"
+      ],
+      "has_character": false,
+      "caption": "惑星大气层外翻涌的紫罗兰星际漩涡",
+      "file": "local_hsr/scenes/paradise_cosmic_rift.png",
+      "width": 1280,
+      "height": 731,
+      "size_bytes": 947834
+    },
+    {
+      "world": "luofu",
+      "world_zh": "仙舟「罗浮」",
+      "sub_location": "星槎海 · 玉界门阙",
+      "primary": false,
+      "tags": [
+        "architecture",
+        "exterior",
+        "gate",
+        "day"
+      ],
+      "has_character": false,
+      "caption": "云海飞檐与巨型玉界法阵高门（已裁白边，原误标黑塔现归位罗浮）",
+      "file": "local_hsr/scenes/luofu_jade_gate.png",
+      "width": 1280,
+      "height": 555,
+      "size_bytes": 861416
+    },
+    {
+      "world": "herta",
+      "world_zh": "空间站「黑塔」",
+      "sub_location": "轨道远眺 · 湛蓝星云海",
+      "primary": false,
+      "tags": [
+        "scenery",
+        "space",
+        "planet",
+        "orbit"
+      ],
+      "has_character": false,
+      "caption": "悬停于湛蓝星高轨俯瞰大气光环与星河",
+      "file": "local_hsr/scenes/herta_blue_planet.png",
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1091086
+    },
+    {
+      "world": "express",
+      "world_zh": "星穹列车",
+      "sub_location": "观景车厢 · 星海长窗案",
+      "primary": true,
+      "tags": [
+        "architecture",
+        "interior",
+        "window",
+        "space"
+      ],
+      "has_character": false,
+      "caption": "静谧星穹列车窗前木案与窗外流转银河（纯实景）",
+      "file": "local_hsr/scenes/express_starfield_window.png",
+      "width": 1280,
+      "height": 682,
+      "size_bytes": 773141
+    }
+  ]
+}

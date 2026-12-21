@@ -416,7 +416,7 @@
 .custom-tb-shell .custom-ln-cls-col { border-right: none; border-bottom: 1px dashed #8a7558; }
 }
 .custom-tb-shell { max-width:960px;margin:8px auto;padding:10px 12px 14px;border-radius:14px;border:1px solid rgba(212,175,95,.36);background:linear-gradient(180deg,rgba(8,12,24,.84),rgba(7,11,22,.90)),url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/bg_databank.png') center/cover no-repeat!important;box-shadow:0 12px 40px rgba(0,0,0,.55);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif }
-.custom-tb-shell .custom-sr-panel { background:linear-gradient(180deg,rgba(14,20,36,.92),rgba(10,14,26,.94)),url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/bar_luofu.png') center/cover no-repeat!important }
+.custom-tb-shell .custom-sr-panel { margin-bottom:12px!important;background:linear-gradient(180deg,rgba(14,20,36,.92),rgba(10,14,26,.94)),url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/bar_luofu.png') center/cover no-repeat!important }
 .custom-tb-shell .custom-m1-stub { display:flex!important;width:224px!important;flex:0 0 224px!important;gap:6px }
 .custom-tb-shell .custom-m1-grid { grid-template-columns:1fr 1fr;gap:5px 8px }
 .custom-tb-shell .custom-m1-kv.custom-full { grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px dashed rgba(247,228,180,.18) }
@@ -434,9 +434,22 @@
 .custom-tb-shell .custom-tb-dos-sub { font-size:11.5px;color:#b8c6de;margin-top:2px }
 .custom-tb-shell .custom-tb-dos-icons { display:flex;align-items:center;gap:7px }
 .custom-tb-shell .custom-tb-dos-icons img { width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,255,255,.22)) }
-.custom-tb-shell .custom-tb-top-banner { display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#121c33,#1e2c4d,#121c33);border:1px solid rgba(212,175,95,.55);border-radius:10px;padding:9px 14px;margin-bottom:10px;box-shadow:0 4px 18px rgba(0,0,0,.35) }
-.custom-tb-shell .custom-tb-top-banner b { color:#f3d285;font-size:13px;letter-spacing:.4px }
-.custom-tb-shell .custom-tb-top-banner span { color:#7ee0b8;font-size:11px;font-weight:700;letter-spacing:.6px }
+.custom-tb-shell .custom-tb-top-banner { display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,rgba(16,24,44,.95),rgba(22,34,60,.9),rgba(14,20,36,.95));border:1px solid rgba(212,175,95,.42);border-left:4px solid var(--gold-hi);border-radius:10px;padding:10px 16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(0,0,0,.35) }
+.custom-tb-shell .custom-tb-top-banner b { color:#f7f1e3;font-size:13.5px;letter-spacing:.4px;display:inline-flex;align-items:center;gap:8px }
+.custom-tb-shell .custom-tb-top-badge { background:var(--gold-hi);color:#0b101d;font-size:11px;font-weight:900;padding:2px 9px;border-radius:3px;transform:skewX(-10deg);display:inline-block }
+.custom-tb-shell .custom-tb-top-banner span { color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.7px;font-family:Consolas,monospace }
+.custom-tb-shell .custom-ln-story-card summary { list-style:none;cursor:pointer }
+.custom-tb-shell .custom-ln-story-card summary::-webkit-details-marker { display:none }
+.custom-tb-shell .custom-ln-story-card[open] .custom-ln-sc-replies { display:flex!important }
+.custom-tb-shell .custom-u-sec-hd { font-size:12px;font-weight:900;color:var(--gold-hi);padding:6px 0 5px;margin:10px 0 6px;border-bottom:1.5px solid rgba(223,192,123,.48);letter-spacing:.4px }
+.custom-tb-shell .custom-u-sec-hd:first-child { margin-top:0 }
+.custom-tb-shell .custom-dos-skin-form { margin:0;padding:0 }
+.custom-tb-shell .custom-dos-sk-rad { display:none!important }
+.custom-tb-shell .custom-dos-sk-img1 { display:none!important }
+.custom-tb-shell .custom-dos-skin-form:has(.custom-dos-sk-r1:checked) .custom-dos-sk-img0 { display:none!important }
+.custom-tb-shell .custom-dos-skin-form:has(.custom-dos-sk-r1:checked) .custom-dos-sk-img1 { display:block!important }
+.custom-tb-shell .custom-stage-pills label.custom-sk-pill { cursor:pointer;user-select:none;flex:1;text-align:center;padding:5px 10px;border-radius:999px;border:1px solid rgba(223,192,123,.42);background:rgba(16,24,42,.88);color:#dcd4c2;font-size:11.5px;font-weight:800 }
+.custom-tb-shell .custom-stage-pills label.custom-sk-pill:has(.custom-dos-sk-rad:checked) { background:var(--gold-hi)!important;color:#0b101d!important;border-color:#fff!important }
 .custom-tb-shell .custom-map-flip-chk { display:none!important }
 .custom-tb-shell .custom-map-glass .custom-map-img-scene { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .32s ease;z-index:1 }
 .custom-tb-shell .custom-map-glass .custom-map-img-cal { position:relative;z-index:0;width:100%;height:100%;object-fit:cover;transition:opacity .32s ease }

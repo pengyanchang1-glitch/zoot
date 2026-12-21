@@ -37,7 +37,7 @@
       },
       "regex_scripts": [
         {
-          "id": "941988eb-9356-437f-a95b-40496d59baa0",
+          "id": "07b3ae9e-95fd-4289-8db7-75cfda2baf3a",
           "scriptName": "TB30-00 去除标签前导缩进",
           "findRegex": "/^[ \\t]+(?=<)/gm",
           "replaceString": "",
@@ -54,10 +54,10 @@
           "maxDepth": null
         },
         {
-          "id": "12f2d528-898f-43a5-bdf5-02e10221f940",
+          "id": "bd185a89-c83e-42b8-80a8-2cad0e1605bf",
           "scriptName": "TB30-00b 外壳包裹 (自动套 tb-shell)",
           "findRegex": "/^(?!\\s*<div class=\\\"tb-shell\\\")([\\s\\S]*(?:»HEAD|\\[HSR_MAP:)[\\s\\S]*)$/",
-          "replaceString": "<div class=\"tb-shell\">$1</div>",
+          "replaceString": "<div class=\"tb-shell\">\n$1\n</div>",
           "trimStrings": [],
           "placement": [
             2
@@ -71,7 +71,7 @@
           "maxDepth": null
         },
         {
-          "id": "d386a4ea-0ff5-41a9-a4ad-a49daaa067a5",
+          "id": "15dcf511-a2f9-419c-8d42-c1911f3521e5",
           "scriptName": "TB30-01 顶栏与 Theme A 样式注入 (»HEAD)",
           "findRegex": "/^»HEAD\\r?$/gm",
           "replaceString": "<style>\n.tb-shell{background:#0c1220;color:#ece7da;border:1px solid rgba(212,175,95,.42);border-radius:14px;padding:14px 16px;font-family:\"PingFang SC\",\"Microsoft YaHei\",system-ui,sans-serif;line-height:1.68;box-shadow:0 10px 34px rgba(0,0,0,.45);max-width:920px;margin:8px auto}\n.tb-shell *{box-sizing:border-box}\n.tb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#121c33,#1a2744);border:1px solid rgba(212,175,95,.45);border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:12px}\n.tb-top-l{display:flex;align-items:center;gap:8px;font-weight:700;color:#f3d285;letter-spacing:.4px}\n.tb-top-l img{width:24px;height:24px;object-fit:contain}\n.tb-chip{background:rgba(212,175,95,.16);border:1px solid rgba(212,175,95,.48);color:#f3d285;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;letter-spacing:.4px}\n.tb-panel{background:#111a2e;border:1px solid rgba(212,175,95,.28);border-radius:11px;margin:10px 0;overflow:hidden}\n.tb-panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:linear-gradient(90deg,rgba(24,35,62,.95),rgba(17,26,46,.95));color:#f1dfb4;font-weight:700;font-size:12.5px;border-bottom:1px solid rgba(212,175,95,.2)}\n.tb-panel>summary::-webkit-details-marker{display:none}\n.tb-panel-body{padding:10px 12px;font-size:12.5px;color:#ded8ca}\n.tb-mind{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.58;color:#b8c3d9;background:#0a0f1c;padding:10px 12px;border-top:1px solid rgba(212,175,95,.15)}\n.tb-map{display:grid;grid-template-columns:1fr 196px;border:1px solid rgba(212,175,95,.48);border-radius:12px;overflow:hidden;margin:10px 0;background:#0f172a}\n@media(max-width:680px){.tb-map{grid-template-columns:1fr}}\n.tb-map-main{position:relative;min-height:185px;background:linear-gradient(120deg,rgba(12,18,32,.72),rgba(12,18,32,.25)),url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/scenes/luofu_starskiff_haven.png') center/cover no-repeat;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}\n.tb-map-title{font-size:20px;font-weight:800;color:#fff7e2;text-shadow:0 2px 10px rgba(0,0,0,.75)}\n.tb-map-sub{font-size:12px;color:#e6cf98;text-shadow:0 1px 6px rgba(0,0,0,.8)}\n.tb-map-stub{border-left:1.5px dashed rgba(212,175,95,.45);background:linear-gradient(180deg,#141f38,#0d1527);padding:12px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#d6ceb9}\n.tb-stub-row{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}\n.tb-stub-row b{color:#f3d285;font-weight:700}\n.tb-stub-valid{margin-top:6px;text-align:center;border:1px solid rgba(114,220,178,.55);color:#8be8c2;border-radius:6px;padding:2px 6px;font-size:10px;font-weight:800;letter-spacing:.8px}\n.tb-story{padding:6px 2px}\n.tb-p{margin:9px 0;font-size:13.8px;line-height:1.78;color:#ede8dc;text-indent:2em}\n.tb-dlg{display:flex;gap:10px;margin:9px 0;align-items:flex-start}\n.tb-dlg.u{flex-direction:row-reverse}\n.tb-bub{max-width:86%;background:rgba(24,36,64,.88);border:1px solid rgba(212,175,95,.32);border-radius:11px;padding:8px 12px}\n.tb-dlg.u .tb-bub{background:linear-gradient(135deg,rgba(47,68,112,.92),rgba(28,43,74,.92));border-color:rgba(128,196,255,.45)}\n.tb-dname{font-size:11px;font-weight:800;color:#f3d285;margin-bottom:2px;letter-spacing:.3px}\n.tb-dlg.u .tb-dname{color:#9ad0ff;text-align:right}\n.tb-dtxt{font-size:13.5px;color:#f4f0e6;line-height:1.62}\n.tb-sms{background:rgba(10,16,30,.7);border-left:3px solid #6ab8ff;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:12px}\n.tb-sms.grp{border-left-color:#f3c86b}\n.tb-sms-hd{display:flex;justify-content:space-between;color:#f3d285;font-weight:700;font-size:11px;margin-bottom:2px}\n.tb-limao{background:#f5efe0;color:#272219;border:2px solid #352b1f;border-radius:12px;overflow:hidden;margin:10px 0}\n.tb-limao-hd{background:#efe5ce;border-bottom:2px solid #352b1f;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:13.5px}\n.tb-limao-hd img{width:28px;height:28px;border-radius:50%;border:1.5px solid #352b1f;background:#fff}\n.tb-lm-head{padding:10px 12px;border-bottom:1.5px dashed #8c7b60;background:#fbf7ec}\n.tb-lm-ht{font-size:15px;font-weight:900;color:#1f1912;margin-bottom:4px}\n.tb-lm-hb{font-size:12.3px;line-height:1.55;color:#3d3428}\n.tb-lm-hm{font-size:10.5px;color:#6f614d;margin-top:4px}\n.tb-lm-item{display:flex;align-items:flex-start;gap:8px;padding:7px 12px;border-bottom:1px solid #dfd3b8;font-size:12px}\n.tb-lm-item img{width:26px;height:26px;border-radius:50%;border:1px solid #594b38;flex-shrink:0;background:#fff}\n.tb-kv{display:flex;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.2px}\n.tb-kv b{min-width:96px;color:#e7c982;flex-shrink:0}\n.tb-priv{background:rgba(48,20,34,.35);border:1px solid rgba(224,132,162,.28);border-radius:8px;padding:6px 10px;margin-top:8px}\n.tb-priv-row{display:flex;gap:8px;padding:3px 0;font-size:11.8px;border-bottom:1px dashed rgba(224,132,162,.16)}\n.tb-priv-row b{min-width:56px;color:#f4adc4;flex-shrink:0}\n.tb-char-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}\n.tb-icons{display:inline-flex;align-items:center;gap:6px}\n.tb-icons img.elem{width:22px;height:22px;object-fit:contain}\n.tb-icons img.path{width:20px;height:20px;object-fit:contain;opacity:.92}\n.tb-mem-row{display:flex;gap:8px;padding:4px 0;border-bottom:1px solid rgba(212,175,95,.12);font-size:11.8px}\n.tb-mem-row b{min-width:92px;color:#8cc8ff;flex-shrink:0}\n.tb-act{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(32,46,78,.85),rgba(18,26,46,.85));border:1px solid rgba(212,175,95,.38);border-radius:9px;padding:7px 11px;margin:6px 0;font-size:12.5px}\n.tb-act-tag{background:#d4af5f;color:#111827;font-weight:900;font-size:10.5px;border-radius:5px;padding:2px 7px;flex-shrink:0}\n.tb-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:8px;border-top:1px solid rgba(212,175,95,.3);font-size:11px;color:#b8ad94}\n</style><div class=\"tb-top\"><span class=\"tb-top-l\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/train_crest_front.png\" alt=\"列车\" />ASTRAL EXPRESS // TRAILBLAZE 3.0</span><span class=\"tb-chip\">星穹车票 · 官网典藏版</span></div>",
@@ -88,7 +88,7 @@
           "maxDepth": null
         },
         {
-          "id": "9f5a7481-ad49-43e1-8956-ff47c1d28136",
+          "id": "9046e22e-7242-41e7-a7ce-5871c4db972b",
           "scriptName": "TB30-02 思维链折叠舱 (»COT_OPEN / »COT_CLOSE)",
           "findRegex": "/^»COT_OPEN\\r?$/gm",
           "replaceString": "<details class=\"tb-panel\"><summary><span>00 // NOUS_CALC 八相推演思维链（点击展开）</span><span class=\"tb-chip\">KERNEL</span></summary><div class=\"tb-mind\">",
@@ -105,7 +105,7 @@
           "maxDepth": null
         },
         {
-          "id": "a14c4b55-9fa3-4b93-a9b8-cf3c8fa745e8",
+          "id": "14d9f3d9-b567-4b4c-a613-1f6c50d4319f",
           "scriptName": "TB30-02b 思维链闭合",
           "findRegex": "/^»COT_CLOSE\\r?$/gm",
           "replaceString": "</div></details>",
@@ -122,7 +122,7 @@
           "maxDepth": null
         },
         {
-          "id": "7e2c5191-dc59-40fd-b867-2e51783c4ac3",
+          "id": "b068dd43-0279-469b-ab6d-57d4e1b1686f",
           "scriptName": "TB30-03 星穹车票地图舱 ([HSR_MAP: ...])",
           "findRegex": "/^\\[HSR_MAP:\\s*([^|\\]]+?)\\s*\\|\\s*([^|\\]]+?)\\s*\\|\\s*([^|\\]]+?)\\s*\\|\\s*([^|\\]]+?)\\s*\\|\\s*([^|\\]]+?)\\s*\\|\\s*([^\\]]+?)\\s*\\]\\s*$/gm",
           "replaceString": "<div class=\"tb-map\"><div class=\"tb-map-main\"><div class=\"tb-chip\" style=\"align-self:flex-start\">星穹航线 · $1</div><div><div class=\"tb-map-title\">$2</div><div class=\"tb-map-sub\">$4 · $3 ｜ $5</div></div></div><div class=\"tb-map-stub\"><div><div style=\"display:flex;align-items:center;gap:6px;margin-bottom:6px\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/ticket_express.png\" style=\"height:22px\" /><b>EXPRESS TICKET</b></div><div class=\"tb-stub-row\"><span>当前停靠</span><b>$2</b></div><div class=\"tb-stub-row\"><span>环境天象</span><b>$4</b></div><div class=\"tb-stub-row\"><span>信用点</span><b>$6</b></div><div class=\"tb-stub-row\"><span>通讯状态</span><b>ONLINE</b></div></div><div class=\"tb-stub-valid\">VALID · 已验票</div></div></div>",
@@ -139,7 +139,7 @@
           "maxDepth": null
         },
         {
-          "id": "eb5acc46-ffea-45fb-9201-d0e791cb17ee",
+          "id": "6e2e12d9-4843-420c-a1b0-d67e601b60d7",
           "scriptName": "TB30-04 航线导航与世界偏离 (»NAVI)",
           "findRegex": "/^»NAVI_OPEN\\r?$/gm",
           "replaceString": "<details class=\"tb-panel\"><summary><span>STAR_RAIL_NAVI // 航线导航与世界偏离</span><span class=\"tb-chip\">NAVI</span></summary><div class=\"tb-panel-body\">",
@@ -156,7 +156,7 @@
           "maxDepth": null
         },
         {
-          "id": "3cb47549-3f1b-4350-9bd1-595a686ea33e",
+          "id": "e2bc2f80-92f7-4329-8167-c5763cb8cd4e",
           "scriptName": "TB30-04b 导航条目",
           "findRegex": "/^»NAVI\\|([^|\\n]+)\\|(.+)\\r?$/gm",
           "replaceString": "<div class=\"tb-kv\"><b>$1</b><span>$2</span></div>",
@@ -173,7 +173,7 @@
           "maxDepth": null
         },
         {
-          "id": "c30a7a58-913d-4641-bec5-7a1adf4fc730",
+          "id": "8de8102f-a1d7-43ea-9750-4fae7dd379f1",
           "scriptName": "TB30-04c 导航闭合",
           "findRegex": "/^»NAVI_CLOSE\\r?$/gm",
           "replaceString": "</div></details>",
@@ -190,7 +190,7 @@
           "maxDepth": null
         },
         {
-          "id": "11addb95-e34e-4300-9e6a-9f68a69147a3",
+          "id": "431e7611-dd4f-4c68-9b93-9f1a7016efb3",
           "scriptName": "TB30-05 正文容器",
           "findRegex": "/^»STORY_OPEN\\r?$/gm",
           "replaceString": "<div class=\"tb-story\">",
@@ -207,7 +207,7 @@
           "maxDepth": null
         },
         {
-          "id": "3c15fd30-e31c-43e3-9ca5-7610170e1ef1",
+          "id": "18c4112c-17cb-4782-952c-75d71e9dfb3b",
           "scriptName": "TB30-05b 正文闭合",
           "findRegex": "/^»STORY_CLOSE\\r?$/gm",
           "replaceString": "</div>",
@@ -224,7 +224,7 @@
           "maxDepth": null
         },
         {
-          "id": "3a7e143a-49a3-410d-8c9d-8498299f2437",
+          "id": "ba6d7f43-f7f5-4841-8325-4ee3de115813",
           "scriptName": "TB30-06 正文段落 (»P|...)",
           "findRegex": "/^»P\\|(.+)\\r?$/gm",
           "replaceString": "<p class=\"tb-p\">$1</p>",
@@ -241,7 +241,7 @@
           "maxDepth": null
         },
         {
-          "id": "6b337f9b-f843-4d59-aa46-af7dec4d0104",
+          "id": "8b2a5558-c31b-457b-88d9-bf22a6af7ede",
           "scriptName": "TB30-07 NPC对话气泡 (»D|名|身份|台词)",
           "findRegex": "/^»D\\|([^|\\n]*)\\|([^|\\n]*)\\|(.+)\\r?$/gm",
           "replaceString": "<div class=\"tb-dlg\"><div class=\"tb-bub\"><div class=\"tb-dname\">$1 · $2</div><div class=\"tb-dtxt\">“$3”</div></div></div>",
@@ -258,7 +258,7 @@
           "maxDepth": null
         },
         {
-          "id": "710a462c-0c38-45c4-8a75-6add7ad65ca8",
+          "id": "db348bc0-dd5c-49ae-8df0-b2ac079dbe8c",
           "scriptName": "TB30-08 主角对话气泡 (»DU|名|身份|台词)",
           "findRegex": "/^»DU\\|([^|\\n]*)\\|([^|\\n]*)\\|(.+)\\r?$/gm",
           "replaceString": "<div class=\"tb-dlg u\"><div class=\"tb-bub\"><div class=\"tb-dname\">$1 · $2</div><div class=\"tb-dtxt\">“$3”</div></div></div>",
@@ -275,7 +275,7 @@
           "maxDepth": null
         },
         {
-          "id": "7b897819-771d-4615-ac7d-d9fce4d500b4",
+          "id": "5cc718ee-e4b7-4ee8-9d62-dbaef9a6e9eb",
           "scriptName": "TB30-09 私信/群聊终端 (»SM_*，限5/10 FIFO)",
           "findRegex": "/^»SM_OPEN\\r?$/gm",
           "replaceString": "<details class=\"tb-panel\" open><summary><span>INTERASTRAL_PHONE // 私信 / 群聊终端</span><span class=\"tb-chip\">私5 / 群10 FIFO</span></summary><div class=\"tb-panel-body\">",
@@ -292,7 +292,7 @@
           "maxDepth": null
         },
         {
-          "id": "c6204a52-fcbf-45c6-afcd-d88f420f2ee2",
+          "id": "e8a79ede-53ee-4d16-ba10-82e6d815c73a",
           "scriptName": "TB30-09b 单条消息",
           "findRegex": "/^»SMS\\|(dm|grp)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
           "replaceString": "<div class=\"tb-sms $1\"><div class=\"tb-sms-hd\"><span>$2 · $3</span><span>$5</span></div><div>$4</div></div>",
@@ -309,7 +309,7 @@
           "maxDepth": null
         },
         {
-          "id": "c768dd26-ab0b-488f-83c0-e5dfcc252499",
+          "id": "129ee25f-76bc-467a-87a6-40583f9caee6",
           "scriptName": "TB30-09c 终端闭合",
           "findRegex": "/^»SM_CLOSE\\r?$/gm",
           "replaceString": "</div></details>",
@@ -326,7 +326,7 @@
           "maxDepth": null
         },
         {
-          "id": "77e2f1fe-2a99-4bab-8125-fdb216deda69",
+          "id": "01ea64fc-dbb0-4fe8-8796-9e75b1884cad",
           "scriptName": "TB30-10 狸狸日报头 (»LM_*)",
           "findRegex": "/^»LM_OPEN\\r?$/gm",
           "replaceString": "<div class=\"tb-limao\"><div class=\"tb-limao-hd\"><span style=\"display:inline-flex;align-items:center;gap:8px\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_mascot.png\" alt=\"狸狸\" />狸狸日报 · LIMAO NEWS</span><span style=\"font-size:10.5px;font-weight:700;color:#6c5c45\">星际特刊 · 同步号</span></div>",
@@ -343,7 +343,7 @@
           "maxDepth": null
         },
         {
-          "id": "dfaa2376-a050-4d5c-ad59-637aff0e48ab",
+          "id": "ee07de8d-acad-4fcf-bd0b-8dbbece8c860",
           "scriptName": "TB30-10b 狸狸日报头版头条",
           "findRegex": "/^»LM_HEAD\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
           "replaceString": "<div class=\"tb-lm-head\"><div class=\"tb-lm-ht\">【头版】$1</div><div class=\"tb-lm-hb\">$2</div><div class=\"tb-lm-hm\">特派记者：$3 ｜ 热度 $4</div></div>",
@@ -360,7 +360,7 @@
           "maxDepth": null
         },
         {
-          "id": "060f6420-1789-43da-9411-6814cb805c2a",
+          "id": "5e7bc05d-cd50-4116-8e71-04972fb092c8",
           "scriptName": "TB30-10c 狸狸日报热榜条目",
           "findRegex": "/^»LM_ITEM\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
           "replaceString": "<div class=\"tb-lm-item\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/qava_$1.png\" onerror=\"this.src='https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/limao_mascot.png'\" alt=\"\" /><div><b>[$2] $3</b><div style=\"color:#4b4032\">$4</div></div></div>",
@@ -377,7 +377,7 @@
           "maxDepth": null
         },
         {
-          "id": "9550d562-00dd-4cc2-add6-9fb72da915ed",
+          "id": "77589920-b07d-48f7-969a-03b7ffade1e6",
           "scriptName": "TB30-10d 狸狸日报闭合",
           "findRegex": "/^»LM_CLOSE\\r?$/gm",
           "replaceString": "</div>",
@@ -394,7 +394,7 @@
           "maxDepth": null
         },
         {
-          "id": "bea130b1-020a-42bd-8957-c5ce02ed4ad4",
+          "id": "3173b042-a0a1-41d3-86b9-e248fec15ea8",
           "scriptName": "TB30-11 精简主角状态栏 (»PRO_*)",
           "findRegex": "/^»PRO_OPEN\\r?$/gm",
           "replaceString": "<details class=\"tb-panel\"><summary><span>PROTAGONIST // 主角精简档案（支持OC自设）</span><span class=\"tb-chip\">信用点结算</span></summary><div class=\"tb-panel-body\">",
@@ -411,7 +411,7 @@
           "maxDepth": null
         },
         {
-          "id": "806c7847-efe1-4fd4-877f-1bc9d36cdc07",
+          "id": "a99c0007-fcf3-4adc-8fda-3b6ee426b956",
           "scriptName": "TB30-11b 主角字段",
           "findRegex": "/^»PRO\\|([^|\\n]+)\\|(.+)\\r?$/gm",
           "replaceString": "<div class=\"tb-kv\"><b>$1</b><span>$2</span></div>",
@@ -428,7 +428,7 @@
           "maxDepth": null
         },
         {
-          "id": "47ccd32b-3878-4995-967c-90a80eeff903",
+          "id": "e5f35565-bdb5-4b37-9b1a-59570b9d9b63",
           "scriptName": "TB30-11c 主角栏闭合",
           "findRegex": "/^»PRO_CLOSE\\r?$/gm",
           "replaceString": "</div></details>",
@@ -445,7 +445,7 @@
           "maxDepth": null
         },
         {
-          "id": "e01932c0-e99c-494d-bfdd-7f19a26f0990",
+          "id": "de7053a5-f78a-40ac-b3d8-6261fd1fa8af",
           "scriptName": "TB30-12 完整角色状态栏 (»CHAR_*，含私密平铺)",
           "findRegex": "/^»CHAR_OPEN\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
           "replaceString": "<details class=\"tb-panel\"><summary><span class=\"tb-char-hd\"><span>$1 · $2（$5★ ｜ $6）</span><span class=\"tb-icons\"><span class=\"tb-chip\">$4 · $3</span></span></span></summary><div class=\"tb-panel-body\">",
@@ -462,7 +462,7 @@
           "maxDepth": null
         },
         {
-          "id": "07be4f1e-d2f4-4704-adf3-ee06dabbe32b",
+          "id": "345e172c-3a69-40d7-b376-1eff9c80e2d7",
           "scriptName": "TB30-12b 角色字段",
           "findRegex": "/^»CHAR_F\\|([^|\\n]+)\\|(.+)\\r?$/gm",
           "replaceString": "<div class=\"tb-kv\"><b>$1</b><span>$2</span></div>",
@@ -479,7 +479,7 @@
           "maxDepth": null
         },
         {
-          "id": "bb97a875-1cb0-4deb-a49e-6d8d763eeddd",
+          "id": "cbbab16a-b145-467f-9ba3-4ee5a905c6bd",
           "scriptName": "TB30-12c 角色私密状态平铺",
           "findRegex": "/^»CHAR_PRIV\\|([^|\\n]+)\\|(.+)\\r?$/gm",
           "replaceString": "<div class=\"tb-priv-row\"><b>$1</b><span>$2</span></div>",
@@ -496,7 +496,7 @@
           "maxDepth": null
         },
         {
-          "id": "abc68abc-d784-4508-89f2-ba68bf6f24ae",
+          "id": "ba4867c3-8a98-470c-8b40-a5199e47122c",
           "scriptName": "TB30-12d 角色栏闭合",
           "findRegex": "/^»CHAR_CLOSE\\r?$/gm",
           "replaceString": "</div></details>",
@@ -513,7 +513,7 @@
           "maxDepth": null
         },
         {
-          "id": "9328acbb-be6a-440c-9df5-810ed8213a8b",
+          "id": "f3b4470e-748f-4443-b6bf-be03add8a162",
           "scriptName": "TB30-13 ASTRA_VAULT 记忆区 (»MEM_*)",
           "findRegex": "/^»MEM_OPEN\\r?$/gm",
           "replaceString": "<details class=\"tb-panel\"><summary><span>ASTRA_VAULT // 记忆存储与配置 (13项CFG+STM+LTM+LINK)</span><span class=\"tb-chip\">MEMORY</span></summary><div class=\"tb-panel-body\">",
@@ -530,7 +530,7 @@
           "maxDepth": null
         },
         {
-          "id": "d6cf040d-872d-495a-9b96-67add901aee5",
+          "id": "924c177b-e529-4f6c-8aaf-a25c31e255de",
           "scriptName": "TB30-13b 记忆条目",
           "findRegex": "/^»MEM\\|([^|\\n]+)\\|(.+)\\r?$/gm",
           "replaceString": "<div class=\"tb-mem-row\"><b>$1</b><span>$2</span></div>",
@@ -547,7 +547,7 @@
           "maxDepth": null
         },
         {
-          "id": "0ab35c72-1900-4238-b598-87d69561b176",
+          "id": "28cad851-335b-4cc5-80b4-4145c4e4e9c0",
           "scriptName": "TB30-13c 记忆区闭合",
           "findRegex": "/^»MEM_CLOSE\\r?$/gm",
           "replaceString": "</div></details>",
@@ -564,7 +564,7 @@
           "maxDepth": null
         },
         {
-          "id": "8c86e5fe-9bc3-4fd7-b81b-158717183c2e",
+          "id": "9fe6f70f-e56a-46aa-be2b-c8c24175c82a",
           "scriptName": "TB30-14 行动选项 (»ACT|标签|内容|简注)",
           "findRegex": "/^»ACT\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
           "replaceString": "<div class=\"tb-act\"><span class=\"tb-act-tag\">$1</span><span><b>$2</b> <span style=\"color:#a7b4cc;font-size:11.5px\">— $3</span></span></div>",
@@ -581,7 +581,7 @@
           "maxDepth": null
         },
         {
-          "id": "df2b19c5-af6d-49e7-be08-b93faff47504",
+          "id": "76eff92b-c970-42b5-904e-dc662441e4af",
           "scriptName": "TB30-15 星穹底栏 (»FOOT|琥珀纪|地点|信用点|时间)",
           "findRegex": "/^»FOOT\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
           "replaceString": "<footer class=\"tb-foot\"><span><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/train_crest_front.png\" style=\"width:16px;vertical-align:middle;margin-right:5px\" />第 $1 琥珀纪 · $2</span><span>信用点：$3 ｜ $4</span></footer>",

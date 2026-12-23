@@ -1305,6 +1305,43 @@
       "scanDepth": 2,
       "role": 0,
       "vectorized": false
+    },
+    "25": {
+      "uid": 25,
+      "key": [
+        "ASTRA_VAULT",
+        "CFG",
+        "STM",
+        "LTM",
+        "记忆区"
+      ],
+      "keysecondary": [],
+      "comment": "[01_规则协议] 规则 · ASTRA_VAULT 记忆存储区（13项原版CFG + STM/LTM + 星际档案）",
+      "content": "# ASTRA_VAULT // 列车智库记忆存储区（1:1 保留大地巡旅 / HDD 3.0 原版 13 项核心配置 + 星穹附加参数）\n\n每轮回复文末必须完整输出四栏折叠记忆结构，保证长线跑团绝不失忆、严格隔离世界书误触发：\n\n1. **`[CFG] 记忆封存参数配置`（使用 `»MEM_CFG_OPEN` ~ `»MEM_CFG_CLOSE`，必须完整逐行输出原版全部 13 项 + 星穹附加参数行，严禁删减或替换掉原版 13 项！）**：\n   - `接收用户明确指令：`{一字不落引录本轮最后 1 条 User 原文}\n   - `每条LTM字数要求: [300→500字符]`\n   - `每条STM字数要求: [60→100字符]`\n   - `短期记忆上限: 6`\n   - `上次长期记忆条数: {x}`\n   - `上次短期记忆条数: {y}`\n   - `上次总结长期记忆: {是/否}`\n   - `是否清空短期记忆: {是/否}`\n   - `本次短期记忆条数: {z}`\n   - `距离总结剩余轮数: {6-z}`\n   - `本次总结长期记忆: {是/否}`\n   - `本次长期记忆条数: {w}`\n   - `长期记忆归档条数: {a}`\n   - `星穹附加参数: 币种=信用点｜TB_GUARD={开启/关闭}｜SP与时间线锁=开启｜私信5/群聊10 FIFO｜地图=M1+M3｜日报=4版｜主角卡={OC/开拓者}｜版本锚点={2158-版本与世界}`\n2. **`[STM] 短期记忆区`（上限 6 条，每条 `[60→100字符]` 末尾附 `({字数}字符)`）**：\n   - 仅记录客观事实（时间、地点、行动交割与结果）；当上一轮 `上次总结长期记忆: 是` 时，本轮 `是否清空短期记忆: 是`，清空旧 STM 并从 `No. 1` 重新编号。\n3. **`[LTM] 长期记忆区`（满 6 条 STM 自动融合为 1 条 `[300→500字符]` 附 `({字数}字符)`）**：\n   - 活跃展示最近 `1~4` 条未归档 LTM；更早旧 LTM 按 `【归档X-YLTM】` 压缩为 `| X-Y | 起始→截止 | 已归档 | 已归档 |`。\n   - 凡主角改写原著结果、救下原著牺牲者、揭穿阴谋，必须写进对应 LTM 并标记 `[世界偏离]`。\n4. **`[LINK] 星际档案 · 联络与因果`（世界书隔离区）**：\n   - 列：`对象 | 所属派系 | 羁绊(百分比% 阶梯) | 最近动态 / 未结因果`。\n5. **四大非正文世界书触发隔离白名单锁**：\n   - `[ASTRA_VAULT 记忆区]`、`[星际档案 · 联络与因果]`、`[狸狸日报]`、`[个人手机短信与群聊]` 四个面板区内的名字与文本，**绝对禁止触发或展开深层角色世界书**；仅正文实际登场或实时连线的角色允许调用完整档案设定。",
+      "constant": true,
+      "vectorized": false,
+      "selective": false,
+      "selectiveLogic": 0,
+      "addMemo": true,
+      "order": 12,
+      "position": 0,
+      "disable": false,
+      "excludeRecursion": false,
+      "preventRecursion": true,
+      "delayUntilRecursion": false,
+      "probability": 100,
+      "useProbability": true,
+      "depth": 4,
+      "group": "",
+      "groupOverride": false,
+      "groupWeight": 100,
+      "scanDepth": null,
+      "caseSensitive": null,
+      "matchWholeWords": null,
+      "useGroupScoring": null,
+      "automationId": "",
+      "role": 0,
+      "displayIndex": 25
     }
   }
 }

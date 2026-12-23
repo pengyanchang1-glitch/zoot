@@ -1185,8 +1185,9 @@
   position: relative;
   z-index: 2;
   display: flex !important;
-  align-items: flex-start !important;
-  margin: 14px 0 !important;
+  align-items: center !important;
+  margin: 22px 0 !important;
+  padding: 0 8px !important;
   width: 100%;
 }
 .custom-tb-shell .custom-dlg.custom-u { justify-content: flex-end !important; }
@@ -1194,15 +1195,16 @@
   position: relative !important;
   display: flex !important;
   align-items: center !important;
-  gap: 17px !important;
+  gap: 0 !important;
   width: fit-content !important;
-  max-width: min(94%, 820px) !important;
-  padding: 13px 22px 14px 18px !important;
-  border-radius: 18px 4px 18px 4px !important;
-  overflow: hidden !important;
+  max-width: min(88%, 740px) !important;
+  min-height: 76px !important;
+  padding: 10px 24px 10px 118px !important;
+  border-radius: 16px 4px 16px 4px !important;
+  overflow: visible !important;
   background:
     linear-gradient(115deg, transparent 34%, rgba(255, 248, 224, 0.06) 46%, transparent 56%),
-    radial-gradient(circle at 66px 50%, rgba(240, 204, 126, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 60px 50%, rgba(240, 204, 126, 0.24) 0%, transparent 48%),
     linear-gradient(142deg, rgba(28, 41, 70, 0.96) 0%, rgba(16, 24, 44, 0.97) 52%, rgba(10, 16, 30, 0.98) 100%) !important;
   border: 1px solid rgba(232, 198, 126, 0.56) !important;
   border-left: 4px solid #fbedc4 !important;
@@ -1210,13 +1212,13 @@
     inset 0 1px 0 rgba(255, 248, 224, 0.34),
     inset 0 -2px 0 rgba(228, 193, 120, 0.22),
     0 0 18px rgba(228, 193, 120, 0.12),
-    0 12px 28px rgba(0, 0, 0, 0.54) !important;
+    0 10px 24px rgba(0, 0, 0, 0.52) !important;
 }
 .custom-tb-shell .custom-dlg-bubble::before {
   content: "";
   position: absolute;
   top: 5px; right: 5px;
-  width: 18px; height: 18px;
+  width: 16px; height: 16px;
   border-top: 2px solid rgba(251, 237, 196, 0.72);
   border-right: 2px solid rgba(251, 237, 196, 0.72);
   pointer-events: none;
@@ -1225,20 +1227,20 @@
 .custom-tb-shell .custom-dlg-bubble::after {
   content: "";
   position: absolute;
-  right: 8px; bottom: -14px;
-  width: 86px; height: 86px;
+  right: 10px; bottom: 4px;
+  width: 58px; height: 58px;
   background: url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_compass_real.png') center / contain no-repeat;
   opacity: 0.14;
   pointer-events: none;
   z-index: 0;
 }
 .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble {
-  flex-direction: row-reverse !important;
-  padding: 13px 18px 14px 22px !important;
-  border-radius: 4px 18px 4px 18px !important;
+  flex-direction: row !important;
+  padding: 10px 118px 10px 24px !important;
+  border-radius: 4px 16px 4px 16px !important;
   background:
     linear-gradient(245deg, transparent 34%, rgba(190, 240, 255, 0.07) 46%, transparent 56%),
-    radial-gradient(circle at calc(100% - 66px) 50%, rgba(103, 212, 248, 0.26) 0%, transparent 52%),
+    radial-gradient(circle at calc(100% - 60px) 50%, rgba(103, 212, 248, 0.26) 0%, transparent 50%),
     linear-gradient(218deg, rgba(22, 54, 92, 0.96) 0%, rgba(13, 30, 56, 0.97) 54%, rgba(9, 18, 36, 0.98) 100%) !important;
   border: 1px solid rgba(103, 212, 248, 0.58) !important;
   border-right: 4px solid #8be2ff !important;
@@ -1247,7 +1249,7 @@
     inset 0 1px 0 rgba(196, 240, 255, 0.34),
     inset 0 -2px 0 rgba(103, 212, 248, 0.24),
     0 0 20px rgba(103, 212, 248, 0.14),
-    0 12px 28px rgba(0, 0, 0, 0.54) !important;
+    0 10px 24px rgba(0, 0, 0, 0.52) !important;
 }
 .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble::before {
   right: auto; left: 5px;
@@ -1256,38 +1258,40 @@
   border-top: 2px solid rgba(139, 226, 255, 0.78);
 }
 .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble::after {
-  right: auto; left: 10px; bottom: -10px;
-  width: 78px; height: 78px;
+  right: auto; left: 10px; bottom: 4px;
+  width: 54px; height: 54px;
   background: url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/train_crest_front.png') center / contain no-repeat;
   opacity: 0.13;
 }
 .custom-tb-shell .custom-dlg-ava {
-  position: relative !important;
-  z-index: 2 !important;
-  left: auto !important;
+  position: absolute !important;
+  z-index: 4 !important;
+  left: -6px !important;
   right: auto !important;
-  top: auto !important;
-  transform: none !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
   width: 108px !important;
   height: 108px !important;
-  flex: 0 0 108px !important;
+  flex: none !important;
   border-radius: 50% !important;
   overflow: hidden !important;
   border: 2.5px solid #fff3cc !important;
   background: #10182b !important;
   box-shadow:
     0 0 0 3px #0b1120,
-    0 0 0 4.5px rgba(228, 193, 120, 0.68),
-    0 0 24px rgba(232, 198, 126, 0.34),
-    0 8px 20px rgba(0, 0, 0, 0.68) !important;
+    0 0 0 4.5px rgba(228, 193, 120, 0.70),
+    0 0 24px rgba(232, 198, 126, 0.36),
+    0 8px 20px rgba(0, 0, 0, 0.70) !important;
 }
 .custom-tb-shell .custom-dlg.custom-u .custom-dlg-ava {
+  left: auto !important;
+  right: -6px !important;
   border-color: #aef0ff !important;
   box-shadow:
     0 0 0 3px #0b1120,
-    0 0 0 4.5px rgba(103, 212, 248, 0.70),
-    0 0 24px rgba(103, 212, 248, 0.34),
-    0 8px 20px rgba(0, 0, 0, 0.68) !important;
+    0 0 0 4.5px rgba(103, 212, 248, 0.72),
+    0 0 24px rgba(103, 212, 248, 0.36),
+    0 8px 20px rgba(0, 0, 0, 0.70) !important;
 }
 .custom-tb-shell .custom-dlg-ava img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 .custom-tb-shell .custom-dlg-body,
@@ -1533,10 +1537,12 @@
   .custom-tb-shell .custom-sr-story { padding: 14px 16px 16px !important; background-size: 1px 92%, 1px 92%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 210px auto, 130px auto, 48px auto !important; background-position: left 6px center, right 6px center, center top, right top, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0, center center, right 10px top 20px, left 12px bottom 24px, left 8px top 8px !important; }
   .custom-tb-shell .custom-sr-story::before { font-size: 9px; letter-spacing: 0.14em; }
   .custom-tb-shell .custom-sr-story::after { font-size: 8.5px; letter-spacing: 0.08em; }
-  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; padding: 10px 12px !important; gap: 12px !important; border-radius: 14px 4px 14px 4px !important; }
-  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 10px 12px !important; border-radius: 4px 14px 4px 14px !important; }
-  .custom-tb-shell .custom-dlg-ava { width: 84px !important; height: 84px !important; flex: 0 0 84px !important; }
-  .custom-tb-shell .custom-dlg-mono { font-size: 17px !important; }
+  .custom-tb-shell .custom-dlg { margin: 16px 0 !important; padding: 0 4px !important; }
+  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; min-height: 62px !important; padding: 8px 14px 8px 88px !important; border-radius: 14px 4px 14px 4px !important; }
+  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 8px 88px 8px 14px !important; border-radius: 4px 14px 4px 14px !important; }
+  .custom-tb-shell .custom-dlg-ava { width: 82px !important; height: 82px !important; left: -4px !important; }
+  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-ava { left: auto !important; right: -4px !important; }
+  .custom-tb-shell .custom-dlg-mono { font-size: 16px !important; }
   .custom-tb-shell .custom-dlg-text { font-size: 13.6px !important; line-height: 1.58 !important; }
   .custom-tb-shell .custom-sms-body { grid-template-columns: 1fr !important; }
   .custom-tb-shell .custom-sms-cava { width: 50px !important; height: 50px !important; flex: 0 0 50px !important; }
@@ -1595,10 +1601,12 @@
   .custom-tb-shell .custom-sr-story { padding: 14px 16px 16px !important; background-size: 1px 92%, 1px 92%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 210px auto, 130px auto, 48px auto !important; background-position: left 6px center, right 6px center, center top, right top, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0, center center, right 10px top 20px, left 12px bottom 24px, left 8px top 8px !important; }
   .custom-tb-shell .custom-sr-story::before { font-size: 9px; letter-spacing: 0.14em; }
   .custom-tb-shell .custom-sr-story::after { font-size: 8.5px; letter-spacing: 0.08em; }
-  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; padding: 10px 12px !important; gap: 12px !important; border-radius: 14px 4px 14px 4px !important; }
-  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 10px 12px !important; border-radius: 4px 14px 4px 14px !important; }
-  .custom-tb-shell .custom-dlg-ava { width: 84px !important; height: 84px !important; flex: 0 0 84px !important; }
-  .custom-tb-shell .custom-dlg-mono { font-size: 17px !important; }
+  .custom-tb-shell .custom-dlg { margin: 16px 0 !important; padding: 0 4px !important; }
+  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; min-height: 62px !important; padding: 8px 14px 8px 88px !important; border-radius: 14px 4px 14px 4px !important; }
+  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 8px 88px 8px 14px !important; border-radius: 4px 14px 4px 14px !important; }
+  .custom-tb-shell .custom-dlg-ava { width: 82px !important; height: 82px !important; left: -4px !important; }
+  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-ava { left: auto !important; right: -4px !important; }
+  .custom-tb-shell .custom-dlg-mono { font-size: 16px !important; }
   .custom-tb-shell .custom-dlg-text { font-size: 13.6px !important; line-height: 1.58 !important; }
   .custom-tb-shell .custom-sms-body { grid-template-columns: 1fr !important; }
   .custom-tb-shell .custom-sms-cava { width: 50px !important; height: 50px !important; flex: 0 0 50px !important; }

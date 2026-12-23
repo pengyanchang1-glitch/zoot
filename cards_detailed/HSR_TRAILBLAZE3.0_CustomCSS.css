@@ -1096,11 +1096,97 @@
 .custom-tb-shell .custom-dos-skin-form:has(.custom-dos-sk-d1[open]) .custom-dos-sk-img1,
 .custom-tb-shell .custom-dos-skin-form:not(:has(.custom-dos-sk-d1[open])) .custom-dos-sk-img0 { display: block !important; }
 
-/* ── 2. Enlarged Heroic Avatar Frames (~2.5x Boost Across Dialogue, Status, SMS & News!) ── */
+/* ── 2. Astral Express Story Stage + Sculpted 3D Star-Rail Dialogue Cards & 2.5x Medallion Avatars ── */
+.custom-tb-shell .custom-sr-story {
+  position: relative !important;
+  padding: 18px 30px 20px !important;
+  gap: 14px !important;
+  border: 1.5px solid rgba(232, 198, 126, 0.48) !important;
+  border-top: 2px solid rgba(251, 237, 196, 0.68) !important;
+  border-bottom: 2px solid rgba(232, 198, 126, 0.60) !important;
+  background-color: #090e1c !important;
+  background-image:
+    /* Continuous vertical Star-Rail brass side tracks (visible through entire long story!) */
+    linear-gradient(180deg, transparent 2%, rgba(232, 198, 126, 0.30) 14%, rgba(103, 212, 248, 0.20) 50%, rgba(232, 198, 126, 0.30) 86%, transparent 98%),
+    linear-gradient(180deg, transparent 2%, rgba(232, 198, 126, 0.30) 14%, rgba(103, 212, 248, 0.20) 50%, rgba(232, 198, 126, 0.30) 86%, transparent 98%),
+    /* Celestial nebula aura & warm golden Express glow */
+    radial-gradient(ellipse 72% 24% at 50% 0%, rgba(232, 198, 126, 0.16), transparent 68%),
+    radial-gradient(ellipse 52% 28% at 92% 8%, rgba(244, 198, 108, 0.18), transparent 64%),
+    radial-gradient(ellipse 46% 32% at 6% 94%, rgba(103, 212, 248, 0.14), transparent 66%),
+    /* Subtle stardust constellation specks */
+    radial-gradient(1.6px 1.6px at 14% 18%, rgba(255, 245, 214, 0.56), transparent 60%),
+    radial-gradient(1.4px 1.4px at 82% 26%, rgba(145, 224, 255, 0.52), transparent 60%),
+    radial-gradient(1.6px 1.6px at 68% 72%, rgba(255, 242, 200, 0.46), transparent 60%),
+    radial-gradient(1.3px 1.3px at 26% 84%, rgba(145, 224, 255, 0.42), transparent 60%),
+    radial-gradient(1.5px 1.5px at 91% 62%, rgba(255, 245, 214, 0.46), transparent 60%),
+    /* Deep sapphire observation-car glaze over genuine HSR Astral Express watermarks */
+    linear-gradient(180deg, rgba(10, 15, 29, 0.72) 0%, rgba(11, 17, 33, 0.86) 44%, rgba(8, 13, 25, 0.85) 100%),
+    url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/train_flying_gold.png'),
+    url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_compass_real.png'),
+    url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_corner_deco.png') !important;
+  background-repeat:
+    no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat !important;
+  background-position:
+    left 11px center, right 11px center,
+    center top, right top, left bottom,
+    0 0, 0 0, 0 0, 0 0, 0 0,
+    center center, right 18px top 22px, left 22px bottom 26px, left 12px top 10px !important;
+  background-size:
+    1.5px 92%, 1.5px 92%,
+    100% 100%, 100% 100%, 100% 100%,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    100% 100%, 305px auto, 185px auto, 68px auto !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(251, 237, 196, 0.14),
+    inset 0 24px 56px rgba(4, 7, 16, 0.44),
+    0 14px 36px rgba(0, 0, 0, 0.56) !important;
+}
+.custom-tb-shell .custom-sr-story::before {
+  content: "✦  ASTRAL EXPRESS // TRAILBLAZE CHRONICLE  ✦";
+  display: block;
+  text-align: center;
+  font-family: Consolas, "Microsoft YaHei UI", monospace;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  color: rgba(247, 228, 180, 0.80);
+  padding: 0 12px 11px;
+  margin-bottom: 2px;
+  background: url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/rail_jump_line.png') center bottom / min(100%, 620px) 10px no-repeat;
+  text-shadow: 0 0 10px rgba(228, 193, 120, 0.35);
+}
+.custom-tb-shell .custom-sr-story::after {
+  content: "✦  愿此行，终抵群星 · MAY THIS JOURNEY LEAD US STARWARD  ✦";
+  display: block;
+  text-align: center;
+  font-family: Consolas, "Microsoft YaHei UI", monospace;
+  font-size: 9.6px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(228, 193, 120, 0.62);
+  padding: 13px 12px 0;
+  margin-top: 4px;
+  background: url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/rail_jump_line.png') center top / min(100%, 560px) 9px no-repeat;
+}
+.custom-tb-shell .custom-story-p {
+  position: relative;
+  z-index: 2;
+  font-size: 14.8px !important;
+  line-height: 1.94 !important;
+  color: #f5f0e5 !important;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.48);
+}
+
 .custom-tb-shell .custom-dlg {
+  position: relative;
+  z-index: 2;
   display: flex !important;
   align-items: flex-start !important;
-  margin: 12px 0 !important;
+  margin: 14px 0 !important;
   width: 100%;
 }
 .custom-tb-shell .custom-dlg.custom-u { justify-content: flex-end !important; }
@@ -1108,25 +1194,76 @@
   position: relative !important;
   display: flex !important;
   align-items: center !important;
-  gap: 16px !important;
+  gap: 17px !important;
   width: fit-content !important;
   max-width: min(94%, 820px) !important;
-  padding: 12px 20px !important;
-  border-radius: 16px !important;
-  background: linear-gradient(135deg, rgba(18, 27, 48, 0.96), rgba(11, 16, 30, 0.94)) !important;
-  border: 1px solid rgba(223, 192, 123, 0.44) !important;
-  border-left: 3.5px solid #fbedc4 !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40) !important;
+  padding: 13px 22px 14px 18px !important;
+  border-radius: 18px 4px 18px 4px !important;
+  overflow: hidden !important;
+  background:
+    linear-gradient(115deg, transparent 34%, rgba(255, 248, 224, 0.06) 46%, transparent 56%),
+    radial-gradient(circle at 66px 50%, rgba(240, 204, 126, 0.24) 0%, transparent 50%),
+    linear-gradient(142deg, rgba(28, 41, 70, 0.96) 0%, rgba(16, 24, 44, 0.97) 52%, rgba(10, 16, 30, 0.98) 100%) !important;
+  border: 1px solid rgba(232, 198, 126, 0.56) !important;
+  border-left: 4px solid #fbedc4 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 224, 0.34),
+    inset 0 -2px 0 rgba(228, 193, 120, 0.22),
+    0 0 18px rgba(228, 193, 120, 0.12),
+    0 12px 28px rgba(0, 0, 0, 0.54) !important;
+}
+.custom-tb-shell .custom-dlg-bubble::before {
+  content: "";
+  position: absolute;
+  top: 5px; right: 5px;
+  width: 18px; height: 18px;
+  border-top: 2px solid rgba(251, 237, 196, 0.72);
+  border-right: 2px solid rgba(251, 237, 196, 0.72);
+  pointer-events: none;
+  z-index: 3;
+}
+.custom-tb-shell .custom-dlg-bubble::after {
+  content: "";
+  position: absolute;
+  right: 8px; bottom: -14px;
+  width: 86px; height: 86px;
+  background: url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/map_compass_real.png') center / contain no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
 }
 .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble {
   flex-direction: row-reverse !important;
-  padding: 12px 20px !important;
-  background: linear-gradient(135deg, rgba(16, 38, 66, 0.95), rgba(11, 22, 42, 0.94)) !important;
-  border: 1px solid rgba(103, 212, 248, 0.46) !important;
-  border-right: 3.5px solid #67d4f8 !important;
+  padding: 13px 18px 14px 22px !important;
+  border-radius: 4px 18px 4px 18px !important;
+  background:
+    linear-gradient(245deg, transparent 34%, rgba(190, 240, 255, 0.07) 46%, transparent 56%),
+    radial-gradient(circle at calc(100% - 66px) 50%, rgba(103, 212, 248, 0.26) 0%, transparent 52%),
+    linear-gradient(218deg, rgba(22, 54, 92, 0.96) 0%, rgba(13, 30, 56, 0.97) 54%, rgba(9, 18, 36, 0.98) 100%) !important;
+  border: 1px solid rgba(103, 212, 248, 0.58) !important;
+  border-right: 4px solid #8be2ff !important;
+  border-left: 1px solid rgba(103, 212, 248, 0.58) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(196, 240, 255, 0.34),
+    inset 0 -2px 0 rgba(103, 212, 248, 0.24),
+    0 0 20px rgba(103, 212, 248, 0.14),
+    0 12px 28px rgba(0, 0, 0, 0.54) !important;
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble::before {
+  right: auto; left: 5px;
+  border-right: none;
+  border-left: 2px solid rgba(139, 226, 255, 0.78);
+  border-top: 2px solid rgba(139, 226, 255, 0.78);
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble::after {
+  right: auto; left: 10px; bottom: -10px;
+  width: 78px; height: 78px;
+  background: url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@hsr/assets/train_crest_front.png') center / contain no-repeat;
+  opacity: 0.13;
 }
 .custom-tb-shell .custom-dlg-ava {
-  position: static !important;
+  position: relative !important;
+  z-index: 2 !important;
   left: auto !important;
   right: auto !important;
   top: auto !important;
@@ -1136,35 +1273,80 @@
   flex: 0 0 108px !important;
   border-radius: 50% !important;
   overflow: hidden !important;
-  border: 2.5px solid #fbedc4 !important;
+  border: 2.5px solid #fff3cc !important;
   background: #10182b !important;
-  box-shadow: 0 0 0 3px rgba(10, 15, 29, 0.92), 0 0 18px rgba(232, 198, 126, 0.28), 0 6px 16px rgba(0, 0, 0, 0.55) !important;
+  box-shadow:
+    0 0 0 3px #0b1120,
+    0 0 0 4.5px rgba(228, 193, 120, 0.68),
+    0 0 24px rgba(232, 198, 126, 0.34),
+    0 8px 20px rgba(0, 0, 0, 0.68) !important;
 }
-.custom-tb-shell .custom-dlg.custom-u .custom-dlg-ava { border-color: #67d4f8 !important; box-shadow: 0 0 0 3px rgba(10, 15, 29, 0.92), 0 0 18px rgba(103, 212, 248, 0.26), 0 6px 16px rgba(0, 0, 0, 0.55) !important; }
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-ava {
+  border-color: #aef0ff !important;
+  box-shadow:
+    0 0 0 3px #0b1120,
+    0 0 0 4.5px rgba(103, 212, 248, 0.70),
+    0 0 24px rgba(103, 212, 248, 0.34),
+    0 8px 20px rgba(0, 0, 0, 0.68) !important;
+}
 .custom-tb-shell .custom-dlg-ava img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 .custom-tb-shell .custom-dlg-body,
 .custom-tb-shell .custom-dlg-bubble > div:last-child {
+  position: relative;
+  z-index: 2;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 .custom-tb-shell .custom-dlg-name {
+  display: flex !important;
+  align-items: center !important;
   font-size: 12px !important;
   font-weight: 900 !important;
-  color: #fbedc4 !important;
-  letter-spacing: 0.04em;
+  color: #fff2ca !important;
+  letter-spacing: 0.05em;
   line-height: 1.3;
+  padding: 3px 10px 4px 8px;
+  border-radius: 4px 0 0 0;
+  background: linear-gradient(90deg, rgba(232, 198, 126, 0.22) 0%, rgba(232, 198, 126, 0.05) 68%, transparent 100%);
+  border-bottom: 1px solid rgba(232, 198, 126, 0.36);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
-.custom-tb-shell .custom-dlg.custom-u .custom-dlg-name { color: #9ee3ff !important; text-align: right; }
+.custom-tb-shell .custom-dlg-name::before {
+  content: "✦";
+  color: #fbedc4;
+  font-size: 10.5px;
+  margin-right: 6px;
+  text-shadow: 0 0 8px rgba(251, 237, 196, 0.8);
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-name {
+  justify-content: flex-end !important;
+  color: #c2f1ff !important;
+  text-align: right;
+  padding: 3px 8px 4px 10px;
+  border-radius: 0 4px 0 0;
+  background: linear-gradient(270deg, rgba(103, 212, 248, 0.24) 0%, rgba(103, 212, 248, 0.05) 68%, transparent 100%);
+  border-bottom-color: rgba(103, 212, 248, 0.40);
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-name::before { display: none; }
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-name::after {
+  content: "✦";
+  color: #8be2ff;
+  font-size: 10.5px;
+  margin-left: 6px;
+  text-shadow: 0 0 8px rgba(103, 212, 248, 0.85);
+}
 .custom-tb-shell .custom-dlg-text,
 .custom-tb-shell .custom-dlg-text q {
-  font-size: 14.3px !important;
+  font-size: 14.4px !important;
   font-weight: 500 !important;
-  color: #f4f1ea !important;
-  line-height: 1.66 !important;
+  color: #faf6ec !important;
+  line-height: 1.68 !important;
+  padding: 2px 4px 0;
   word-break: break-word;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.52);
 }
 .custom-tb-shell .custom-dlg.custom-u .custom-dlg-text { text-align: left; }
 .custom-tb-shell .custom-dlg-mono { font-size: 22px !important; letter-spacing: 0.5px !important; padding: 0 6px !important; text-align: center; line-height: 1.15; font-weight: 900; }
@@ -1348,8 +1530,11 @@
 }
 
 @media (max-width: 620px) {
-  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; padding: 10px 12px !important; gap: 12px !important; border-radius: 13px !important; }
-  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 10px 12px !important; }
+  .custom-tb-shell .custom-sr-story { padding: 14px 16px 16px !important; background-size: 1px 92%, 1px 92%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 210px auto, 130px auto, 48px auto !important; background-position: left 6px center, right 6px center, center top, right top, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0, center center, right 10px top 20px, left 12px bottom 24px, left 8px top 8px !important; }
+  .custom-tb-shell .custom-sr-story::before { font-size: 9px; letter-spacing: 0.14em; }
+  .custom-tb-shell .custom-sr-story::after { font-size: 8.5px; letter-spacing: 0.08em; }
+  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; padding: 10px 12px !important; gap: 12px !important; border-radius: 14px 4px 14px 4px !important; }
+  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 10px 12px !important; border-radius: 4px 14px 4px 14px !important; }
   .custom-tb-shell .custom-dlg-ava { width: 84px !important; height: 84px !important; flex: 0 0 84px !important; }
   .custom-tb-shell .custom-dlg-mono { font-size: 17px !important; }
   .custom-tb-shell .custom-dlg-text { font-size: 13.6px !important; line-height: 1.58 !important; }
@@ -1407,8 +1592,11 @@
 }
 
 @container tbshell (max-width: 620px) {
-  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; padding: 10px 12px !important; gap: 12px !important; border-radius: 13px !important; }
-  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 10px 12px !important; }
+  .custom-tb-shell .custom-sr-story { padding: 14px 16px 16px !important; background-size: 1px 92%, 1px 92%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 210px auto, 130px auto, 48px auto !important; background-position: left 6px center, right 6px center, center top, right top, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0, center center, right 10px top 20px, left 12px bottom 24px, left 8px top 8px !important; }
+  .custom-tb-shell .custom-sr-story::before { font-size: 9px; letter-spacing: 0.14em; }
+  .custom-tb-shell .custom-sr-story::after { font-size: 8.5px; letter-spacing: 0.08em; }
+  .custom-tb-shell .custom-dlg-bubble { max-width: 100% !important; width: 100% !important; padding: 10px 12px !important; gap: 12px !important; border-radius: 14px 4px 14px 4px !important; }
+  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 10px 12px !important; border-radius: 4px 14px 4px 14px !important; }
   .custom-tb-shell .custom-dlg-ava { width: 84px !important; height: 84px !important; flex: 0 0 84px !important; }
   .custom-tb-shell .custom-dlg-mono { font-size: 17px !important; }
   .custom-tb-shell .custom-dlg-text { font-size: 13.6px !important; line-height: 1.58 !important; }

@@ -800,124 +800,113 @@
 .custom-tb-shell .custom-ma-axis { position: relative; height: 14px; margin-top: 5px; font-size: 9.2px; color: #8c9cb8; font-family: Consolas, monospace; }
 .custom-tb-shell .custom-ma-axis span { position: absolute; transform: translateX(-35%); white-space: nowrap; }
 .custom-tb-shell .custom-ma-axis span:first-child { transform: none; }
-.custom-tb-shell .custom-ma-axis span:last-child { transform: translateX(-75%); }
+.custom-tb-shell .custom-ma-axis span:last-child { transform: translateX(-95%); }
 
 .custom-tb-shell .custom-ma-meter.custom-lv-0 .custom-ma-fill { width: 0.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-0 .custom-ma-cursor { left: 0.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-0 .custom-t0 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-1 .custom-ma-fill { width: 3.57%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-1 .custom-ma-cursor { left: 3.57%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-1 .custom-ma-fill { width: 4.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-1 .custom-ma-cursor { left: 4.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-1 .custom-t1 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-2 .custom-ma-fill { width: 7.14%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-2 .custom-ma-cursor { left: 7.14%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-2 .custom-ma-fill { width: 8.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-2 .custom-ma-cursor { left: 8.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-2 .custom-t2 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-3 .custom-ma-fill { width: 10.71%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-3 .custom-ma-cursor { left: 10.71%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-3 .custom-ma-fill { width: 12.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-3 .custom-ma-cursor { left: 12.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-3 .custom-t3 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-4 .custom-ma-fill { width: 14.29%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-4 .custom-ma-cursor { left: 14.29%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-4 .custom-ma-fill { width: 16.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-4 .custom-ma-cursor { left: 16.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-4 .custom-t4 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-5 .custom-ma-fill { width: 17.86%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-5 .custom-ma-cursor { left: 17.86%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-5 .custom-ma-fill { width: 20.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-5 .custom-ma-cursor { left: 20.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-5 .custom-t5 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-6 .custom-ma-fill { width: 21.43%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-6 .custom-ma-cursor { left: 21.43%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-6 .custom-ma-fill { width: 24.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-6 .custom-ma-cursor { left: 24.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-6 .custom-t6 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-7 .custom-ma-fill { width: 25.00%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-7 .custom-ma-cursor { left: 25.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-7 .custom-ma-fill { width: 28.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-7 .custom-ma-cursor { left: 28.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-7 .custom-t7 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-8 .custom-ma-fill { width: 28.57%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-8 .custom-ma-cursor { left: 28.57%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-8 .custom-ma-fill { width: 32.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-8 .custom-ma-cursor { left: 32.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-8 .custom-t8 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-9 .custom-ma-fill { width: 32.14%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-9 .custom-ma-cursor { left: 32.14%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-9 .custom-ma-fill { width: 36.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-9 .custom-ma-cursor { left: 36.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-9 .custom-t9 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-10 .custom-ma-fill { width: 35.71%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-10 .custom-ma-cursor { left: 35.71%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-10 .custom-ma-fill { width: 40.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-10 .custom-ma-cursor { left: 40.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-10 .custom-t10 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-11 .custom-ma-fill { width: 39.29%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-11 .custom-ma-cursor { left: 39.29%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-11 .custom-ma-fill { width: 44.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-11 .custom-ma-cursor { left: 44.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-11 .custom-t11 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-12 .custom-ma-fill { width: 42.86%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-12 .custom-ma-cursor { left: 42.86%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-12 .custom-ma-fill { width: 48.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-12 .custom-ma-cursor { left: 48.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-12 .custom-t12 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-13 .custom-ma-fill { width: 46.43%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-13 .custom-ma-cursor { left: 46.43%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-13 .custom-ma-fill { width: 52.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-13 .custom-ma-cursor { left: 52.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-13 .custom-t13 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-14 .custom-ma-fill { width: 50.00%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-14 .custom-ma-cursor { left: 50.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-14 .custom-ma-fill { width: 56.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-14 .custom-ma-cursor { left: 56.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-14 .custom-t14 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-15 .custom-ma-fill { width: 53.57%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-15 .custom-ma-cursor { left: 53.57%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-15 .custom-ma-fill { width: 60.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-15 .custom-ma-cursor { left: 60.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-15 .custom-t15 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-16 .custom-ma-fill { width: 57.14%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-16 .custom-ma-cursor { left: 57.14%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-16 .custom-ma-fill { width: 64.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-16 .custom-ma-cursor { left: 64.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-16 .custom-t16 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-17 .custom-ma-fill { width: 60.71%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-17 .custom-ma-cursor { left: 60.71%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-17 .custom-ma-fill { width: 68.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-17 .custom-ma-cursor { left: 68.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-17 .custom-t17 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-18 .custom-ma-fill { width: 64.29%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-18 .custom-ma-cursor { left: 64.29%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-18 .custom-ma-fill { width: 72.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-18 .custom-ma-cursor { left: 72.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-18 .custom-t18 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-19 .custom-ma-fill { width: 67.86%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-19 .custom-ma-cursor { left: 67.86%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-19 .custom-ma-fill { width: 76.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-19 .custom-ma-cursor { left: 76.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-19 .custom-t19 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-20 .custom-ma-fill { width: 71.43%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-20 .custom-ma-cursor { left: 71.43%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-20 .custom-ma-fill { width: 80.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-20 .custom-ma-cursor { left: 80.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-20 .custom-t20 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-21 .custom-ma-fill { width: 75.00%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-21 .custom-ma-cursor { left: 75.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-21 .custom-ma-fill { width: 84.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-21 .custom-ma-cursor { left: 84.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-21 .custom-t21 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-22 .custom-ma-fill { width: 78.57%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-22 .custom-ma-cursor { left: 78.57%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-22 .custom-ma-fill { width: 88.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-22 .custom-ma-cursor { left: 88.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-22 .custom-t22 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-23 .custom-ma-fill { width: 82.14%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-23 .custom-ma-cursor { left: 82.14%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-23 .custom-ma-fill { width: 92.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-23 .custom-ma-cursor { left: 92.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-23 .custom-t23 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-24 .custom-ma-fill { width: 85.71%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-24 .custom-ma-cursor { left: 85.71%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-24 .custom-ma-fill { width: 96.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-24 .custom-ma-cursor { left: 96.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-24 .custom-t24 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-25 .custom-ma-fill { width: 89.29%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-25 .custom-ma-cursor { left: 89.29%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-25 .custom-ma-fill { width: 100.00%; }
+.custom-tb-shell .custom-ma-meter.custom-lv-25 .custom-ma-cursor { left: 100.00%; }
 .custom-tb-shell .custom-ma-meter.custom-lv-25 .custom-t25 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-26 .custom-ma-fill { width: 92.86%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-26 .custom-ma-cursor { left: 92.86%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-26 .custom-t26 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-27 .custom-ma-fill { width: 96.43%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-27 .custom-ma-cursor { left: 96.43%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-27 .custom-t27 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
-.custom-tb-shell .custom-ma-meter.custom-lv-28 .custom-ma-fill { width: 100.00%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-28 .custom-ma-cursor { left: 100.00%; }
-.custom-tb-shell .custom-ma-meter.custom-lv-28 .custom-t28 { background: #ffffff !important; height: 14px !important; width: 2px !important; box-shadow: 0 0 6px rgba(255,255,255,0.85); }
+.custom-tb-shell .custom-ma-meter.custom-lv-25 .custom-ma-fill { background: linear-gradient(90deg, #3c9cd0 0%, #67d4f8 30%, #e4c178 72%, #fff6d2 100%); box-shadow: 0 0 16px rgba(251,237,196,0.7); }
 .custom-tb-shell .custom-ma-burst-pin.custom-bp-0 { left: 0.00%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-1 { left: 3.57%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-2 { left: 7.14%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-3 { left: 10.71%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-4 { left: 14.29%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-5 { left: 17.86%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-6 { left: 21.43%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-7 { left: 25.00%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-8 { left: 28.57%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-9 { left: 32.14%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-10 { left: 35.71%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-11 { left: 39.29%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-12 { left: 42.86%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-13 { left: 46.43%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-14 { left: 50.00%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-15 { left: 53.57%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-16 { left: 57.14%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-17 { left: 60.71%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-18 { left: 64.29%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-19 { left: 67.86%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-20 { left: 71.43%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-21 { left: 75.00%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-22 { left: 78.57%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-23 { left: 82.14%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-24 { left: 85.71%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-25 { left: 89.29%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-26 { left: 92.86%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-27 { left: 96.43%; }
-.custom-tb-shell .custom-ma-burst-pin.custom-bp-28 { left: 100.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-1 { left: 4.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-2 { left: 8.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-3 { left: 12.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-4 { left: 16.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-5 { left: 20.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-6 { left: 24.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-7 { left: 28.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-8 { left: 32.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-9 { left: 36.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-10 { left: 40.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-11 { left: 44.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-12 { left: 48.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-13 { left: 52.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-14 { left: 56.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-15 { left: 60.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-16 { left: 64.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-17 { left: 68.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-18 { left: 72.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-19 { left: 76.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-20 { left: 80.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-21 { left: 84.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-22 { left: 88.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-23 { left: 92.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-24 { left: 96.00%; }
+.custom-tb-shell .custom-ma-burst-pin.custom-bp-25 { left: 100.00%; }
 
 .custom-tb-shell .custom-v1-sec { background: rgba(11, 17, 32, 0.86); border: 1px solid rgba(232, 198, 126, 0.28); border-radius: 9px; padding: 11px 15px; }
 .custom-tb-shell .custom-v1-sec-hd { font-size: 11px; font-weight: 900; color: #fbedc4; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1.5px solid rgba(232, 198, 126, 0.42); font-family: Consolas, "Microsoft YaHei UI", monospace; }

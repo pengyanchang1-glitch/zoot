@@ -1,0 +1,16 @@
+<svg viewBox="0 0 960 356" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#00e5ff" stroke-opacity="0.28" stroke-width="1.4" fill="none">
+    <path d="M0,42 L195,0 M960,42 L765,0"/>
+    <path d="M168,0 L328,356 M792,0 L632,356" stroke-opacity="0.15" stroke-dasharray="6 6"/>
+    <line x1="240" y1="22" x2="720" y2="22"/>
+    <path d="M270,16 V22 M330,18 V22 M390,16 V22 M450,18 V22 M480,12 V24 M510,18 V22 M570,16 V22 M630,18 V22 M690,16 V22"/>
+    <circle cx="480" cy="154" r="48" stroke="#a6f4ff" stroke-opacity="0.50" stroke-width="2"/>
+    <circle cx="480" cy="154" r="74" stroke-dasharray="5 5"/>
+    <circle cx="480" cy="154" r="128" stroke-opacity="0.18"/>
+    <path d="M402,122 H432 V129 M558,122 H528 V129"/>
+    <path d="M390,154 H424 M536,154 H570" stroke-width="2"/>
+    <path d="M402,186 H432 V179 M558,186 H528 V179"/>
+  </g>
+  <polyline points="188,236 356,192 442,162 612,136 742,196" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="480" y="36" text-anchor="middle" fill="#a6f4ff" font-family="Consolas,monospace" font-size="10" font-weight="bold">045° NE   ·   075° ENE (HYPERION HEADING)   ·   105° ESE</text>
+</svg>

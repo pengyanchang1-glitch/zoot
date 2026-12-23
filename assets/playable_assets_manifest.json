@@ -1,0 +1,656 @@
+{
+  "1001": {
+    "name": "三月七（存护）",
+    "is_skin": false,
+    "layer": "layers/1001_full.png",
+    "avatar": "ava_1001.png"
+  },
+  "1002": {
+    "name": "丹恒",
+    "is_skin": false,
+    "layer": "layers/1002_full.png",
+    "avatar": "ava_1002.png"
+  },
+  "1003": {
+    "name": "姬子",
+    "is_skin": false,
+    "layer": "layers/1003_full.png",
+    "avatar": "ava_1003.png"
+  },
+  "1004": {
+    "name": "瓦尔特",
+    "is_skin": false,
+    "layer": "layers/1004_full.png",
+    "avatar": "ava_1004.png"
+  },
+  "1005": {
+    "name": "卡芙卡",
+    "is_skin": false,
+    "layer": "layers/1005_full.png",
+    "avatar": "ava_1005.png"
+  },
+  "1006": {
+    "name": "银狼",
+    "is_skin": false,
+    "layer": "layers/1006_full.png",
+    "avatar": "ava_1006.png"
+  },
+  "1008": {
+    "name": "阿兰",
+    "is_skin": false,
+    "layer": "layers/1008_full.png",
+    "avatar": "ava_1008.png"
+  },
+  "1009": {
+    "name": "艾丝妲",
+    "is_skin": false,
+    "layer": "layers/1009_full.png",
+    "avatar": "ava_1009.png"
+  },
+  "1013": {
+    "name": "黑塔（人偶）",
+    "is_skin": false,
+    "layer": "layers/1013_full.png",
+    "avatar": "ava_1013.png"
+  },
+  "1014": {
+    "name": "Saber",
+    "is_skin": false,
+    "layer": "layers/1014_full.png",
+    "avatar": "ava_1014.png"
+  },
+  "1015": {
+    "name": "Archer",
+    "is_skin": false,
+    "layer": "layers/1015_full.png",
+    "avatar": "ava_1015.png"
+  },
+  "1101": {
+    "name": "布洛妮娅",
+    "is_skin": false,
+    "layer": "layers/1101_full.png",
+    "avatar": "ava_1101.png"
+  },
+  "1102": {
+    "name": "希儿",
+    "is_skin": false,
+    "layer": "layers/1102_full.png",
+    "avatar": "ava_1102.png"
+  },
+  "1103": {
+    "name": "希露瓦",
+    "is_skin": false,
+    "layer": "layers/1103_full.png",
+    "avatar": "ava_1103.png"
+  },
+  "1104": {
+    "name": "杰帕德",
+    "is_skin": false,
+    "layer": "layers/1104_full.png",
+    "avatar": "ava_1104.png"
+  },
+  "1105": {
+    "name": "娜塔莎",
+    "is_skin": false,
+    "layer": "layers/1105_full.png",
+    "avatar": "ava_1105.png"
+  },
+  "1106": {
+    "name": "佩拉",
+    "is_skin": false,
+    "layer": "layers/1106_full.png",
+    "avatar": "ava_1106.png"
+  },
+  "1107": {
+    "name": "克拉拉",
+    "is_skin": false,
+    "layer": "layers/1107_full.png",
+    "avatar": "ava_1107.png"
+  },
+  "1108": {
+    "name": "桑博",
+    "is_skin": false,
+    "layer": "layers/1108_full.png",
+    "avatar": "ava_1108.png"
+  },
+  "1109": {
+    "name": "虎克",
+    "is_skin": false,
+    "layer": "layers/1109_full.png",
+    "avatar": "ava_1109.png"
+  },
+  "1110": {
+    "name": "玲可",
+    "is_skin": false,
+    "layer": "layers/1110_full.png",
+    "avatar": "ava_1110.png"
+  },
+  "1111": {
+    "name": "卢卡",
+    "is_skin": false,
+    "layer": "layers/1111_full.png",
+    "avatar": "ava_1111.png"
+  },
+  "1112": {
+    "name": "托帕&账账",
+    "is_skin": false,
+    "layer": "layers/1112_full.png",
+    "avatar": "ava_1112.png"
+  },
+  "1201": {
+    "name": "青雀",
+    "is_skin": false,
+    "layer": "layers/1201_full.png",
+    "avatar": "ava_1201.png"
+  },
+  "1202": {
+    "name": "停云",
+    "is_skin": false,
+    "layer": "layers/1202_full.png",
+    "avatar": "ava_1202.png"
+  },
+  "1203": {
+    "name": "罗刹",
+    "is_skin": false,
+    "layer": "layers/1203_full.png",
+    "avatar": "ava_1203.png"
+  },
+  "1204": {
+    "name": "景元",
+    "is_skin": false,
+    "layer": "layers/1204_full.png",
+    "avatar": "ava_1204.png"
+  },
+  "1205": {
+    "name": "刃",
+    "is_skin": false,
+    "layer": "layers/1205_full.png",
+    "avatar": "ava_1205.png"
+  },
+  "1206": {
+    "name": "素裳",
+    "is_skin": false,
+    "layer": "layers/1206_full.png",
+    "avatar": "ava_1206.png"
+  },
+  "1207": {
+    "name": "驭空",
+    "is_skin": false,
+    "layer": "layers/1207_full.png",
+    "avatar": "ava_1207.png"
+  },
+  "1208": {
+    "name": "符玄",
+    "is_skin": false,
+    "layer": "layers/1208_full.png",
+    "avatar": "ava_1208.png"
+  },
+  "1209": {
+    "name": "彦卿",
+    "is_skin": false,
+    "layer": "layers/1209_full.png",
+    "avatar": "ava_1209.png"
+  },
+  "1210": {
+    "name": "桂乃芬",
+    "is_skin": false,
+    "layer": "layers/1210_full.png",
+    "avatar": "ava_1210.png"
+  },
+  "1211": {
+    "name": "白露",
+    "is_skin": false,
+    "layer": "layers/1211_full.png",
+    "avatar": "ava_1211.png"
+  },
+  "1212": {
+    "name": "镜流",
+    "is_skin": false,
+    "layer": "layers/1212_full.png",
+    "avatar": "ava_1212.png"
+  },
+  "1213": {
+    "name": "丹恒·饮月",
+    "is_skin": false,
+    "layer": "layers/1213_full.png",
+    "avatar": "ava_1213.png"
+  },
+  "1214": {
+    "name": "雪衣",
+    "is_skin": false,
+    "layer": "layers/1214_full.png",
+    "avatar": "ava_1214.png"
+  },
+  "1215": {
+    "name": "寒鸦",
+    "is_skin": false,
+    "layer": "layers/1215_full.png",
+    "avatar": "ava_1215.png"
+  },
+  "1217": {
+    "name": "藿藿",
+    "is_skin": false,
+    "layer": "layers/1217_full.png",
+    "avatar": "ava_1217.png"
+  },
+  "1218": {
+    "name": "椒丘",
+    "is_skin": false,
+    "layer": "layers/1218_full.png",
+    "avatar": "ava_1218.png"
+  },
+  "1220": {
+    "name": "飞霄",
+    "is_skin": false,
+    "layer": "layers/1220_full.png",
+    "avatar": "ava_1220.png"
+  },
+  "1221": {
+    "name": "云璃",
+    "is_skin": false,
+    "layer": "layers/1221_full.png",
+    "avatar": "ava_1221.png"
+  },
+  "1222": {
+    "name": "灵砂",
+    "is_skin": false,
+    "layer": "layers/1222_full.png",
+    "avatar": "ava_1222.png"
+  },
+  "1223": {
+    "name": "貊泽",
+    "is_skin": false,
+    "layer": "layers/1223_full.png",
+    "avatar": "ava_1223.png"
+  },
+  "1224": {
+    "name": "三月七（巡猎）",
+    "is_skin": false,
+    "layer": "layers/1224_full.png",
+    "avatar": "ava_1224.png"
+  },
+  "1225": {
+    "name": "忘归人",
+    "is_skin": false,
+    "layer": "layers/1225_full.png",
+    "avatar": "ava_1225.png"
+  },
+  "1301": {
+    "name": "加拉赫",
+    "is_skin": false,
+    "layer": "layers/1301_full.png",
+    "avatar": "ava_1301.png"
+  },
+  "1302": {
+    "name": "银枝",
+    "is_skin": false,
+    "layer": "layers/1302_full.png",
+    "avatar": "ava_1302.png"
+  },
+  "1303": {
+    "name": "阮·梅",
+    "is_skin": false,
+    "layer": "layers/1303_full.png",
+    "avatar": "ava_1303.png"
+  },
+  "1304": {
+    "name": "砂金",
+    "is_skin": false,
+    "layer": "layers/1304_full.png",
+    "avatar": "ava_1304.png"
+  },
+  "1305": {
+    "name": "真理医生",
+    "is_skin": false,
+    "layer": "layers/1305_full.png",
+    "avatar": "ava_1305.png"
+  },
+  "1306": {
+    "name": "花火",
+    "is_skin": false,
+    "layer": "layers/1306_full.png",
+    "avatar": "ava_1306.png"
+  },
+  "1307": {
+    "name": "黑天鹅",
+    "is_skin": false,
+    "layer": "layers/1307_full.png",
+    "avatar": "ava_1307.png"
+  },
+  "1308": {
+    "name": "黄泉",
+    "is_skin": false,
+    "layer": "layers/1308_full.png",
+    "avatar": "ava_1308.png"
+  },
+  "1309": {
+    "name": "知更鸟",
+    "is_skin": false,
+    "layer": "layers/1309_full.png",
+    "avatar": "ava_1309.png"
+  },
+  "1310": {
+    "name": "流萤",
+    "is_skin": false,
+    "layer": "layers/1310_full.png",
+    "avatar": "ava_1310.png"
+  },
+  "1312": {
+    "name": "米沙",
+    "is_skin": false,
+    "layer": "layers/1312_full.png",
+    "avatar": "ava_1312.png"
+  },
+  "1313": {
+    "name": "星期日",
+    "is_skin": false,
+    "layer": "layers/1313_full.png",
+    "avatar": "ava_1313.png"
+  },
+  "1314": {
+    "name": "翡翠",
+    "is_skin": false,
+    "layer": "layers/1314_full.png",
+    "avatar": "ava_1314.png"
+  },
+  "1315": {
+    "name": "波提欧",
+    "is_skin": false,
+    "layer": "layers/1315_full.png",
+    "avatar": "ava_1315.png"
+  },
+  "1317": {
+    "name": "乱破",
+    "is_skin": false,
+    "layer": "layers/1317_full.png",
+    "avatar": "ava_1317.png"
+  },
+  "1321": {
+    "name": "大丽花",
+    "is_skin": false,
+    "layer": "layers/1321_full.png",
+    "avatar": "ava_1321.png"
+  },
+  "1401": {
+    "name": "大黑塔",
+    "is_skin": false,
+    "layer": "layers/1401_full.png",
+    "avatar": "ava_1401.png"
+  },
+  "1402": {
+    "name": "阿格莱雅",
+    "is_skin": false,
+    "layer": "layers/1402_full.png",
+    "avatar": "ava_1402.png"
+  },
+  "1403": {
+    "name": "缇宝",
+    "is_skin": false,
+    "layer": "layers/1403_full.png",
+    "avatar": "ava_1403.png"
+  },
+  "1404": {
+    "name": "万敌",
+    "is_skin": false,
+    "layer": "layers/1404_full.png",
+    "avatar": "ava_1404.png"
+  },
+  "1405": {
+    "name": "那刻夏",
+    "is_skin": false,
+    "layer": "layers/1405_full.png",
+    "avatar": "ava_1405.png"
+  },
+  "1406": {
+    "name": "赛飞儿",
+    "is_skin": false,
+    "layer": "layers/1406_full.png",
+    "avatar": "ava_1406.png"
+  },
+  "1407": {
+    "name": "遐蝶",
+    "is_skin": false,
+    "layer": "layers/1407_full.png",
+    "avatar": "ava_1407.png"
+  },
+  "1408": {
+    "name": "白厄",
+    "is_skin": false,
+    "layer": "layers/1408_full.png",
+    "avatar": "ava_1408.png"
+  },
+  "1409": {
+    "name": "风堇",
+    "is_skin": false,
+    "layer": "layers/1409_full.png",
+    "avatar": "ava_1409.png"
+  },
+  "1410": {
+    "name": "海瑟音",
+    "is_skin": false,
+    "layer": "layers/1410_full.png",
+    "avatar": "ava_1410.png"
+  },
+  "1412": {
+    "name": "刻律德菈",
+    "is_skin": false,
+    "layer": "layers/1412_full.png",
+    "avatar": "ava_1412.png"
+  },
+  "1413": {
+    "name": "长夜月",
+    "is_skin": false,
+    "layer": "layers/1413_full.png",
+    "avatar": "ava_1413.png"
+  },
+  "1414": {
+    "name": "丹恒·腾荒",
+    "is_skin": false,
+    "layer": "layers/1414_full.png",
+    "avatar": "ava_1414.png"
+  },
+  "1415": {
+    "name": "昔涟",
+    "is_skin": false,
+    "layer": "layers/1415_full.png",
+    "avatar": "ava_1415.png"
+  },
+  "1501": {
+    "name": "火花",
+    "is_skin": false,
+    "layer": "layers/1501_full.png",
+    "avatar": "ava_1501.png"
+  },
+  "1502": {
+    "name": "爻光",
+    "is_skin": false,
+    "layer": "layers/1502_full.png",
+    "avatar": "ava_1502.png"
+  },
+  "1503": {
+    "name": "真珠",
+    "is_skin": false,
+    "layer": "layers/1503_full.png",
+    "avatar": "ava_1503.png"
+  },
+  "1504": {
+    "name": "不死途",
+    "is_skin": false,
+    "layer": "layers/1504_full.png",
+    "avatar": "ava_1504.png"
+  },
+  "1505": {
+    "name": "绯英",
+    "is_skin": false,
+    "layer": "layers/1505_full.png",
+    "avatar": "ava_1505.png"
+  },
+  "1506": {
+    "name": "银狼LV.999",
+    "is_skin": false,
+    "layer": "layers/1506_full.png",
+    "avatar": "ava_1506.png"
+  },
+  "1507": {
+    "name": "千冶·刃",
+    "is_skin": false,
+    "layer": "layers/1507_full.png",
+    "avatar": "ava_1507.png"
+  },
+  "1508": {
+    "name": "远坂凛",
+    "is_skin": false,
+    "layer": "layers/1508_full.png",
+    "avatar": "ava_1508.png"
+  },
+  "1509": {
+    "name": "吉尔伽美什",
+    "is_skin": false,
+    "layer": "layers/1509_full.png",
+    "avatar": "ava_1509.png"
+  },
+  "1510": {
+    "name": "姬子·启行",
+    "is_skin": false,
+    "layer": "layers/1510_full.png",
+    "avatar": "ava_1510.png"
+  },
+  "1511": {
+    "name": "星神★阿哈（虚照·星神态）",
+    "is_skin": false,
+    "layer": "layers/1511_full.png",
+    "avatar": "ava_1511.png"
+  },
+  "1512": {
+    "name": "知更鸟·晴歌",
+    "is_skin": false,
+    "layer": "layers/1512_full.png",
+    "avatar": "ava_1512.png"
+  },
+  "1513": {
+    "name": "砂金·戏浪",
+    "is_skin": false,
+    "layer": "layers/1513_full.png",
+    "avatar": "ava_1513.png"
+  },
+  "8001": {
+    "name": "开拓者·穹（毁灭）",
+    "is_skin": false,
+    "layer": "layers/8001_full.png",
+    "avatar": "ava_8001.png"
+  },
+  "8002": {
+    "name": "开拓者·星（毁灭）",
+    "is_skin": false,
+    "layer": "layers/8002_full.png",
+    "avatar": "ava_8002.png"
+  },
+  "8003": {
+    "name": "开拓者·穹（存护）",
+    "is_skin": false,
+    "layer": "layers/8003_full.png",
+    "avatar": "ava_8003.png"
+  },
+  "8004": {
+    "name": "开拓者·星（存护）",
+    "is_skin": false,
+    "layer": "layers/8004_full.png",
+    "avatar": "ava_8004.png"
+  },
+  "8005": {
+    "name": "开拓者·穹（同谐）",
+    "is_skin": false,
+    "layer": "layers/8005_full.png",
+    "avatar": "ava_8005.png"
+  },
+  "8006": {
+    "name": "开拓者·星（同谐）",
+    "is_skin": false,
+    "layer": "layers/8006_full.png",
+    "avatar": "ava_8006.png"
+  },
+  "8007": {
+    "name": "开拓者·穹（记忆）",
+    "is_skin": false,
+    "layer": "layers/8007_full.png",
+    "avatar": "ava_8007.png"
+  },
+  "8008": {
+    "name": "开拓者·星（记忆）",
+    "is_skin": false,
+    "layer": "layers/8008_full.png",
+    "avatar": "ava_8008.png"
+  },
+  "8009": {
+    "name": "开拓者·穹（欢愉）",
+    "is_skin": false,
+    "layer": "layers/8009_full.png",
+    "avatar": "ava_8009.png"
+  },
+  "8010": {
+    "name": "开拓者·星（欢愉）",
+    "is_skin": false,
+    "layer": "layers/8010_full.png",
+    "avatar": "ava_8010.png"
+  },
+  "1100101": {
+    "name": "三月七·冬去煦至（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1100101_full.png",
+    "avatar": "ava_1100101.png"
+  },
+  "1130301": {
+    "name": "阮·梅（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1130301_full.png",
+    "avatar": "ava_1130301.png"
+  },
+  "1131001": {
+    "name": "流萤（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1131001_full.png",
+    "avatar": "ava_1131001.png"
+  },
+  "1140701": {
+    "name": "遐蝶（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1140701_full.png",
+    "avatar": "ava_1140701.png"
+  },
+  "1140901": {
+    "name": "风堇（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1140901_full.png",
+    "avatar": "ava_1140901.png"
+  },
+  "1150101": {
+    "name": "火花（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1150101_full.png",
+    "avatar": "ava_1150101.png"
+  },
+  "1150501": {
+    "name": "绯英（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1150501_full.png",
+    "avatar": "ava_1150501.png"
+  },
+  "1151101": {
+    "name": "星神★阿哈（皮肤）",
+    "is_skin": true,
+    "layer": "layers/1151101_full.png",
+    "avatar": "ava_1151101.png"
+  },
+  "1591": {
+    "name": "艾莲·乔",
+    "is_skin": false,
+    "layer": "layers/1591_full.png",
+    "avatar": "ava_ellen.png"
+  },
+  "1592": {
+    "name": "耀嘉音",
+    "is_skin": false,
+    "layer": "layers/1592_full.png",
+    "avatar": "ava_astrayao.png"
+  }
+}

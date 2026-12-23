@@ -939,4 +939,222 @@
 .custom-tb-shell .custom-ln-rep-mono { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid #2b241c; flex: 0 0 28px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff8ea; background: linear-gradient(135deg, #4b6182, #25334a); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22); user-select: none; }
 .custom-tb-shell .custom-ln-story-card:nth-of-type(3n+2) .custom-ln-rep-mono { background: linear-gradient(135deg, #8e4c36, #57291b); }
 .custom-tb-shell .custom-ln-story-card:nth-of-type(3n) .custom-ln-rep-mono { background: linear-gradient(135deg, #3c7065, #1f443d); }
+/* === DUAL-END RESPONSIVE & MODERN DLG OVERRIDE START === */
+.custom-tb-shell {
+  container-type: inline-size;
+  container-name: tbshell;
+  width: 100%;
+  max-width: 960px;
+  box-sizing: border-box;
+}
+.custom-tb-shell *, .custom-tb-shell *::before, .custom-tb-shell *::after { box-sizing: border-box; }
+
+/* ── Modern Sleek Dialogue Cards (Wide & Narrow · Zero Overhang · Clean Text) ── */
+.custom-tb-shell .custom-dlg {
+  display: flex !important;
+  align-items: flex-start !important;
+  margin: 10px 0 !important;
+  width: 100%;
+}
+.custom-tb-shell .custom-dlg.custom-u { justify-content: flex-end !important; }
+.custom-tb-shell .custom-dlg-bubble {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  width: fit-content !important;
+  max-width: min(92%, 780px) !important;
+  padding: 10px 16px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, rgba(18, 27, 48, 0.96), rgba(11, 16, 30, 0.94)) !important;
+  border: 1px solid rgba(223, 192, 123, 0.40) !important;
+  border-left: 3.5px solid #fbedc4 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36) !important;
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble {
+  flex-direction: row-reverse !important;
+  padding: 10px 16px !important;
+  background: linear-gradient(135deg, rgba(16, 38, 66, 0.95), rgba(11, 22, 42, 0.94)) !important;
+  border: 1px solid rgba(103, 212, 248, 0.42) !important;
+  border-right: 3.5px solid #67d4f8 !important;
+}
+.custom-tb-shell .custom-dlg-ava {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  width: 52px !important;
+  height: 52px !important;
+  flex: 0 0 52px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 2px solid #fbedc4 !important;
+  background: #10182b !important;
+  box-shadow: 0 0 0 2px rgba(10, 15, 29, 0.92), 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-ava { border-color: #67d4f8 !important; }
+.custom-tb-shell .custom-dlg-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.custom-tb-shell .custom-dlg-body,
+.custom-tb-shell .custom-dlg-bubble > div:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.custom-tb-shell .custom-dlg-name {
+  font-size: 11.5px !important;
+  font-weight: 900 !important;
+  color: #fbedc4 !important;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-name {
+  color: #9ee3ff !important;
+  text-align: right;
+}
+.custom-tb-shell .custom-dlg-text,
+.custom-tb-shell .custom-dlg-text q {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #f4f1ea !important;
+  line-height: 1.64 !important;
+  word-break: break-word;
+}
+.custom-tb-shell .custom-dlg.custom-u .custom-dlg-text { text-align: left; }
+.custom-tb-shell .custom-dlg-mono {
+  font-size: 12.5px !important;
+  letter-spacing: 0 !important;
+  padding: 0 3px !important;
+  text-align: center;
+  line-height: 1.12;
+  font-weight: 900;
+}
+
+/* ── Zero-Crush Status Hero & Single-Row 5-Stage Bond Pills ── */
+.custom-tb-shell .custom-a-hero-left {
+  width: 56%;
+  min-width: 340px;
+  padding: 16px 16px 15px 18px;
+}
+.custom-tb-shell .custom-a-id-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.custom-tb-shell .custom-a-id-row > div:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.custom-tb-shell .custom-a-ava {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+}
+.custom-tb-shell .custom-a-name {
+  font-size: 23px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.custom-tb-shell .custom-a-kicker,
+.custom-tb-shell .custom-a-sub {
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.35;
+}
+.custom-tb-shell .custom-a-badges {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+  flex: 0 0 auto;
+  align-items: center;
+}
+.custom-tb-shell .custom-a-badges img,
+.custom-tb-shell .custom-a-badges .custom-celem-ico,
+.custom-tb-shell .custom-a-badges .custom-cpath-ico {
+  width: 36px !important;
+  height: 36px !important;
+}
+.custom-tb-shell .custom-trust-stages {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  margin-top: 4px !important;
+}
+.custom-tb-shell .custom-t-pill {
+  text-align: center !important;
+  white-space: nowrap !important;
+  padding: 2px 2px !important;
+  font-size: 9.8px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Container-Query Responsive Breakpoints (Adapts to actual chat box width, NOT just window width!) ── */
+@container tbshell (max-width: 760px) {
+  .custom-tb-shell .custom-a-hero,
+  .custom-tb-shell .custom-a-hero.custom-compact {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: auto !important;
+  }
+  .custom-tb-shell .custom-a-hero-left {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 14px 14px 12px !important;
+  }
+  .custom-tb-shell .custom-a-hero-art {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 270px !important;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 92%, transparent 100%) !important;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 92%, transparent 100%) !important;
+    border-top: 1px solid rgba(223, 192, 123, 0.18);
+    background: radial-gradient(ellipse 75% 85% at 50% 50%, rgba(232, 198, 126, 0.18), transparent 72%);
+  }
+  .custom-tb-shell .custom-a-hero-art img {
+    transform: scale(1.06) !important;
+    object-position: center 32% !important;
+  }
+  .custom-tb-shell .custom-a-hero-veil { display: none !important; }
+  .custom-tb-shell .custom-a-ava { width: 66px !important; height: 66px !important; flex: 0 0 66px !important; }
+  .custom-tb-shell .custom-a-name { font-size: 20px !important; }
+  .custom-tb-shell .custom-a-badges img,
+  .custom-tb-shell .custom-a-badges .custom-celem-ico,
+  .custom-tb-shell .custom-a-badges .custom-cpath-ico { width: 32px !important; height: 32px !important; }
+  .custom-tb-shell .custom-radar-unit { flex-direction: column !important; }
+  .custom-tb-shell .custom-m1-stub { width: 100% !important; flex: none !important; }
+  .custom-tb-shell .custom-dash-2 { grid-template-columns: 1fr !important; }
+  .custom-tb-shell .custom-ln-grid { grid-template-columns: 1fr !important; }
+  .custom-tb-shell .custom-ln-classified { grid-template-columns: 1fr !important; }
+}
+
+@container tbshell (max-width: 620px) {
+  .custom-tb-shell .custom-dlg-bubble {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 9px 11px !important;
+    gap: 9px !important;
+    border-radius: 11px !important;
+  }
+  .custom-tb-shell .custom-dlg.custom-u .custom-dlg-bubble { padding: 9px 11px !important; }
+  .custom-tb-shell .custom-dlg-ava { width: 42px !important; height: 42px !important; flex: 0 0 42px !important; }
+  .custom-tb-shell .custom-dlg-mono { font-size: 10.5px !important; }
+  .custom-tb-shell .custom-dlg-text { font-size: 13.4px !important; line-height: 1.56 !important; }
+  .custom-tb-shell .custom-v1-grid,
+  .custom-tb-shell .custom-v1-priv-grid,
+  .custom-tb-shell .custom-ln-news-grid,
+  .custom-tb-shell .custom-ln-letters { grid-template-columns: 1fr !important; }
+  .custom-tb-shell .custom-sms-body { flex-direction: column !important; }
+  .custom-tb-shell .custom-sms-left { width: 100% !important; border-right: none !important; border-bottom: 1px solid #d4cfc3; }
+  .custom-tb-shell .custom-a-hero-art { height: 230px !important; }
+  .custom-tb-shell .custom-t-pill { font-size: 9px !important; }
+}
+/* === DUAL-END RESPONSIVE & MODERN DLG OVERRIDE END === */
 /* === HSR TRAILBLAZE 3.0 // SillyTavern Custom CSS END === */

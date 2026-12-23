@@ -942,4 +942,6 @@
   .custom-tb-shell .custom-a-hero-left { width: 100%; }
   .custom-tb-shell .custom-dash-2, .custom-tb-shell .custom-v1-grid, .custom-tb-shell .custom-v1-priv-grid { grid-template-columns: 1fr; }
 }
+.custom-tb-shell .custom-dlg-mono { font-size: 16px !important; letter-spacing: 0.5px; padding: 0 4px; text-align: center; line-height: 1.15; }
+.custom-tb-shell .custom-sms-mono { font-size: 10.5px !important; letter-spacing: 0; padding: 0 2px; text-align: center; line-height: 1.1; }
 /* === HSR TRAILBLAZE 3.0 // SillyTavern Custom CSS END === */

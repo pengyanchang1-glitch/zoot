@@ -600,43 +600,43 @@
     "avatar": "ava_1100101.png"
   },
   "1130301": {
-    "name": "阮·梅（皮肤）",
+    "name": "阮·梅·雪绽梅笺（皮肤）",
     "is_skin": true,
     "layer": "layers/1130301_full.png",
     "avatar": "ava_1130301.png"
   },
   "1131001": {
-    "name": "流萤（皮肤）",
+    "name": "流萤·春日手信（皮肤）",
     "is_skin": true,
     "layer": "layers/1131001_full.png",
     "avatar": "ava_1131001.png"
   },
   "1140701": {
-    "name": "遐蝶（皮肤）",
+    "name": "遐蝶·幽梦翩跹（皮肤）",
     "is_skin": true,
     "layer": "layers/1140701_full.png",
     "avatar": "ava_1140701.png"
   },
   "1140901": {
-    "name": "风堇（皮肤）",
+    "name": "风堇·云边拾暖（皮肤）",
     "is_skin": true,
     "layer": "layers/1140901_full.png",
     "avatar": "ava_1140901.png"
   },
   "1150101": {
-    "name": "火花（皮肤）",
+    "name": "火花·甜梦电波（皮肤）",
     "is_skin": true,
     "layer": "layers/1150101_full.png",
     "avatar": "ava_1150101.png"
   },
   "1150501": {
-    "name": "绯英（皮肤）",
+    "name": "绯英·月待花时（皮肤）",
     "is_skin": true,
     "layer": "layers/1150501_full.png",
     "avatar": "ava_1150501.png"
   },
   "1151101": {
-    "name": "星神★阿哈（皮肤）",
+    "name": "星神★阿哈·群星乐透（皮肤）",
     "is_skin": true,
     "layer": "layers/1151101_full.png",
     "avatar": "ava_1151101.png"
@@ -652,5 +652,12 @@
     "is_skin": false,
     "layer": "layers/1592_full.png",
     "avatar": "ava_astrayao.png"
+  },
+  "1150201": {
+    "id": "1150201",
+    "name": "爻光·时若浮光（皮肤）",
+    "is_skin": true,
+    "avatar": "ava_1150201.png",
+    "layer": "layers/1150201_full.png"
   }
 }

@@ -2669,11 +2669,11 @@ function layoutMapPinsWithAntiOverlap(cam, boxW, boxH) {
 
   // Safe bounding area inside 284px panorama canvas (avoids top badges, bottom caption, and bottom-right PiP!)
   const clampPoint = (x, y) => {
-    let cx = Math.max(52, Math.min(boxW - 56, x));
-    let cy = Math.max(46, Math.min(boxH - 48, y));
-    // Avoid bottom-right PiP box (right 182px, bottom 96px)
-    if (cx > boxW - 186 && cy > boxH - 96) {
-      cy = boxH - 102;
+    let cx = Math.max(58, Math.min(boxW - 60, x));
+    let cy = Math.max(48, Math.min(boxH - 58, y));
+    // Avoid bottom-right PiP box (right 188px, bottom 104px)
+    if (cx > boxW - 196 && cy > boxH - 104) {
+      cy = boxH - 108;
     }
     return [cx, cy];
   };
@@ -3039,9 +3039,6 @@ document.querySelectorAll('#questTabs .gi-qtab').forEach(b => { b.onclick = () =
 document.querySelectorAll('#boardNationTabs .gnb-btn').forEach(b => {
   b.onclick = () => { renderGuildBoard(b.dataset.bn); showToast('已切换冒险家协会分部：' + b.textContent.trim()); };
 });
-renderTurnMap(); showToast('已切换精准舆图场景：' + TURN_SCENES[val].badgeZh); }
-document.getElementById('panoPip').onclick = () => { isSceneMode = !isSceneMode; renderTurnMap(); };
-document.querySelectorAll('#questTabs .gi-qtab').forEach(b => { b.onclick = () => { curQuestType = b.dataset.qt; renderQuestHUD(); }; });
 renderTurnMap();
 
 /* ── 提瓦特全图与 8 大独立子地图精准取点灯箱引擎 ── */

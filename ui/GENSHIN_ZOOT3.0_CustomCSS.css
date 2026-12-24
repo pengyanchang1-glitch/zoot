@@ -67,8 +67,8 @@
 
   /* ── 外层暗压纸纹典藏书卷壳 ── */
   .gi-folio {
-    position: relative; max-width: 1020px; margin: 18px auto 56px;
-    padding: 20px 22px 24px;
+    position: relative; max-width: 1020px; margin: 14px auto 46px;
+    padding: 14px 16px 18px;
     background:
       radial-gradient(ellipse 85% 20% at 50% 0%, rgba(255, 252, 244, 0.92), transparent 64%),
       var(--wm-pattern),
@@ -80,31 +80,34 @@
       inset 0 0 0 6px rgba(182, 148, 88, 0.52),
       inset 0 2px 14px rgba(122, 96, 52, 0.14),
       0 24px 64px rgba(54, 42, 24, 0.22);
-    display: flex; flex-direction: column; gap: 15px;
+    display: flex; flex-direction: column; gap: 7px;
   }
-  .star-corner { position: absolute; width: 28px; height: 28px; pointer-events: none; z-index: 6; color: var(--gold-deep); opacity: 0.78; }
+  .star-corner { position: absolute; width: 24px; height: 24px; pointer-events: none; z-index: 6; color: var(--gold-deep); opacity: 0.78; }
   .star-corner.tl { top: 8px; left: 8px; }
   .star-corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
   .star-corner.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
   .star-corner.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
-  /* ── 顶部冒险之证书脊栏 ── */
+  /* ── 顶部冒险之证书脊栏（单行极简世界观纯享版，去除原石/树脂/AR等手游数值） ── */
   .folio-masthead {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 11px 18px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 8px 15px; border-radius: 9px;
     background: linear-gradient(90deg, #303849 0%, #3d475c 52%, #303849 100%);
     border: 1.5px solid var(--gold);
-    box-shadow: inset 0 1px 0 rgba(255, 246, 226, 0.24), 0 6px 18px rgba(42, 48, 62, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 226, 0.22), 0 4px 14px rgba(42, 48, 62, 0.18);
     color: #f6efe0;
   }
-  .mh-left { display: flex; align-items: center; gap: 12px; }
-  .mh-crest { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(235, 213, 166, 0.45)); }
-  .mh-title b { display: block; font-size: 15.8px; letter-spacing: 0.06em; color: #fff8e8; line-height: 1.2; }
-  .mh-title small { display: block; font-size: 10px; color: var(--gold-hi); letter-spacing: 0.14em; font-weight: 700; }
-  .mh-ar { padding: 2px 10px; border-radius: 999px; background: rgba(235, 213, 166, 0.16); border: 1px solid var(--gold); font-size: 11px; font-weight: 900; color: var(--gold-hi); }
-  .mh-purse { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .res-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 6px; border-radius: 999px; background: rgba(22, 27, 37, 0.65); border: 1px solid rgba(200, 170, 112, 0.52); font-size: 11.5px; font-weight: 800; color: #fff6e4; }
-  .res-pill img { width: 18px; height: 18px; object-fit: contain; }
+  .mh-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mh-crest { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 0 6px rgba(235, 213, 166, 0.42)); flex-shrink: 0; }
+  .mh-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .mh-title b { font-size: 14.6px; letter-spacing: 0.08em; color: #fff8e8; line-height: 1.2; }
+  .mh-title small { font-size: 9.6px; color: rgba(235, 213, 166, 0.78); letter-spacing: 0.14em; font-weight: 700; }
+  .mh-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 10px; border-radius: 999px;
+    background: rgba(235, 213, 166, 0.13); border: 1px solid rgba(200, 170, 112, 0.52);
+    font-size: 10.6px; font-weight: 800; color: var(--gold-hi); white-space: nowrap;
+  }
 
   /* ── 通用暗压羊皮卡片 ── */
   .gi-panel {
@@ -112,15 +115,15 @@
     background: var(--wm-pattern), var(--paper-card);
     border: 1.5px solid #cfb990;
     border-radius: 10px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 3px rgba(246, 240, 226, 0.52), 0 5px 18px rgba(68, 53, 30, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 3px rgba(246, 240, 226, 0.52), 0 3px 12px rgba(68, 53, 30, 0.08);
     overflow: hidden;
   }
   .gi-panel > summary {
-    list-style: none; cursor: pointer; padding: 10px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    list-style: none; cursor: pointer; padding: 8px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     background: linear-gradient(90deg, #374052 0%, #434e63 58%, #384154 100%);
-    border-bottom: 2px solid var(--gold);
-    color: #f8f1e0; font-size: 13.2px; font-weight: 800; letter-spacing: 0.03em;
+    border-bottom: 1.5px solid var(--gold);
+    color: #f8f1e0; font-size: 12.8px; font-weight: 800; letter-spacing: 0.03em;
   }
   .gi-panel > summary::-webkit-details-marker { display: none; }
   .sum-l { display: flex; align-items: center; gap: 8px; }
@@ -137,13 +140,13 @@
   .cot-code { font-size: 10px; color: var(--gold-deep); font-weight: 900; letter-spacing: 0.06em; }
   details.cot-sub pre { margin: 0; padding: 8px 12px; border-top: 1px dashed #d5c3a1; font-family: "Microsoft YaHei UI", Consolas, monospace; font-size: 11.5px; line-height: 1.66; color: #4d453b; white-space: pre-wrap; background: #fffdf8; }
 
-  /* ── 模块 01 // 广角全景实况舆图 + 右上天象 + 画中画实景邮票 + 底部双联平铺实况坞（严格锁高 368px） ── */
+  /* ── 模块 01 // 广角全景实况舆图（高画幅 380px）+ 右上天象 + 画中画实景邮票 + 底部通栏实况条 ── */
   .pano-map-wrap {
-    padding: 12px 14px; background: var(--wm-pattern), #f1e9d7;
-    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px 12px; background: var(--wm-pattern), #f1e9d7;
+    display: flex; flex-direction: column; gap: 7px;
   }
   .pano-canvas {
-    position: relative; width: 100%; height: 284px; border-radius: 10px; overflow: hidden;
+    position: relative; width: 100%; height: 380px; border-radius: 10px; overflow: hidden;
     border: 2px solid var(--gold);
     box-shadow: inset 0 0 30px rgba(28, 22, 12, 0.36), 0 6px 18px rgba(58, 45, 26, 0.16);
     background: #233344;
@@ -192,7 +195,7 @@
   /* 右下角悬浮金框画中画实景邮票（点击互换全景地图/实景留影） */
   .pano-pip {
     position: absolute; right: 11px; bottom: 10px; z-index: 8; cursor: pointer;
-    width: 166px; height: 80px; border-radius: 8px; overflow: hidden;
+    width: 184px; height: 92px; border-radius: 8px; overflow: hidden;
     border: 2px solid var(--gold-hi); box-shadow: 0 6px 18px rgba(18, 22, 32, 0.56);
     background: #232c3d; transition: transform .18s ease, border-color .18s ease;
   }
@@ -200,11 +203,11 @@
   .pano-pip img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .28s ease; }
   .pano-pip:hover img { transform: scale(1.07); }
   .pano-pip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 32%, rgba(24, 30, 44, 0.90) 100%); }
-  .pano-pip-lbl { position: absolute; left: 7px; right: 7px; bottom: 5px; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-size: 9.4px; font-weight: 900; color: #fff6e2; }
+  .pano-pip-lbl { position: absolute; left: 7px; right: 7px; bottom: 5px; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-size: 9.6px; font-weight: 900; color: #fff6e2; }
   .pano-pip-lbl span:last-child { color: var(--gold-hi); font-size: 8.8px; }
 
   .pano-caption {
-    position: absolute; left: 11px; right: 188px; bottom: 10px; z-index: 6;
+    position: absolute; left: 11px; right: 206px; bottom: 10px; z-index: 6;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 5px 11px; border-radius: 8px;
     background: rgba(34, 40, 54, 0.88); backdrop-filter: blur(6px);
@@ -212,31 +215,40 @@
   }
   .pano-caption b { color: var(--gold-hi); }
 
-  /* 底部双联全宽平铺羊皮实况坞（284 + 8 + 76 = 368px 锁高 · 融合 A 版暗压纸纹） */
+  /* 底部通栏一体化羊皮实况条（消除左右割裂两块，顶栏内联区域徽标 + 底部通栏环境纪要） */
   .stele-dock {
-    display: grid; grid-template-columns: 1.62fr 1fr; gap: 10px;
-    height: 76px;
+    background: var(--wm-pattern), #fcf9f2;
+    border: 1px solid #d4c09a;
+    border-left: 3.5px solid var(--gold-deep);
+    border-radius: 9px;
+    padding: 8px 14px 9px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 10px rgba(64, 50, 26, 0.07);
+    display: flex; flex-direction: column; gap: 6px;
   }
-  .sd-pillar {
-    background: var(--wm-pattern), #fcf9f2; border: 1px solid #d4c09a; border-radius: 9px;
-    padding: 7px 12px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 3px 10px rgba(64, 50, 26, 0.08);
-    display: flex; flex-direction: column; justify-content: flex-start; gap: 5px;
-    min-width: 0; overflow: hidden;
+  .sd-bar-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 6px; border-bottom: 1px dashed rgba(188, 156, 100, 0.45);
   }
-  .sd-hd { display: flex; align-items: center; justify-content: space-between; font-size: 10.2px; font-weight: 900; color: var(--gold-deep); line-height: 1.15; }
-  .sd-hd small { font-size: 9.2px; color: var(--ink-muted); font-weight: 700; }
-  .sd-env { font-size: 11.4px; line-height: 1.5; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sd-bar-title {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 900; color: var(--slate-deep); letter-spacing: 0.03em;
+  }
+  .sd-bar-title i { font-style: normal; color: var(--gold-deep); font-size: 10px; }
+  .sd-bar-title small { font-size: 10px; font-weight: 700; color: var(--ink-muted); padding-left: 6px; border-left: 1px solid #d4c09a; }
+  .sd-bar-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sd-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 9px 2px 7px; border-radius: 999px;
+    background: #f2ead8; border: 1px solid #d2be96;
+    font-size: 10.4px; font-weight: 800; color: var(--slate-deep); white-space: nowrap;
+  }
+  .sd-chip img { width: 13px; height: 13px; object-fit: contain; filter: brightness(0.32) sepia(0.55) hue-rotate(8deg); flex: 0 0 13px; }
+  .sd-chip.safe {
+    background: rgba(52, 60, 76, 0.90); border-color: var(--gold); color: var(--gold-hi);
+    padding: 2px 9px;
+  }
+  .sd-env { font-size: 12px; line-height: 1.6; color: var(--ink); }
   .sd-env b { color: var(--slate-deep); }
-  .sd-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; flex: 1; align-items: center; }
-  .sd-stat-row {
-    display: flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 7px;
-    background: #f2ead8; border: 1px solid #d5c29c;
-    box-shadow: inset 0 1px 3px rgba(98, 78, 42, 0.12);
-    font-size: 10.8px; font-weight: 800; color: var(--slate-deep);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .sd-stat-row img { width: 16px; height: 16px; object-fit: contain; filter: brightness(0.32) sepia(0.55) hue-rotate(8deg); flex: 0 0 16px; }
 
   /* ── 独立模块 01.5 // 全 6 类原神实机任务追踪 HUD（魔神 / 传说 / 邀约 / 每日委托 / 世界 / 限时活动） ── */
   .gi-quest-hud {
@@ -861,10 +873,10 @@
   .preview-dock { padding: 7px 10px !important; }
   .gi-folio {
     margin: 8px 6px 28px !important;
-    padding: 14px 12px 18px !important;
-    gap: 12px !important;
+    padding: 11px 10px 14px !important;
+    gap: 6px !important;
   }
-  .folio-masthead { padding: 11px 13px !important; }
+  .folio-masthead { padding: 8px 11px !important; }
   .mh-ar { white-space: nowrap !important; flex-shrink: 0 !important; }
   .story-sheet { padding: 18px 16px 20px !important; }
   .gi-dlg-ava {
@@ -986,7 +998,7 @@
   }
   .gi-dlg-hd { font-size: 10.8px !important; }
   .gi-dlg-txt { font-size: 13px !important; line-height: 1.56 !important; }
-  .pano-canvas { height: 244px !important; }
+  .pano-canvas { height: 292px !important; }
   .pano-top-l {
     left: 7px !important;
     top: 7px !important;

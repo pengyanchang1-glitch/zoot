@@ -129,8 +129,8 @@
         {
           "id": "096f24b0-7e27-5dcc-895a-6cfd7abc5678",
           "scriptName": "GI30-004 顶栏书脊 »HEAD",
-          "findRegex": "/^»HEAD\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
-          "replaceString": "<header class=\"folio-masthead\"><div class=\"mh-left\"><img class=\"mh-crest\" src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/teyvat.png\" alt=\"提瓦特\" /><div class=\"mh-title\"><b>提瓦特冒险之证 · 暗压纸纹终极定稿</b><small>TEYVAT ADVENTURER'S HANDBOOK // ZOOT 3.0 REGEX UI</small></div><span class=\"mh-ar\">✦ $1</span></div><div class=\"mh-purse\"><span class=\"res-pill\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/mora.png\" alt=\"摩拉\" />$2</span><span class=\"res-pill\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/primogem.png\" alt=\"原石\" />$3</span><span class=\"res-pill\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/resin.png\" alt=\"树脂\" />$4</span></div></header>",
+          "findRegex": "/^»HEAD\\|([^|\\n]+)(?:\\|[^\\n\\r]*)?\\r?$/gm",
+          "replaceString": "<header class=\"folio-masthead\"><div class=\"mh-left\"><img class=\"mh-crest\" src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/teyvat.png\" alt=\"提瓦特\" /><div class=\"mh-title\"><b>提瓦特冒险之证</b><small>TEYVAT ADVENTURER'S HANDBOOK</small></div></div><span class=\"mh-tag\">✦ 七国游历手记 · 提瓦特大陆</span></header>",
           "trimStrings": [],
           "placement": [
             2
@@ -2289,7 +2289,7 @@
           "id": "c262f7d1-0d24-5050-b973-5154ed1747ee",
           "scriptName": "GI30-131 舆图底部实况坞与闭合 »MAP_DOCK",
           "findRegex": "/^»MAP_DOCK\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
-          "replaceString": "</div><div class=\"pano-caption\"><span><b>当前坐标锚定</b> — $1</span><span style=\"color:var(--gold-hi);font-weight:900\">精准校准舆图</span></div></div><div class=\"stele-dock\"><div class=\"sd-pillar\"><div class=\"sd-hd\"><span>▸ 环境风物与近邻动向</span><small>实时感知</small></div><div class=\"sd-env\">$2</div></div><div class=\"sd-pillar\"><div class=\"sd-hd\"><span>▸ 声望与地脉</span><small>区域状态</small></div><div class=\"sd-stat-grid\"><div class=\"sd-stat-row\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/reputation.png\" alt=\"\" /><span>$3</span></div><div class=\"sd-stat-row\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/guild.png\" alt=\"\" /><span>$4</span></div></div></div></div></div></details>",
+          "replaceString": "</div><div class=\"pano-caption\"><span><b>当前坐标锚定</b> — $1</span><span style=\"color:var(--gold-hi);font-weight:900\">精准校准舆图</span></div></div><div class=\"stele-dock\"><div class=\"sd-bar-head\"><span class=\"sd-bar-title\"><i>✦</i>环境风物与近邻动向 <small>$1</small></span><div class=\"sd-bar-chips\"><span class=\"sd-chip\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/reputation.png\" alt=\"\" /><span>$3</span></span><span class=\"sd-chip\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/guild.png\" alt=\"\" /><span>$4</span></span></div></div><div class=\"sd-env\">$2</div></div></div></details>",
           "trimStrings": [],
           "placement": [
             2
@@ -2425,7 +2425,7 @@
           "id": "fe0fea34-0fe5-59f8-b87f-e7efe05083af",
           "scriptName": "GI30-139 协会委托卡片 »BOARD_CARD",
           "findRegex": "/^»BOARD_CARD\\|(comm|bounty|gossip)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
-          "replaceString": "<details class=\"pin-note\" data-cat=\"$1\" open><summary><div class=\"pn-cover\"><img data-gi-scenery=\"$3\" src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/scenery/liyue/UI_Codex_Scenery_LYliyuegang.png\" alt=\"$4\" /><span class=\"pn-badge $1\">$2</span><span class=\"pn-reward\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/primogem.png\" alt=\"\" />$7</span></div><div class=\"pn-body\"><h4>$4</h4><p>$5</p><div class=\"pn-foot\"><span>$6</span><span>▾ 旅人留笔</span></div></div></summary><div class=\"pn-replies\">",
+          "replaceString": "<details class=\"pin-note\" data-cat=\"$1\" open><summary><div class=\"pn-cover\"><img data-gi-scenery=\"$3\" src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/scenery/liyue/UI_Codex_Scenery_LYliyuegang.png\" alt=\"$4\" /><span class=\"pn-badge $1\">$2</span><span class=\"pn-reward\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/mora.png\" alt=\"\" />$7</span></div><div class=\"pn-body\"><h4>$4</h4><p>$5</p><div class=\"pn-foot\"><span>$6</span><span>▾ 旅人留笔</span></div></div></summary><div class=\"pn-replies\">",
           "trimStrings": [],
           "placement": [
             2

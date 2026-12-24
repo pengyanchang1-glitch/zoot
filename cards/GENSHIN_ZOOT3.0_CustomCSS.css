@@ -438,6 +438,36 @@
   .pn-rep b { color: var(--slate-deep); }
 
 
+
+  /* ── 用户地标同席多角色横向头像排布（排在地标名前、整条含头像居中） & 远端同点聚合 ── */
+  .mp-tag {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 3px 10px 3px 6px;
+  }
+  .mp-tag.no-co { padding: 2px 10px; }
+  .mp-co-avas {
+    display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto;
+  }
+  .mp-co-avas img {
+    width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+    border: 1.5px solid var(--gold-hi); background: #262e3e; display: block;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  }
+  .map-pin-player { pointer-events: auto; }
+  .map-pin-cluster {
+    position: absolute; transform: translate(-50%, -50%);
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 9px 2px 4px; border-radius: 999px;
+    background: rgba(34, 41, 56, 0.92); border: 1px solid var(--gold);
+    color: #f6efe0; font-size: 9.6px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42); z-index: 5; pointer-events: auto;
+  }
+  .map-pin-cluster .mpc-row { display: inline-flex; align-items: center; gap: 3px; }
+  .map-pin-cluster .mpc-row img {
+    width: 22px; height: 22px; border-radius: 50%; object-fit: cover;
+    border: 1.5px solid var(--gold-hi); display: block;
+  }
+
   /* ── 地图多角色同地标防重叠引线 & 协会八国分部切换栏与风物图库 ── */
   .map-leader-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
   .guild-nation-bar {
@@ -773,18 +803,7 @@
     .gi-dlg.player .gi-dlg-box { padding-left: 18px; padding-right: 98px; }
   }
 
-/* ── SillyTavern Regex 精工 UI 适配层（风扇防重叠槽位 + 自适应容器） ── */
+/* ── SillyTavern Regex 精工 UI 适配层 ── */
 .gi-folio { font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Serif SC", sans-serif; font-size: 14.2px; line-height: 1.72; color: var(--ink); margin: 8px auto 18px; }
 .pano-canvas .map-img.regex-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .map-pin-npc.slot-0 { transform: translate(-50%, -50%); }
-.map-pin-npc.slot-1 { transform: translate(calc(-50% - 64px), calc(-50% - 34px)); }
-.map-pin-npc.slot-2 { transform: translate(calc(-50% + 66px), calc(-50% - 34px)); }
-.map-pin-npc.slot-3 { transform: translate(calc(-50% - 66px), calc(-50% + 36px)); }
-.map-pin-npc.slot-4 { transform: translate(calc(-50% + 68px), calc(-50% + 36px)); }
-.map-pin-npc.slot-1::after, .map-pin-npc.slot-2::after, .map-pin-npc.slot-3::after, .map-pin-npc.slot-4::after {
-  content: ""; position: absolute; width: 22px; height: 0; border-top: 1.5px dashed #ebd5a6; pointer-events: none;
-}
-.map-pin-npc.slot-1::after { right: -20px; bottom: -8px; transform: rotate(26deg); }
-.map-pin-npc.slot-2::after { left: -20px; bottom: -8px; transform: rotate(-26deg); }
-.map-pin-npc.slot-3::after { right: -20px; top: -8px; transform: rotate(-26deg); }
-.map-pin-npc.slot-4::after { left: -20px; top: -8px; transform: rotate(26deg); }

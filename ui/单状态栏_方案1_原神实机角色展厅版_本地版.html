@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>原神单状态栏 · 方案1：实机角色与高清命之座展厅版</title>
+<style>
+  :root {
+    --sky-top: #4e2018;
+    --sky-mid: #371917;
+    --sky-bot: #211316;
+    --nebula-a: rgba(182, 74, 34, 0.48);
+    --nebula-b: rgba(224, 112, 46, 0.28);
+    --accent: #ff6a38;
+    --accent-bright: #ffd5a8;
+    --ring-core-bg: rgba(92, 30, 18, 0.72);
+    --gold: #d3bc8e;
+    --gold-bright: #f2e2be;
+    --ivory: #ece5d8;
+    --slate: #3b4255;
+    --font-serif: "Noto Serif SC", "Source Han Serif SC", "STZhongsong", Georgia, serif;
+    --font-sans: "HYWenHei-85W", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--ivory);
+    background:
+      radial-gradient(circle at 20% 0%, rgba(211, 188, 142, 0.12), transparent 46%),
+      linear-gradient(180deg, #15161f 0%, #1b1d28 100%);
+    padding: 20px 16px 46px;
+  }
+
+  /* ── 顶部预览切换条 ── */
+  .preview-nav {
+    max-width: 1060px;
+    margin: 0 auto 14px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 14px; border-radius: 10px;
+    background: rgba(28, 31, 43, 0.90);
+    border: 1px solid rgba(211, 188, 142, 0.30);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  }
+  .pnav-l { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pnav-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--ivory); color: var(--slate);
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.04em;
+  }
+  .pnav-badge i {
+    width: 14px; height: 14px; border-radius: 50%; background: var(--slate); color: var(--gold-bright);
+    display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 9px;
+  }
+  .pnav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .char-tab {
+    border: 1px solid rgba(211, 188, 142, 0.32);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(236, 229, 216, 0.84);
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all .18s ease;
+  }
+  .char-tab:hover { border-color: var(--gold); color: #fff; }
+  .char-tab.active {
+    background: var(--ivory); color: var(--slate);
+    border-color: var(--gold-bright); font-weight: 900;
+    box-shadow: 0 3px 12px rgba(211, 188, 142, 0.25);
+  }
+  .char-tab img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(211, 188, 142, 0.5); }
+  .pnav-switch {
+    text-decoration: none; font-size: 11.6px; font-weight: 800;
+    color: var(--gold-bright); padding: 5px 12px; border-radius: 999px;
+    border: 1px solid rgba(211, 188, 142, 0.38); background: rgba(211, 188, 142, 0.08);
+    transition: all .16s ease;
+  }
+  .pnav-switch:hover { background: rgba(211, 188, 142, 0.2); }
+
+  /* ═══════════════════════════════════════════════════════════
+     通体一体 · 原神实机元素星云角色展厅主卡
+     ═══════════════════════════════════════════════════════════ */
+  .gi-char-screen {
+    position: relative;
+    max-width: 1060px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 56% 42% at 64% 36%, var(--nebula-b), transparent 68%),
+      radial-gradient(ellipse 78% 58% at 58% 28%, var(--nebula-a), transparent 72%),
+      radial-gradient(ellipse 46% 38% at 86% 58%, var(--nebula-a), transparent 70%),
+      linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-bot) 100%);
+    border: 1.5px solid rgba(211, 188, 142, 0.44);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.54), inset 0 0 0 1px rgba(255, 246, 224, 0.08);
+    transition: background .35s ease;
+  }
+  .gi-starfield-canvas {
+    position: absolute; inset: 0; width: 100%; height: 640px;
+    pointer-events: none; z-index: 1; opacity: 0.92;
+  }
+  .gi-nc-wash {
+    position: absolute; inset: 0 0 auto 0; height: 220px;
+    background-size: cover; background-position: center 35%;
+    opacity: 0.14; pointer-events: none; z-index: 0;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+  }
+
+  .gi-inner-frame {
+    position: relative; z-index: 2;
+    margin: 8px;
+    border-radius: 11px;
+    border: 1px solid rgba(211, 188, 142, 0.24);
+    overflow: hidden;
+  }
+  .gi-corner-star {
+    position: absolute; width: 14px; height: 14px; color: var(--gold); opacity: 0.72; pointer-events: none; z-index: 6;
+  }
+  .gi-corner-star.tl { top: 4px; left: 4px; }
+  .gi-corner-star.tr { top: 4px; right: 4px; }
+  .gi-corner-star.bl { bottom: 4px; left: 4px; }
+  .gi-corner-star.br { bottom: 4px; right: 4px; }
+
+  /* ── 顶部：原神实机角色页顶栏 ── */
+  .gi-topbar {
+    position: relative; z-index: 8;
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: linear-gradient(180deg, rgba(14, 15, 22, 0.56), rgba(14, 15, 22, 0.14));
+    border-bottom: 1px solid rgba(211, 188, 142, 0.20);
+  }
+  .gi-crumb { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .gi-elem-orb {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.20), rgba(18, 20, 28, 0.72));
+    border: 1.5px solid rgba(211, 188, 142, 0.58);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 14px var(--nebula-a);
+  }
+  .gi-elem-orb img { width: 21px; height: 21px; object-fit: contain; filter: drop-shadow(0 0 4px var(--accent)); }
+  .gi-crumb-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gi-crumb-path {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; color: #fff8eb; font-weight: 800; letter-spacing: 0.04em;
+  }
+  .gi-crumb-path .sep { color: var(--gold); opacity: 0.65; }
+  .gi-crumb-sub { font-size: 11px; color: rgba(236, 229, 216, 0.70); }
+
+  .gi-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .gi-ivory-btn {
+    appearance: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 13px 4px 5px; border-radius: 999px;
+    background: linear-gradient(180deg, #f3ede0 0%, #e4dac5 100%);
+    color: var(--slate); font-size: 11.8px; font-weight: 800; font-family: inherit;
+    border: 1.5px solid #cbb78e;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .gi-ivory-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(0, 0, 0, 0.38); background: #faf5e9; }
+  .gi-ivory-btn .coin {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #353b4a; border: 1px solid #c9b07c; color: var(--gold-bright);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0;
+  }
+  .gi-ivory-btn.is-active {
+    background: linear-gradient(180deg, #f6e6be 0%, #dfc07b 100%);
+    border-color: #fff0c7; color: #2b2318;
+  }
+  .gi-ivory-btn.is-active .coin { background: #2b2318; color: #ffe7a6; border-color: #ffe7a6; }
+
+  /* ═══════════════════════════════════════════════════════════
+     主舞台：左属性列 + 右（居中舒展立绘 × 2048px 高清命座星图 × 最右极简 6 星点列）
+     ═══════════════════════════════════════════════════════════ */
+  .gi-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 364px minmax(0, 1fr);
+    min-height: 500px;
+    overflow: hidden;
+  }
+
+  /* 左侧：原神实机半透属性栏 */
+  .gi-attr-col {
+    position: relative; z-index: 5;
+    padding: 18px 16px 18px 20px;
+    display: flex; flex-direction: column; justify-content: center; gap: 13px;
+    background: linear-gradient(90deg, rgba(14, 15, 22, 0.62) 0%, rgba(14, 15, 22, 0.32) 86%, transparent 100%);
+  }
+  .gi-id-head { display: flex; align-items: center; gap: 12px; }
+  .gi-ava-wrap { position: relative; width: 62px; height: 62px; flex-shrink: 0; }
+  .gi-ava-ring {
+    width: 62px; height: 62px; border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--gold);
+    background: radial-gradient(circle, rgba(255,255,255,0.16), rgba(18, 20, 30, 0.82));
+    box-shadow: 0 0 18px var(--nebula-a), inset 0 0 0 2px rgba(255,255,255,0.12);
+  }
+  .gi-ava-ring img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .gi-id-main { flex: 1; min-width: 0; }
+  .gi-name-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .gi-name {
+    font-family: var(--font-serif); font-size: 26px; font-weight: 900; line-height: 1.08;
+    color: #fffbf2; letter-spacing: 0.04em; text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+  .gi-epithet { font-size: 12.4px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.06em; }
+  .gi-stars-row { margin-top: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .gi-stars { color: #ffcc57; font-size: 12.5px; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255, 204, 87, 0.55); }
+  .gi-con-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 9px 2px 5px; border-radius: 999px;
+    background: rgba(211, 188, 142, 0.15); border: 1px solid rgba(211, 188, 142, 0.38);
+    font-size: 10.8px; font-weight: 800; color: var(--gold-bright);
+  }
+  .gi-con-pill img { width: 15px; height: 15px; object-fit: contain; filter: drop-shadow(0 0 3px var(--accent)); }
+
+  .gi-zebra {
+    border-top: 1px solid rgba(211, 188, 142, 0.24);
+    border-bottom: 1px solid rgba(211, 188, 142, 0.24);
+  }
+  .gi-zrow {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 6px 10px; font-size: 11.8px;
+  }
+  .gi-zrow:nth-child(odd) { background: rgba(14, 15, 22, 0.38); }
+  .gi-zrow:nth-child(even) { background: rgba(255, 250, 238, 0.04); }
+  .gi-zrow .k { color: rgba(211, 188, 142, 0.90); font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+  .gi-zrow .k::before { content: "✦"; font-size: 9px; color: var(--accent-bright); }
+  .gi-zrow .v { color: #f6f0e4; font-weight: 700; text-align: right; }
+
+  .gi-equip-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gi-eq-item {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6.5px 8px; border-radius: 8px;
+    background: rgba(16, 18, 26, 0.48);
+    border: 1px solid rgba(211, 188, 142, 0.24);
+  }
+  .gi-rarity-tile {
+    position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 6px; overflow: hidden;
+    background: linear-gradient(155deg, #8e5624 0%, #c68436 52%, #e6b35a 100%);
+    border: 1px solid rgba(242, 226, 190, 0.58);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.34);
+  }
+  .gi-rarity-tile::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+    background: var(--ivory); border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: 0.88;
+  }
+  .gi-rarity-tile img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+  .gi-eq-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .gi-eq-lbl { font-size: 9.6px; color: var(--gold); font-weight: 800; letter-spacing: 0.04em; }
+  .gi-eq-name { font-size: 10.6px; font-weight: 800; color: #fff8ea; line-height: 1.28; word-break: keep-all; }
+
+  .gi-meter-block { display: flex; flex-direction: column; gap: 5px; }
+  .gi-meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+  .gi-meter-title { font-size: 10.8px; font-weight: 800; color: var(--gold-bright); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .gi-meter-title img { width: 14px; height: 14px; object-fit: contain; }
+  .gi-meter-val { font-size: 10.4px; font-weight: 900; color: var(--accent-bright); white-space: nowrap; }
+  .gi-bar-track {
+    position: relative; height: 7px; border-radius: 999px;
+    background: rgba(10, 12, 18, 0.70);
+    border: 1px solid rgba(211, 188, 142, 0.28);
+    overflow: hidden;
+  }
+  .gi-bar-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--accent) 68%, var(--accent-bright) 100%);
+    box-shadow: 0 0 10px var(--nebula-a); transition: width .3s ease;
+  }
+  .gi-bar-fill.bond {
+    background: linear-gradient(90deg, #d78fa2 0%, #f1b7b7 60%, #ffe6cc 100%);
+    box-shadow: 0 0 10px rgba(241, 183, 183, 0.40);
+  }
+  .gi-ticks { display: flex; justify-content: space-between; font-size: 9.6px; color: rgba(236, 229, 216, 0.56); }
+  .gi-ticks .on { color: var(--gold-bright); font-weight: 800; }
+
+  /* ═══════════════════════════════════════════════════════════
+     右侧英雄与 2048px 命座星图舞台（居中舒展无遮挡 + 最右极简 6 星点列）
+     ═══════════════════════════════════════════════════════════ */
+  .gi-hero-stage {
+    position: relative;
+    min-height: 500px;
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* 2048px 命座星图 + 6 颗点亮星辰与金线叠加容器（舞台正中舒展） */
+  .gi-const-canvas {
+    position: absolute;
+    left: 44%; top: 50%;
+    width: 452px; height: 452px;
+    transform: translate(-50%, -50%);
+    pointer-events: none; z-index: 2;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .35s ease;
+  }
+  .gi-const-rot { position: relative; width: 100%; height: 100%; transition: transform .4s ease; }
+  .gi-const-lineart {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; opacity: 0.72; transition: opacity .35s ease;
+  }
+  .gi-const-graph {
+    position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  }
+
+  /* 命座星图纯享视角 */
+  .gi-char-screen.con-focus .gi-const-canvas { transform: translate(-50%, -50%) scale(1.06); }
+  .gi-char-screen.con-focus .gi-const-lineart { opacity: 0.96; }
+  .gi-char-screen.con-focus .gi-splash-img {
+    opacity: 0.08; filter: blur(1.5px) saturate(0.6); pointer-events: none;
+  }
+
+  /* 全画幅立绘（宽松居中展示） */
+  .gi-splash-wrap {
+    position: relative; z-index: 3;
+    width: 100%; height: 100%;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 8px 82px 0 6px;
+    pointer-events: none;
+  }
+  .gi-splash-img {
+    pointer-events: auto;
+    max-width: 100%; max-height: 488px; width: auto; height: auto;
+    object-fit: contain; object-position: bottom center;
+    cursor: zoom-in;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.52));
+    mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+    transition: opacity .35s ease, filter .35s ease, transform .25s ease;
+  }
+  .gi-splash-img:hover { transform: scale(1.015); }
+
+  /* ── 最右侧靠边：纤细弧线 + 6 枚角色专属命座图标（纯静态展示，无点击特效） ── */
+  .gi-con-arc {
+    position: absolute; right: 16px; top: 22px; bottom: 22px; z-index: 5;
+    width: 72px;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  }
+  .gi-con-arc-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  }
+  .gi-cnode {
+    position: relative; z-index: 2;
+    width: 48px; height: 48px; border-radius: 50%;
+    padding: 0; cursor: pointer; outline: none;
+    border: 1.4px solid rgba(211, 188, 142, 0.36);
+    background: radial-gradient(circle at 35% 30%, rgba(44, 48, 64, 0.90), rgba(18, 20, 28, 0.92));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36);
+    user-select: none;
+  }
+  .gi-cnode:hover { border-color: var(--gold-bright); }
+  .gi-cnode:hover img { opacity: 0.88; }
+  .gi-cnode.n1 { transform: translateX(6px); }
+  .gi-cnode.n2 { transform: translateX(-4px); }
+  .gi-cnode.n3 { transform: translateX(-10px); }
+  .gi-cnode.n4 { transform: translateX(-10px); }
+  .gi-cnode.n5 { transform: translateX(-4px); }
+  .gi-cnode.n6 { transform: translateX(6px); }
+  .gi-cnode::before {
+    content: ""; position: absolute; inset: 3px; border-radius: 50%;
+    border: 1px dashed rgba(211, 188, 142, 0.28); pointer-events: none;
+  }
+  .gi-cnode img {
+    width: 28px; height: 28px; object-fit: contain;
+    opacity: 0.45;
+  }
+  .gi-cnode .clv {
+    position: absolute; left: -9px; bottom: -2px;
+    font-size: 9px; font-weight: 900; padding: 1px 4.5px; border-radius: 4px;
+    background: #1b1f2c; color: rgba(211, 188, 142, 0.72); border: 1px solid rgba(211, 188, 142, 0.34);
+  }
+  .gi-cnode.lit {
+    border-color: var(--accent-bright);
+    background: radial-gradient(circle at 35% 30%, var(--accent), var(--ring-core-bg));
+    box-shadow: 0 0 18px var(--nebula-a), 0 0 10px var(--accent), inset 0 0 10px rgba(255, 245, 224, 0.35);
+  }
+  .gi-cnode.lit::before { border-color: rgba(255, 245, 224, 0.48); }
+  .gi-cnode.lit img { opacity: 1; filter: brightness(1.12) drop-shadow(0 0 4px #fff4d8); }
+  .gi-cnode.lit .clv { background: var(--ivory); color: var(--slate); border-color: var(--gold-bright); }
+
+  /* SVG 命星呼吸与金线点亮联动（仅作用于命座星图，图标本身无任何动效） */
+  .star-lit-group { animation: giStarTwinkle 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .star-lit-group.d2 { animation-delay: -1.1s; }
+  .star-lit-group.d3 { animation-delay: -2.2s; }
+  .beam-newly-lit {
+    stroke-dasharray: 700;
+    stroke-dashoffset: 700;
+    animation: giBeamDraw .50s cubic-bezier(.2,.85,.3,1) forwards;
+  }
+  .shock-ring {
+    transform-box: fill-box; transform-origin: center;
+    animation: giShockWave .72s cubic-bezier(.12,.82,.28,1) forwards;
+  }
+  @keyframes giStarTwinkle {
+    0%, 100% { transform: scale(0.95); opacity: 0.92; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+  @keyframes giBeamDraw { to { stroke-dashoffset: 0; } }
+  @keyframes giShockWave {
+    0% { transform: scale(0.18); opacity: 0.95; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  /* ── 原神四角星细线装饰分隔符 ── */
+  .gi-star-div { display: flex; align-items: center; gap: 12px; padding: 0 22px; margin: 2px 0; }
+  .gi-star-div::before, .gi-star-div::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(211, 188, 142, 0.45), transparent);
+  }
+  .gi-star-div span {
+    font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.16em;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  /* ── 中段：当下见闻 ── */
+  .gi-live-band {
+    padding: 14px 22px 16px;
+    display: grid; grid-template-columns: 1.16fr 1fr; gap: 22px;
+    background: linear-gradient(180deg, rgba(14, 15, 22, 0.30), rgba(14, 15, 22, 0.46));
+  }
+  .gi-live-col { display: flex; flex-direction: column; gap: 11px; }
+  .gi-note-item { display: flex; flex-direction: column; gap: 4px; }
+  .gi-note-lbl {
+    font-size: 11.5px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .gi-note-lbl::before { content: "✦"; font-size: 10px; color: var(--accent-bright); }
+  .gi-note-txt { font-size: 13px; line-height: 1.72; color: rgba(244, 238, 226, 0.92); }
+  .gi-live-mood {
+    position: relative;
+    padding: 12px 16px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(14, 16, 24, 0.52));
+    border: 1px solid rgba(211, 188, 142, 0.26);
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  }
+  .gi-live-mood::before {
+    content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2.5px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent-bright), var(--gold));
+  }
+
+  /* ── 底部 3 条：原神实机「资料 · 角色故事」折叠卷 ── */
+  .gi-profile-wrap {
+    padding: 12px 22px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    background: rgba(12, 14, 20, 0.48);
+  }
+  details.gi-story {
+    border-radius: 10px;
+    border: 1px solid rgba(211, 188, 142, 0.26);
+    background: rgba(24, 26, 36, 0.66);
+    overflow: hidden;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  details.gi-story:hover { border-color: rgba(211, 188, 142, 0.52); background: rgba(32, 34, 46, 0.76); }
+  details.gi-story[open] { border-color: rgba(226, 202, 152, 0.56); background: rgba(22, 24, 34, 0.86); }
+  details.gi-story.bond-story {
+    border-color: rgba(224, 154, 168, 0.34);
+    background: linear-gradient(90deg, rgba(58, 32, 42, 0.52), rgba(24, 26, 36, 0.66) 68%);
+  }
+  details.gi-story.bond-story[open] { border-color: rgba(238, 174, 186, 0.58); }
+  details.gi-story > summary {
+    list-style: none; cursor: pointer; user-select: none;
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  details.gi-story > summary::-webkit-details-marker { display: none; }
+  details.gi-story[open] > summary {
+    border-bottom: 1px solid rgba(211, 188, 142, 0.22);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 64%);
+  }
+  details.gi-story.bond-story[open] > summary {
+    border-bottom-color: rgba(224, 154, 168, 0.26);
+    background: linear-gradient(90deg, rgba(224, 142, 160, 0.16), transparent 64%);
+  }
+  .gs-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .gs-ico {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(14, 16, 24, 0.74);
+    border: 1px solid rgba(211, 188, 142, 0.44);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gs-ico img { width: 16px; height: 16px; object-fit: contain; opacity: 0.92; }
+  details.gi-story.bond-story .gs-ico { border-color: rgba(238, 170, 184, 0.56); background: rgba(74, 34, 48, 0.74); }
+  .gs-title { font-family: var(--font-serif); font-size: 13.6px; font-weight: 800; color: #f6efe0; letter-spacing: 0.04em; }
+  details.gi-story.bond-story .gs-title { color: #fce4ea; }
+  .gs-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .gs-meta { font-size: 11px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
+  .gs-bond-seal {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 9px; border-radius: 999px;
+    font-size: 10.6px; font-weight: 800; color: #ffd9e2;
+    background: rgba(218, 126, 148, 0.18); border: 1px solid rgba(236, 162, 180, 0.44);
+  }
+  .gs-bond-seal img { width: 12px; height: 11px; object-fit: contain; }
+  .gs-diamond {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 1.2px solid rgba(211, 188, 142, 0.52);
+    background: rgba(14, 16, 24, 0.55);
+    transform: rotate(45deg);
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: all .2s ease;
+  }
+  .gs-diamond::after {
+    content: ""; width: 6px; height: 6px;
+    border-right: 1.6px solid var(--gold-bright); border-bottom: 1.6px solid var(--gold-bright);
+    transform: translate(-1px, -1px); transition: transform .2s ease, border-color .2s ease;
+  }
+  details.gi-story[open] > summary .gs-diamond {
+    background: var(--ivory); border-color: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(242, 226, 190, 0.4);
+  }
+  details.gi-story[open] > summary .gs-diamond::after { border-color: var(--slate); transform: rotate(180deg) translate(-1px, -1px); }
+  details.gi-story.bond-story[open] > summary .gs-diamond { background: #f5cbd5; border-color: #ffe3ea; }
+
+  .gs-body { padding: 6px 18px 14px; display: flex; flex-direction: column; }
+  .gs-row {
+    padding: 9px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .gs-row:last-child { border-bottom: none; padding-bottom: 2px; }
+  .gs-row b {
+    font-size: 11.6px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .gs-row b::before { content: "✦"; font-size: 9px; color: var(--accent-bright); }
+  details.gi-story.bond-story .gs-row b { color: #f6b8c6; }
+  details.gi-story.bond-story .gs-row b::before { color: #f49eb3; }
+  .gs-row span { font-size: 12.9px; line-height: 1.72; color: rgba(244, 238, 226, 0.90); }
+
+  /* 全屏大图鉴赏 */
+  .gi-lightbox {
+    position: fixed; inset: 0; z-index: 999; display: none;
+    align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+    background: rgba(10, 12, 18, 0.92); backdrop-filter: blur(10px); padding: 20px;
+  }
+  .gi-lightbox.open { display: flex; }
+  .gi-lightbox img { max-width: 92vw; max-height: 82vh; object-fit: contain; filter: drop-shadow(0 18px 44px rgba(0,0,0,0.7)); }
+  .gi-lb-bar { display: flex; align-items: center; gap: 12px; color: var(--gold-bright); font-size: 13px; font-weight: 800; }
+
+  @media (max-width: 860px) {
+    .gi-stage { grid-template-columns: 1fr; }
+    .gi-attr-col { order: 2; padding: 14px 16px; background: rgba(14, 15, 22, 0.40); }
+    .gi-hero-stage { order: 1; min-height: 390px; }
+    .gi-const-canvas { left: 45%; width: 350px; height: 350px; }
+    .gi-splash-wrap { padding-right: 78px; }
+    .gi-splash-img { max-height: 375px; }
+    .gi-live-band { grid-template-columns: 1fr; gap: 14px; padding: 12px 16px 14px; }
+    .gi-profile-wrap { padding: 10px 16px 16px; }
+  }
+  @media (max-width: 520px) {
+    body { padding: 10px 8px 28px; }
+    .gi-inner-frame { margin: 5px; }
+    .gi-topbar { padding: 10px 12px; }
+    .gi-hero-stage {
+      min-height: auto; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 8px 10px 12px;
+    }
+    .gi-const-canvas { left: 50%; top: 152px; width: 274px; height: 274px; }
+    .gi-splash-wrap { padding: 0; height: 282px; justify-content: center; }
+    .gi-splash-img { max-height: 276px; }
+    .gi-con-arc {
+      position: static; width: 100%; height: auto;
+      flex-direction: row; justify-content: space-between;
+      padding: 10px 8px 6px;
+    }
+    .gi-con-arc-svg { display: none; }
+    .gi-cnode { width: 42px; height: 42px; transform: none !important; }
+    .gi-cnode img { width: 24px; height: 24px; }
+    .gi-cnode .clv { left: 50%; transform: translateX(-50%); bottom: -7px; font-size: 8.5px; padding: 0 4px; }
+    .gi-meter-head { flex-wrap: wrap; row-gap: 2px; }
+    .gi-equip-pair { grid-template-columns: 1fr; }
+    .gs-meta { display: none; }
+    .gi-profile-wrap { padding: 8px 10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-nav">
+  <div class="pnav-l">
+    <span class="pnav-badge"><i>✦</i>方案 1 · 原神实机角色与命之座展厅版</span>
+    <div class="pnav-tabs" id="charTabs"></div>
+  </div>
+  <a class="pnav-switch" href="./单状态栏_方案2_提瓦特星盘典藏手札版.html">⇄ 切换方案 2（白金图鉴手札版）</a>
+</div>
+
+<section class="gi-char-screen" id="cardRoot">
+  <div class="gi-nc-wash" id="ncWash"></div>
+  <canvas class="gi-starfield-canvas" id="starCanvas"></canvas>
+
+  <div class="gi-inner-frame">
+    <svg class="gi-corner-star tl" viewBox="0 0 16 16"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill="currentColor"/></svg>
+    <svg class="gi-corner-star tr" viewBox="0 0 16 16"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill="currentColor"/></svg>
+    <svg class="gi-corner-star bl" viewBox="0 0 16 16"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill="currentColor"/></svg>
+    <svg class="gi-corner-star br" viewBox="0 0 16 16"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill="currentColor"/></svg>
+
+    <header class="gi-topbar">
+      <div class="gi-crumb">
+        <div class="gi-elem-orb"><img id="topElem" alt="元素" /></div>
+        <div class="gi-crumb-txt">
+          <div class="gi-crumb-path" id="topPath"></div>
+          <div class="gi-crumb-sub" id="topSub"></div>
+        </div>
+      </div>
+      <div class="gi-top-actions">
+        <button type="button" class="gi-ivory-btn" id="btnSkin" onclick="cycleSkin()">
+          <span class="coin">衣</span><span id="btnSkinTxt">常服</span>
+        </button>
+        <button type="button" class="gi-ivory-btn" id="btnConFocus" onclick="toggleConFocus()">
+          <span class="coin">✦</span><span id="btnConTxt">命座星图</span>
+        </button>
+        <button type="button" class="gi-ivory-btn" onclick="openZoom()">
+          <span class="coin">镜</span><span>立绘鉴赏</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="gi-stage">
+      <aside class="gi-attr-col">
+        <div class="gi-id-head">
+          <div class="gi-ava-wrap"><div class="gi-ava-ring"><img id="cAva" alt="头像" /></div></div>
+          <div class="gi-id-main">
+            <div class="gi-name-row">
+              <h1 class="gi-name" id="cName"></h1>
+              <span class="gi-epithet" id="cEpithet"></span>
+            </div>
+            <div class="gi-stars-row">
+              <span class="gi-stars" id="cStars">★★★★★</span>
+              <span class="gi-con-pill"><img id="cChapIco" alt="命座徽记" /><span id="cConTag"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gi-zebra">
+          <div class="gi-zrow"><span class="k">所属与身份</span><span class="v" id="cTitle"></span></div>
+          <div class="gi-zrow"><span class="k">命之座</span><span class="v" id="cConName"></span></div>
+          <div class="gi-zrow"><span class="k">血脉与神之眼</span><span class="v" id="cRace"></span></div>
+        </div>
+
+        <div class="gi-equip-pair">
+          <div class="gi-eq-item">
+            <div class="gi-rarity-tile"><img id="cWpIco" alt="武器" /></div>
+            <div class="gi-eq-txt"><span class="gi-eq-lbl">佩带武器</span><span class="gi-eq-name" id="cWpName"></span></div>
+          </div>
+          <div class="gi-eq-item">
+            <div class="gi-rarity-tile"><img id="cArtIco" alt="圣遗物" /></div>
+            <div class="gi-eq-txt"><span class="gi-eq-lbl">圣遗物套装</span><span class="gi-eq-name" id="cArtName"></span></div>
+          </div>
+        </div>
+
+        <div class="gi-meter-block">
+          <div class="gi-meter-head">
+            <span class="gi-meter-title">✦ 提瓦特战力标尺 · <span id="cPowLv"></span>/12</span>
+            <span class="gi-meter-val" id="cPowRank"></span>
+          </div>
+          <div class="gi-bar-track"><div class="gi-bar-fill" id="cPowBar"></div></div>
+          <div class="gi-ticks" id="cPowTicks"></div>
+        </div>
+
+        <div class="gi-meter-block">
+          <div class="gi-meter-head">
+            <span class="gi-meter-title"><img src="../assets/ui/icon_fetter.png" alt="好感" />好感等级 · <span id="cBondLv"></span></span>
+            <span class="gi-meter-val" id="cBondVal"></span>
+          </div>
+          <div class="gi-bar-track"><div class="gi-bar-fill bond" id="cBondBar"></div></div>
+          <div class="gi-ticks" id="cBondTicks"></div>
+        </div>
+      </aside>
+
+      <!-- 右侧：2048px 实机发光命座星图 + 全画幅居中立绘 + 最右靠边弧线 6 命座图标 -->
+      <div class="gi-hero-stage">
+        <div class="gi-const-canvas">
+          <div class="gi-const-rot" id="cConRot">
+            <img class="gi-const-lineart" id="cConArt" alt="角色命之座纹样" />
+            <svg class="gi-const-graph" id="cConGraph" viewBox="0 0 1000 1000"></svg>
+          </div>
+        </div>
+
+        <div class="gi-splash-wrap">
+          <img class="gi-splash-img" id="cSplash" alt="角色立绘" onclick="openZoom()" />
+        </div>
+
+        <div class="gi-con-arc" id="cConArc" aria-label="命之座点亮状态"></div>
+      </div>
+    </div>
+
+    <div class="gi-star-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
+
+    <div class="gi-live-band">
+      <div class="gi-live-col">
+        <div class="gi-note-item">
+          <span class="gi-note-lbl">外貌特征</span>
+          <p class="gi-note-txt" id="cLook"></p>
+        </div>
+        <div class="gi-note-item">
+          <span class="gi-note-lbl">当前着装 · <span id="cOutfitTag"></span></span>
+          <p class="gi-note-txt" id="cOutfit"></p>
+        </div>
+      </div>
+      <div class="gi-live-mood">
+        <span class="gi-note-lbl">当下心绪与姿态</span>
+        <p class="gi-note-txt" id="cMood"></p>
+      </div>
+    </div>
+
+    <div class="gi-profile-wrap">
+      <details class="gi-story">
+        <summary>
+          <span class="gs-left">
+            <span class="gs-ico"><img src="../assets/ui/icon_story.png" alt="角色故事" /></span>
+            <span class="gs-title">角色详录 · 武装、性格与核心细目</span>
+          </span>
+          <span class="gs-right">
+            <span class="gs-meta" id="sec1Cnt"></span>
+            <span class="gs-diamond" aria-hidden="true"></span>
+          </span>
+        </summary>
+        <div class="gs-body" id="sec1Body"></div>
+      </details>
+
+      <details class="gi-story">
+        <summary>
+          <span class="gs-left">
+            <span class="gs-ico"><img src="../assets/ui/icon_bag.png" alt="行囊手记" /></span>
+            <span class="gs-title">行囊手记 · 喜好、秘密与随身备忘</span>
+          </span>
+          <span class="gs-right">
+            <span class="gs-meta" id="sec2Cnt"></span>
+            <span class="gs-diamond" aria-hidden="true"></span>
+          </span>
+        </summary>
+        <div class="gs-body" id="sec2Body"></div>
+      </details>
+
+      <details class="gi-story bond-story">
+        <summary>
+          <span class="gs-left">
+            <span class="gs-ico"><img src="../assets/ui/icon_fetter.png" alt="尘世心语" /></span>
+            <span class="gs-title">尘世心语 · 私密状态与细节档案</span>
+          </span>
+          <span class="gs-right">
+            <span class="gs-bond-seal"><img src="../assets/ui/icon_fetter.png" alt="好感" /><span id="sec3Seal"></span></span>
+            <span class="gs-diamond" aria-hidden="true"></span>
+          </span>
+        </summary>
+        <div class="gs-body" id="sec3Body"></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="gi-lightbox" id="lightbox" onclick="closeZoom()">
+  <img id="lbImg" alt="立绘鉴赏" />
+  <div class="gi-lb-bar">
+    <span id="lbCaption"></span>
+    <button type="button" class="gi-ivory-btn" onclick="closeZoom()"><span class="coin">×</span><span>关闭鉴赏</span></button>
+  </div>
+</div>
+
+<script>
+
+const CHARS = {
+  hutao: {
+    key: 'hutao',
+    name: '胡桃', en: 'Hu Tao', epithet: '雪霁梅香',
+    title: '往生堂第七十七代堂主', nationZh: '璃月', factionZh: '往生堂',
+    rarity: 5, elem: 'pyro', elemZh: '火', weaponType: '长柄武器',
+    elemIco: '../assets/elements/pyro_color.png',
+    namecard: '../assets/namecards/nc_hutao.jpg',
+    chapIco: '../assets/constellations/emblems/Hutao.png',
+    con2K: '../assets/constellations/maps/Hutao.png',
+    conRot: 7,
+    conName: '引蝶座', conLat: 'Papilio Charontis', conLv: 1,
+    race: '人类（往生堂传人）',
+    powerLv: 5, powerRank: '秘传神之眼精锐 · 4–5档',
+    weapon: '护摩之杖（精炼1）', weaponIco: '../assets/weapons/wp_homa.png',
+    artifact: '炽烈的炎之魔女 4 件套', artifactIco: '../assets/weapons/art_crimson.png',
+    bondLv: 8, bondPct: 82, bondTitle: '挚友知音',
+    look: '深棕及腰双马尾配齐刘海，绯红眸中映着独一无二的梅花状瞳孔，肤白纤巧、神采灵动。',
+    mood: '兴致勃勃、眉眼弯弯，托着腮边晃脚尖边琢磨打油诗；豪爽请客吃水煮黑背鲈，顺便准备向钟离讨一段古岩掌故抵夜泊石账单。',
+    skins: [
+      { key: 'default', label: '常服 · 梅霁春行', tag: '梅霁春行', ava: '../assets/avatars/hutao.png', art: '../assets/gacha/hutao_default.png',
+        outfit: '深褐鎏金长襟唐装外套配暗红内衬、缀梅乾坤泰卦帽、红色盘扣短裤与白色长袜黑布鞋。',
+        privCoat: '深褐金绣立领唐装严整扣拢，盘扣精致端正。' },
+      { key: 'winter', label: '衣装 · 宿雪桃红', tag: '宿雪桃红', ava: '../assets/avatars/hutao_winter.png', art: '../assets/gacha/hutao_winter.png',
+        outfit: '「宿雪桃红」海灯节礼装：桃红鎏金织锦短袄配纯白毛绒领襟、金纹百褶短裙与红绳玛瑙发饰，喜庆灵动。',
+        privCoat: '桃红毛领短袄贴身保暖，领口盘扣与腰间金流苏一丝不苟。' }
+    ],
+    // 1:1 对应实机录屏（00:06 ~ 00:17.5）6颗命星在 1000x1000 纹理空间的精确坐标与连线拓扑
+    conNodes: [
+      { lv: 1, name: '赤团开时斜飞去',   ico: '../assets/constellations/icons/Hutao_1.png', x: 402, y: 185 },
+      { lv: 2, name: '最不安神晴又复雨', ico: '../assets/constellations/icons/Hutao_2.png', x: 852, y: 172 },
+      { lv: 3, name: '逗留采血色',       ico: '../assets/constellations/icons/Hutao_3.png', x: 332, y: 654 },
+      { lv: 4, name: '伴君眠花房',       ico: '../assets/constellations/icons/Hutao_4.png', x: 718, y: 722 },
+      { lv: 5, name: '无可奈何燃花作香', ico: '../assets/constellations/icons/Hutao_5.png', x: 552, y: 922 },
+      { lv: 6, name: '幽蝶能留一缕芳',   ico: '../assets/constellations/icons/Hutao_6.png', x: 764, y: 858 }
+    ],
+    conEdges: [[1,3], [2,3], [3,4], [3,5], [4,5], [5,6]],
+    sec1: [
+      ['武装与元素力', '赤红「护摩之杖」｜ 火元素神之眼，精擅往生秘传「蝶引来生」枪法与「安神秘法」彼岸蝶舞烈焰。'],
+      ['性格特点', '古灵精怪、妙语连珠、不拘世俗礼法；看似爱编顺口溜吓人，实则极其通透温柔，对生死仪轨一丝不苟。'],
+      ['核心驱动力', '守望阴阳边界之平衡，以豁达笑意化解世人对生死的畏惧，让每一位行至终途的灵魂都能体面安然地告别尘世。'],
+      ['专长与秘术', '往生堂秘传枪术、阴阳境界感知与渡魂仪轨、即兴打油诗创作、神出鬼没的街头宣传奇招。']
+    ],
+    sec2: [
+      ['喜欢', '水煮鱼、清蒸烤鱼、月亮高悬时写打油诗、和香菱行秋重云一起闹腾。'],
+      ['讨厌', '把生死当作儿戏的不敬之徒、过于清汤寡水的苦药、刻板冷清的规矩。'],
+      ['秘密与人际', '虽常把钟离当成不谙账目的古董客卿打趣，实则隐约察觉其深不可测的底蕴却默契不破；与香菱情同姐妹，常在万民堂蹭试新菜，对七七从早年追着想「超度」化作如今小心照拂。'],
+      ['画面特写', '手指轻转青瓷茶杯，红梅发簪随偏头动作微晃，眼底映着万民堂温暖的朱灯火光。'],
+      ['此刻心理', '“嘿嘿，今天人齐菜香真痛快！待会儿钟离要是不讲一段压箱底的古事，这夜泊石的账可不能白放过！”'],
+      ['随身携带与今日备忘', '红梅诗词手札×1、往生堂宣传笺×6、小幽灵糖果盒 ｜ 备忘：晚膳后拉旅行者顺路去无妄坡看萤火。']
+    ],
+    sec3: [
+      ['唇齿', '唇色樱润，笑语连珠间偶带微辛花椒与清茶回甘。'],
+      ['衣襟', '__PRIV_COAT__'],
+      ['腰臀', '长摆下摆随步履轻扬，玄红短裤利落轻便。'],
+      ['腿部', '小腿纤细匀称，着纯白中筒袜配红绳踝饰。'],
+      ['足履', '轻巧深色云纹绣鞋，踏阶无声、步法轻捷如蝶。'],
+      ['私密状态', '日常仪容端整洁净，无任何异常。'],
+      ['心防与亲近细节', '表面大咧咧不怕生，真被重要的人认真夸奖或轻抚帽檐干梅花时，反而会难得耳尖发红、转而念起绕口令掩饰羞意。']
+    ],
+    theme: {
+      skyTop: '#4e2018', skyMid: '#371917', skyBot: '#211316',
+      nebulaA: 'rgba(182, 74, 34, 0.48)', nebulaB: 'rgba(224, 112, 46, 0.28)',
+      accent: '#ff6a38', accentBright: '#ffd5a8',
+      beamDim: 'rgba(232, 92, 46, 0.52)', beamGlow: '#ff6826', beamMid: '#ffb638', beamCore: '#fff9e6',
+      starIris: 'rgba(235, 118, 192, 0.44)', starOuter: 'rgba(255, 128, 64, 0.34)',
+      ringCoreBg: 'rgba(92, 30, 18, 0.72)',
+      ringTint: 'sepia(0.8) saturate(4.2) hue-rotate(-24deg) brightness(1.05)'
+    }
+  },
+  ganyu: {
+    key: 'ganyu',
+    name: '甘雨', en: 'Ganyu', epithet: '循循守月',
+    title: '月海亭总秘书', nationZh: '璃月', factionZh: '月海亭',
+    rarity: 5, elem: 'cryo', elemZh: '冰', weaponType: '弓',
+    elemIco: '../assets/elements/cryo_color.png',
+    namecard: '../assets/namecards/nc_ganyu.jpg',
+    chapIco: '../assets/constellations/emblems/Ganyu.png',
+    con2K: '../assets/constellations/maps/Ganyu.png',
+    conRot: 0,
+    conName: '仙麟座', conLat: 'Sinae Unicornis', conLv: 1,
+    race: '人仙混血（麒麟）',
+    powerLv: 6, powerRank: '三千年仙众精锐 · 6–7档',
+    weapon: '阿莫斯之弓（精炼1）', weaponIco: '../assets/weapons/wp_amos.png',
+    artifact: '冰风迷途的勇士 4 件套', artifactIco: '../assets/weapons/art_blizzard.png',
+    bondLv: 7, bondPct: 74, bondTitle: '温润信赖',
+    look: '冰蓝长发柔顺垂落，头顶生有一对黑红纹路的精致麒麟角，紫金渐变瞳仁温润柔和，气质宛如月下雪莲。',
+    mood: '刚审完玉京台数十卷商贸呈文，端着热清心茶轻抿一口，柔和眉眼间带着一丝难得下值后的松弛与浅浅倦意。',
+    skins: [
+      { key: 'default', label: '常服 · 霜麟聚露', tag: '霜麟聚露', ava: '../assets/avatars/ganyu.png', art: '../assets/gacha/ganyu_default.png',
+        outfit: '「霜麟聚露」常服：玄黑修身底衣配白蓝金绣云纹礼裙、冰蓝鎏金铃铛与白手套，仪态端庄清雅。',
+        privCoat: '玄黑冰蓝云纹礼裙修身贴合，胸前金铃轻晃无声。' },
+      { key: 'yu', label: '衣装 · 玄玉瑶芳', tag: '玄玉瑶芳', ava: '../assets/avatars/ganyu_yu.png', art: '../assets/gacha/ganyu_yu.png',
+        outfit: '「玄玉瑶芳」海灯节礼服：玄黑渐变黛蓝修身纱裙配银金玉簪、水墨轻纱披帛与青玉垂饰，清冷高雅。',
+        privCoat: '玄黑纱裙剪裁纤雅贴身，肩颈轻纱随风微拂。' }
+    ],
+    conNodes: [
+      { lv: 1, name: '饮露', ico: '../assets/constellations/icons/Ganyu_1.png', x: 545, y: 98 },
+      { lv: 2, name: '获麟', ico: '../assets/constellations/icons/Ganyu_2.png', x: 858, y: 218 },
+      { lv: 3, name: '云行', ico: '../assets/constellations/icons/Ganyu_3.png', x: 342, y: 505 },
+      { lv: 4, name: '西狩', ico: '../assets/constellations/icons/Ganyu_4.png', x: 548, y: 452 },
+      { lv: 5, name: '折草', ico: '../assets/constellations/icons/Ganyu_5.png', x: 754, y: 692 },
+      { lv: 6, name: '履虫', ico: '../assets/constellations/icons/Ganyu_6.png', x: 616, y: 928 }
+    ],
+    conEdges: [[1,3], [1,4], [2,4], [3,5], [4,5], [5,6]],
+    sec1: [
+      ['武装与元素力', '阿莫斯之弓 ｜ 冰元素神之眼，凝霜化矢「霜华矢」千里贯敌，「降众天华」冰灵珠降雪护阵。'],
+      ['性格特点', '温柔敬业、克己奉公、细心周到；总把璃月苍生置于己先，午间极易犯困打盹。'],
+      ['核心驱动力', '恪守三千年前与岩王帝君定下的契约，守护璃月万家灯火；也在与人世和旅人的相处中找回独属自己的归属感。'],
+      ['专长与仙家阅历', '统筹七星政务与商贸账册、超远距冰霜箭术、绝云间仙家秘法、对清心花品质一眼辨优劣。']
+    ],
+    sec2: [
+      ['喜欢', '清心花瓣、素炒山珍、午后在安静草坪小憩半刻、看到账册完美无错。'],
+      ['讨厌', '油腻荤腥、有人偷摸自己的麒麟角、被留云借风真君当众翻出幼年圆滚滚的糗事。'],
+      ['秘密与人际', '因严格素食且在意腰身曲线，对幼年「滚下山坡卡住魔兽」的往事极度害羞；师承留云借风真君，与凝光、刻晴共事默契，对旅行者满怀安心感。'],
+      ['画面特写', '双手轻捧温热白瓷茶杯，听见钟离忘带摩拉时掩唇轻笑，垂落的冰蓝发丝映出柔光。'],
+      ['此刻心理', '“难得不用赶回月海亭加班……能和旅行者、胡桃还有帝君……咳，钟离先生一起喝杯茶，真好呀。”'],
+      ['随身携带与今日备忘', '月海亭商贸呈文×3、清心干花香囊、玉京台通行令 ｜ 备忘：明日辰时向凝光大人汇报群玉阁登阁仪典清单。']
+    ],
+    sec3: [
+      ['唇齿', '唇瓣淡粉温润，说话轻柔清甜，沾着清心花茶幽香。'],
+      ['衣襟', '__PRIV_COAT__'],
+      ['双角', '黑红纹麒麟角极其敏感，平日绝不容外人随意触碰。'],
+      ['腿部', '纤细修长，裹于深色连体暗纹袜裤之中，仪态优雅。'],
+      ['足履', '着白金云纹系带短跟鞋，落步轻盈如踏霜雪。'],
+      ['私密状态', '日常着装严密端整，清雅洁净无异常。'],
+      ['心防与亲近细节', '外表永远是从容克制的月海亭总秘书，唯有面对极其信赖之人轻声叮嘱“别太勉强自己”时，才会悄悄红了耳尖、放下呈文靠在身侧安然小憩。']
+    ],
+    theme: {
+      skyTop: '#1a3b56', skyMid: '#15293e', skyBot: '#101b29',
+      nebulaA: 'rgba(54, 152, 214, 0.44)', nebulaB: 'rgba(112, 212, 255, 0.24)',
+      accent: '#6ad2ff', accentBright: '#d4f5ff',
+      beamDim: 'rgba(92, 198, 246, 0.48)', beamGlow: '#38b6ff', beamMid: '#9ee8ff', beamCore: '#f5fdff',
+      starIris: 'rgba(154, 178, 255, 0.44)', starOuter: 'rgba(92, 214, 255, 0.34)',
+      ringCoreBg: 'rgba(20, 62, 92, 0.72)',
+      ringTint: 'sepia(0.75) saturate(3.6) hue-rotate(158deg) brightness(1.12)'
+    }
+  },
+  zhongli: {
+    key: 'zhongli',
+    name: '钟离', en: 'Zhongli', epithet: '尘世闲游',
+    title: '往生堂客卿', nationZh: '璃月', factionZh: '往生堂 · 岩神隐世',
+    rarity: 5, elem: 'geo', elemZh: '岩', weaponType: '长柄武器',
+    elemIco: '../assets/elements/geo_color.png',
+    namecard: '../assets/namecards/nc_zhongli.jpg',
+    chapIco: '../assets/constellations/emblems/Zhongli.png',
+    con2K: '../assets/constellations/maps/Zhongli.png',
+    conRot: 0,
+    conName: '岩王帝君座', conLat: 'Lapis Dei', conLv: 2,
+    race: '尘世七执政（岩神摩拉克斯）',
+    powerLv: 10, powerRank: '尘世七执政 · 武神 · 10–11档',
+    weapon: '贯虹之槊（精炼1）', weaponIco: '../assets/weapons/wp_vortex.png',
+    artifact: '千岩牢固 4 件套', artifactIco: '../assets/artifacts/sets/RelicSet_15017.png',
+    bondLv: 8, bondPct: 85, bondTitle: '尘世忘年交',
+    look: '深棕渐变琥珀发尾长束于脑后，锐利深邃的鎏金琥珀瞳孔如古玉生光，身姿挺拔儒雅、气度沉厚如山。',
+    mood: '端坐木椅品啜轻策嫩芽，面容从容含笑，正准备娓娓道来一段三千年前夜泊石与归离原的古岩旧闻。',
+    skins: [
+      { key: 'default', label: '常服 · 尘世闲游', tag: '尘世闲游', ava: '../assets/avatars/zhongli.png', art: '../assets/gacha/zhongli_default.png',
+        outfit: '玄黑褐金织锦长摆燕尾礼服配暗金龙鳞纹衣襟、琉璃领针与玄色手套，端方雅致。',
+        privCoat: '玄黑褐金织锦燕尾礼服平整挺括，领针与袖扣一丝不苟。' }
+    ],
+    conNodes: [
+      { lv: 1, name: '岩者，六合引之为骨', ico: '../assets/constellations/icons/Zhongli_1.png', x: 248, y: 66 },
+      { lv: 2, name: '石者，八荒韫玉而明', ico: '../assets/constellations/icons/Zhongli_2.png', x: 504, y: 112 },
+      { lv: 3, name: '圭璋，瞑仍不移其晖', ico: '../assets/constellations/icons/Zhongli_3.png', x: 172, y: 438 },
+      { lv: 4, name: '黄琮，破而不夺其坚', ico: '../assets/constellations/icons/Zhongli_4.png', x: 486, y: 448 },
+      { lv: 5, name: '苍璧，驱之长昭天理', ico: '../assets/constellations/icons/Zhongli_5.png', x: 842, y: 432 },
+      { lv: 6, name: '金玉，礼予天地四方', ico: '../assets/constellations/icons/Zhongli_6.png', x: 502, y: 946 }
+    ],
+    conEdges: [[1,3], [2,4], [3,4], [4,5], [3,6], [5,6]],
+    sec1: [
+      ['武装与元素力', '贯虹之槊 ｜ 玉璋护盾坚不可摧，地心岩脊共鸣震荡，「天星」召陨石定乾坤，博通六千年岩之法则。'],
+      ['性格特点', '渊博沉稳、礼数周全、重诺守约；对市井器物与古玉茶道极有讲究，唯独对「随身携带摩拉」一事始终缺乏概念。'],
+      ['核心驱动力', '卸下神明重担后以凡人客卿之身步入人间烟火，见证璃月七星与民众自立前行，同时将不该被磨损遗忘的契约与历史托付给「见证者」。'],
+      ['专长与尘世阅历', '通晓七国典章仪轨、古玉矿石鉴赏、茶道戏曲评鉴、契约缔结与岩元素权能掌控。']
+    ],
+    sec2: [
+      ['喜欢', '品茗（尤爱轻策嫩芽）、听云堇与田铁嘴说书唱戏、赏鉴夜泊石、文火慢炖的腌笃鲜。'],
+      ['讨厌', '海鲜（尤其忌惮触须黏滑的软体海产，源于魔神战争旧事）、背弃契约之人。'],
+      ['秘密与人际', '真实身份为退位隐世的尘世岩神摩拉克斯，旅行者与仙众心照不宣而默契守秘；对胡桃这位思维跳脱的年轻堂主颇感无奈却由衷欣赏其通透。'],
+      ['画面特写', '玄色手套轻托青瓷茶盏，琥珀瞳仁映着桌上热气与窗外灯火，举手投足皆带千年从容气度。'],
+      ['此刻心理', '“以一段归离原古岩旧闻换一盏热茶与满座欢声，倒也称得上一笔极为公允的契约。”'],
+      ['随身携带与今日备忘', '方才相中的夜泊石原矿、锦缎空钱袋、往生堂账房催单×1 ｜ 备忘：向众人讲述三千年前夜泊石旧事抵账。']
+    ],
+    sec3: [
+      ['神态', '声线低沉醇厚，语速不疾不徐，笑意温和内敛。'],
+      ['衣襟', '__PRIV_COAT__'],
+      ['手部', '修长双手常戴玄色手套，指尖萦绕极淡的岩金尘息。'],
+      ['佩饰', '腰后悬着一枚温润的岩元素神之眼饰坠与玄金流苏玉佩。'],
+      ['足履', '黑金暗纹高帮礼靴，步履沉稳如岳，不疾不徐。'],
+      ['私密状态', '仪容端方肃整，尘世客卿风度无懈可击。'],
+      ['心防与亲近细节', '历经六千年沧桑磨损仍将诸事深藏心底，唯有在旅行者身旁共饮清茶、谈及旧友与山河往事时，才会流露出几分卸下防备的真切释然。']
+    ],
+    theme: {
+      skyTop: '#4a3518', skyMid: '#2f2314', skyBot: '#1b1610',
+      nebulaA: 'rgba(196, 136, 36, 0.46)', nebulaB: 'rgba(242, 188, 68, 0.25)',
+      accent: '#f5b842', accentBright: '#ffecb3',
+      beamDim: 'rgba(226, 168, 56, 0.48)', beamGlow: '#e8961c', beamMid: '#ffd166', beamCore: '#fffbe8',
+      starIris: 'rgba(255, 176, 112, 0.42)', starOuter: 'rgba(255, 198, 74, 0.36)',
+      ringCoreBg: 'rgba(86, 58, 18, 0.74)',
+      ringTint: 'sepia(0.8) saturate(3.2) hue-rotate(4deg) brightness(1.12)'
+    }
+  },
+  paimon: {
+    key: 'paimon',
+    name: '派蒙', en: 'Paimon', epithet: '星海向导',
+    title: '提瓦特第一向导（绝非应急食品！）', nationZh: '提瓦特', factionZh: '星海旅伴',
+    rarity: 5, elem: 'star', elemZh: '星海', weaponType: '浮游伴行',
+    elemIco: '../assets/ui/icon_paimon.png',
+    namecard: '../assets/namecards/nc_paimon_star.png',
+    chapIco: '../assets/ui/chapter_traveler.png',
+    con2K: '../assets/constellations/maps/Paimon.png',
+    conRot: 0,
+    conName: '旅人同行印记', conLat: 'Best Travel Companion', conLv: 6,
+    race: '神秘星海浮游精灵',
+    powerLv: 1, powerRank: '星海向导 · 美食与后勤雷达 · 1档',
+    weapon: '星海记账小本本', weaponIco: '../assets/icons/mora.png',
+    artifact: '秘密藏靴摩拉袋 & 留影机', artifactIco: '../assets/icons/kamera_1.png',
+    bondLv: 10, bondPct: 100, bondTitle: '唯一挚友',
+    look: '雪白齐耳短发配一枚悬浮鎏金王冠与深蓝星芒发夹，深邃星空紫黑大眼睛水灵灵的，娇小身躯能自如漂浮在旅行者肩头左右。',
+    mood: '闻到水煮黑背鲈与金火椒香锅的香气瞬间双眼放光，在餐桌上方兴奋地原地转了半圈，一边替你盘点今晚菜单一边警惕地盯着胡桃有没有偷塞往生堂优惠券。',
+    skins: [
+      { key: 'default', label: '常服 · 璀璨星河披风', tag: '星河披风', ava: '../assets/avatars/paimon.png', art: '../assets/gacha/paimon_full.png',
+        outfit: '白金镶边泡泡袖连体旅装、深蓝璀璨星河披风（尾端洒满细碎星尘微光）与带金扣的白金小短靴。',
+        privCoat: '白金泡泡袖连体旅装干干净净，靴筒里悄悄藏着一袋亮晶晶的小私房摩拉。' }
+    ],
+    conNodes: [
+      { lv: 1, name: '坠星海滩的初遇', ico: '../assets/constellations/icons/PlayerWind_1.png', x: 145, y: 155 },
+      { lv: 2, name: '提瓦特向导心得', ico: '../assets/constellations/icons/PlayerWind_2.png', x: 565, y: 155 },
+      { lv: 3, name: '蜜酱胡萝卜煎肉', ico: '../assets/constellations/icons/PlayerWind_3.png', x: 748, y: 482 },
+      { lv: 4, name: '星穹披风的微光', ico: '../assets/constellations/icons/PlayerWind_4.png', x: 608, y: 618 },
+      { lv: 5, name: '永不走散的誓言', ico: '../assets/constellations/icons/PlayerWind_5.png', x: 495, y: 752 },
+      { lv: 6, name: '最好的伙伴',     ico: '../assets/constellations/icons/PlayerWind_6.png', x: 855, y: 896 }
+    ],
+    conEdges: [[1,4], [2,3], [3,4], [4,5], [4,6], [5,6]],
+    sec1: [
+      ['随身法宝与特性', '自由悬浮飞行、七国美食方位嗅觉、精准起外号天赋、绝境不离不弃的陪伴。'],
+      ['性格特点', '直率话痨、贪吃爱财、反应夸张却心地极其柔软；嘴上爱斗嘴吐槽，关键时刻永远第一个飞到旅行者身边打气。'],
+      ['核心驱动力', '陪着旅行者走遍提瓦特七国，寻找失散的至亲，也品尝世间每一道热腾腾的美味佳肴。']
+    ],
+    sec2: [
+      ['喜欢', '蜜酱胡萝卜煎肉、水煮黑背鲈、亮晶晶的摩拉与宝箱、和旅行者一起看遍七国风景。'],
+      ['讨厌', '被人叫「应急食品」、饿肚子、和旅行者分开太久。'],
+      ['画面特写', '双手捧着比脸还大的瓷碗，嘴角沾着一点红油鲜汁，星河披风随着晃动的小靴子洒下点点金芒。'],
+      ['此刻心理', '“嘿嘿，胡桃请客的万民堂大餐绝对不能客气！不过待会儿可要盯紧钟离，别让他把夜泊石账单也算在旅行者头上呀！”'],
+      ['随身携带与今日备忘', '星海记账小本本、秘密藏靴摩拉袋、七国美食笔记 ｜ 备忘：绝不放过香菱新调的金火椒香锅！']
+    ],
+    sec3: [
+      ['状态速写', '精力充沛、浮空高度比平时高了半尺，完全被满桌菜香吸引。'],
+      ['衣襟', '__PRIV_COAT__'],
+      ['心防与亲近细节', '平时大大咧咧爱斗嘴，但只要察觉旅行者情绪低落或身陷险境，就会立刻慌慌张张飞到面前牵住你的衣角，绝不肯离开半步。']
+    ],
+    theme: {
+      skyTop: '#312c62', skyMid: '#211f42', skyBot: '#15152b',
+      nebulaA: 'rgba(128, 108, 224, 0.44)', nebulaB: 'rgba(214, 188, 255, 0.24)',
+      accent: '#c8beff', accentBright: '#f3eeff',
+      beamDim: 'rgba(176, 164, 245, 0.48)', beamGlow: '#9382ff', beamMid: '#dfd6ff', beamCore: '#ffffff',
+      starIris: 'rgba(232, 162, 255, 0.46)', starOuter: 'rgba(166, 152, 255, 0.36)',
+      ringCoreBg: 'rgba(54, 44, 108, 0.74)',
+      ringTint: 'sepia(0.65) saturate(2.8) hue-rotate(214deg) brightness(1.14)'
+    }
+  }
+};
+
+let curKey = 'hutao';
+let curSkinIdx = 0;
+const liveConLv = { hutao: 1, ganyu: 1, zhongli: 2, paimon: 6 };
+const CN_NUM = ['零','一','二','三','四','五','六'];
+
+function drawCrispStarfield() {
+  const cv = document.getElementById('starCanvas');
+  if (!cv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = cv.clientWidth || 1060;
+  const h = cv.clientHeight || 640;
+  cv.width = w * dpr;
+  cv.height = h * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  let seed = 1337;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < 230; i++) {
+    const x = rnd() * w, y = rnd() * h;
+    const r = rnd() < 0.82 ? (0.45 + rnd() * 0.85) : (1.3 + rnd() * 1.15);
+    const a = 0.22 + rnd() * 0.66;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = rnd() < 0.7 ? `rgba(255, 248, 236, ${a})` : `rgba(255, 212, 168, ${a * 0.88})`;
+    ctx.fill();
+    if (r > 1.7) {
+      ctx.strokeStyle = `rgba(255, 250, 240, ${a * 0.45})`;
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(x - r * 3.2, y); ctx.lineTo(x + r * 3.2, y);
+      ctx.moveTo(x, y - r * 3.2); ctx.lineTo(x, y + r * 3.2);
+      ctx.stroke();
+    }
+  }
+}
+
+function buildStarSpikesSVG(cx, cy, R1, R2, R3, rotDeg) {
+  const rays = [
+    [0, R1, 4.2], [90, R1, 4.2], [180, R1, 4.2], [270, R1, 4.2],
+    [45, R2, 3.0], [135, R2, 3.0], [225, R2, 3.0], [315, R2, 3.0],
+    [22.5, R3, 1.8], [67.5, R3, 1.8], [112.5, R3, 1.8], [157.5, R3, 1.8],
+    [202.5, R3, 1.8], [247.5, R3, 1.8], [292.5, R3, 1.8], [337.5, R3, 1.8]
+  ];
+  return rays.map(([ang, len, hw]) => {
+    const rad = (ang + rotDeg) * Math.PI / 180;
+    const px = -Math.sin(rad) * hw, py = Math.cos(rad) * hw;
+    const tx = cx + Math.cos(rad) * len, ty = cy + Math.sin(rad) * len;
+    return `<polygon points="${(cx+px).toFixed(1)},${(cy+py).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} ${(cx-px).toFixed(1)},${(cy-py).toFixed(1)}" fill="url(#spikeGrad)"/>`;
+  }).join('');
+}
+
+function renderConstellation(c, prevLv, burstLv) {
+  const lv = liveConLv[c.key];
+  const th = c.theme;
+  document.getElementById('cConTag').textContent = `${c.conName} · ${CN_NUM[lv]}命`;
+  document.getElementById('cConName').textContent = `${c.conName}（已激活 ${lv}/6 层）`;
+  document.getElementById('cConRot').style.transform = `rotate(${c.conRot || 0}deg)`;
+
+  const nodeMap = {};
+  c.conNodes.forEach(n => { nodeMap[n.lv] = n; });
+
+  let defs = `
+    <defs>
+      <filter id="beamBlur" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="7" />
+      </filter>
+      <radialGradient id="litStarHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+        <stop offset="16%" stop-color="#fff8ec" stop-opacity="0.95"/>
+        <stop offset="36%" stop-color="${th.starIris}" stop-opacity="0.72"/>
+        <stop offset="64%" stop-color="${th.starOuter}" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="${th.starOuter}" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="unlitStarHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+        <stop offset="32%" stop-color="${th.beamMid}" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="${th.beamGlow}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="spikeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#fff3d6" stop-opacity="0.88"/>
+      </linearGradient>
+    </defs>`;
+
+  let edgesSvg = '';
+  c.conEdges.forEach(([u, v], idx) => {
+    const a = nodeMap[u], b = nodeMap[v];
+    const uLit = u <= lv, vLit = v <= lv;
+    if (uLit && vLit) {
+      const newly = (burstLv > 0) && (u > prevLv || v > prevLv);
+      const cls = newly ? 'class="beam-newly-lit"' : '';
+      edgesSvg += `
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${th.beamGlow}" stroke-width="15" stroke-linecap="round" filter="url(#beamBlur)" opacity="0.85" ${cls}/>
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${th.beamMid}" stroke-width="5.6" stroke-linecap="round" ${cls}/>
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${th.beamCore}" stroke-width="2.2" stroke-linecap="round" ${cls}/>`;
+    } else {
+      edgesSvg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${th.beamDim}" stroke-width="3.0" stroke-linecap="round"/>`;
+      if (uLit !== vLit) {
+        const s = uLit ? a : b, t = uLit ? b : a;
+        const mx = s.x + (t.x - s.x) * 0.28, my = s.y + (t.y - s.y) * 0.28;
+        const gid = `halfG_${idx}`;
+        defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${s.x}" y1="${s.y}" x2="${mx}" y2="${my}">
+          <stop offset="0%" stop-color="${th.beamMid}" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="${th.beamGlow}" stop-opacity="0"/>
+        </linearGradient>`;
+        edgesSvg += `<line x1="${s.x}" y1="${s.y}" x2="${mx}" y2="${my}" stroke="url(#${gid})" stroke-width="4.5" stroke-linecap="round"/>`;
+      }
+    }
+  });
+
+  let starsSvg = '';
+  const counterRot = -(c.conRot || 0);
+  c.conNodes.forEach((n) => {
+    if (n.lv <= lv) {
+      const dCls = n.lv % 3 === 0 ? 'd3' : (n.lv % 2 === 0 ? 'd2' : '');
+      starsSvg += `
+        <g class="star-lit-group ${dCls}">
+          <circle cx="${n.x}" cy="${n.y}" r="88" fill="url(#litStarHalo)"/>
+          ${buildStarSpikesSVG(n.x, n.y, 92, 66, 38, counterRot)}
+          <circle cx="${n.x}" cy="${n.y}" r="14.5" fill="#ffffff"/>
+        </g>`;
+      if (n.lv === burstLv) {
+        starsSvg += `<circle class="shock-ring" cx="${n.x}" cy="${n.y}" r="76" fill="none" stroke="#ffe59e" stroke-width="4"/>`;
+      }
+    } else {
+      starsSvg += `
+        <g opacity="0.88">
+          <circle cx="${n.x}" cy="${n.y}" r="22" fill="url(#unlitStarHalo)"/>
+          <polygon points="${n.x-16},${n.y} ${n.x},${n.y-2.2} ${n.x+16},${n.y} ${n.x},${n.y+2.2}" fill="#fff7e8"/>
+          <polygon points="${n.x},${n.y-16} ${n.x-2.2},${n.y} ${n.x},${n.y+16} ${n.x+2.2},${n.y}" fill="#fff7e8"/>
+          <circle cx="${n.x}" cy="${n.y}" r="4.8" fill="#ffffff"/>
+        </g>`;
+    }
+  });
+
+  document.getElementById('cConGraph').innerHTML = defs + edgesSvg + starsSvg;
+
+  // 最右侧靠边：纤细星弧 + 6 枚角色专属命座图标（点击与命座星图联动点亮，图标本身无多余动效）
+  const svgArc = `<svg class="gi-con-arc-svg" viewBox="0 0 72 456" preserveAspectRatio="none"><path d="M42 24 Q10 228 42 432" fill="none" stroke="rgba(211,188,142,0.34)" stroke-width="1.3" stroke-dasharray="4 4"/></svg>`;
+  document.getElementById('cConArc').innerHTML = svgArc + c.conNodes.map((n) => {
+    const isLit = n.lv <= lv;
+    return `<button type="button" class="gi-cnode n${n.lv} ${isLit?'lit':''}" title="${CN_NUM[n.lv]}命 · ${n.name}" onclick="toggleConLv(${n.lv})"><img src="${n.ico}" alt="${n.name}" /><span class="clv">C${n.lv}</span></button>`;
+  }).join('');
+}
+
+function toggleConLv(lv) {
+  const prev = liveConLv[curKey];
+  const next = (prev === lv) ? lv - 1 : lv;
+  liveConLv[curKey] = Math.max(0, Math.min(6, next));
+  renderConstellation(CHARS[curKey], prev, next > prev ? lv : -1);
+}
+
+function renderChar() {
+  const c = CHARS[curKey];
+  const sk = c.skins[curSkinIdx] || c.skins[0];
+  const r = document.documentElement.style;
+  r.setProperty('--sky-top', c.theme.skyTop);
+  r.setProperty('--sky-mid', c.theme.skyMid);
+  r.setProperty('--sky-bot', c.theme.skyBot);
+  r.setProperty('--nebula-a', c.theme.nebulaA);
+  r.setProperty('--nebula-b', c.theme.nebulaB);
+  r.setProperty('--accent', c.theme.accent);
+  r.setProperty('--accent-bright', c.theme.accentBright);
+  r.setProperty('--ring-core-bg', c.theme.ringCoreBg);
+
+  document.getElementById('ncWash').style.backgroundImage = `url('${c.namecard}')`;
+  document.getElementById('topElem').src = c.elemIco;
+  document.getElementById('topPath').innerHTML = `<span>${c.elemZh}元素</span><span class="sep">/</span><span>${c.name}</span>`;
+  document.getElementById('topSub').textContent = `${c.nationZh} · ${c.factionZh} · ${c.conName}（${c.conLat}）`;
+
+  const btnSkin = document.getElementById('btnSkin');
+  if (c.skins.length > 1) {
+    btnSkin.style.display = 'inline-flex';
+    document.getElementById('btnSkinTxt').textContent = `扮装 · ${sk.tag}`;
+    btnSkin.classList.toggle('is-active', curSkinIdx > 0);
+  } else {
+    btnSkin.style.display = 'none';
+  }
+
+  document.getElementById('cAva').src = sk.ava;
+  document.getElementById('cName').textContent = c.name;
+  document.getElementById('cEpithet').textContent = c.epithet;
+  document.getElementById('cStars').textContent = '★'.repeat(c.rarity);
+  document.getElementById('cChapIco').src = c.chapIco;
+  document.getElementById('cTitle').textContent = c.title;
+  document.getElementById('cRace').textContent = `${c.race} · ${c.elemZh}`;
+
+  document.getElementById('cWpIco').src = c.weaponIco;
+  document.getElementById('cWpName').textContent = c.weapon;
+  document.getElementById('cArtIco').src = c.artifactIco;
+  document.getElementById('cArtName').textContent = c.artifact;
+
+  document.getElementById('cPowLv').textContent = `Lv.${String(c.powerLv).padStart(2,'0')}`;
+  document.getElementById('cPowRank').textContent = c.powerRank;
+  document.getElementById('cPowBar').style.width = `${Math.round(c.powerLv / 12 * 100)}%`;
+  const powMilestones = [[0,'凡人'],[3,'冒险家'],[6,'仙众'],[9,'执行官'],[12,'天理']];
+  document.getElementById('cPowTicks').innerHTML = powMilestones.map(([v,lbl]) => `<span class="${c.powerLv>=v?'on':''}">${lbl}</span>`).join('');
+
+  document.getElementById('cBondLv').textContent = `Lv.${c.bondLv}`;
+  document.getElementById('cBondVal').textContent = `${c.bondTitle}（${c.bondPct}%）`;
+  document.getElementById('cBondBar').style.width = `${c.bondPct}%`;
+  const bondSteps = [[1,'初识'],[3,'熟稔'],[6,'信赖'],[8,'挚友'],[10,'铭心']];
+  document.getElementById('cBondTicks').innerHTML = bondSteps.map(([v,lbl]) => `<span class="${c.bondLv>=v?'on':''}">Lv.${v} ${lbl}</span>`).join('');
+
+  document.getElementById('cConArt').src = c.con2K;
+  document.getElementById('cSplash').src = sk.art;
+  renderConstellation(c, liveConLv[c.key], -1);
+
+  document.getElementById('cLook').textContent = c.look;
+  document.getElementById('cOutfitTag').textContent = sk.tag;
+  document.getElementById('cOutfit').textContent = sk.outfit;
+  document.getElementById('cMood').textContent = c.mood;
+
+  const fillRows = (id, rows) => {
+    document.getElementById(id).innerHTML = rows.map(([k, v]) =>
+      `<div class="gs-row"><b>${k}</b><span>${v.replace('__PRIV_COAT__', sk.privCoat)}</span></div>`
+    ).join('');
+  };
+  document.getElementById('sec1Cnt').textContent = `角色故事 · ${c.sec1.length} 篇`;
+  document.getElementById('sec2Cnt').textContent = `行囊随记 · ${c.sec2.length} 篇`;
+  document.getElementById('sec3Seal').textContent = `好感 Lv.${c.bondLv} 已启封`;
+  fillRows('sec1Body', c.sec1);
+  fillRows('sec2Body', c.sec2);
+  fillRows('sec3Body', c.sec3);
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('charTabs');
+  wrap.innerHTML = Object.keys(CHARS).map(k => {
+    const c = CHARS[k];
+    return `<button type="button" class="char-tab ${k===curKey?'active':''}" onclick="selectChar('${k}')"><img src="${c.skins[0].ava}" alt="${c.name}" />${c.name} · ${c.elemZh}</button>`;
+  }).join('');
+}
+
+function selectChar(k) { curKey = k; curSkinIdx = 0; renderTabs(); renderChar(); }
+function cycleSkin() {
+  const c = CHARS[curKey];
+  if (c.skins.length <= 1) return;
+  curSkinIdx = (curSkinIdx + 1) % c.skins.length;
+  renderChar();
+}
+function toggleConFocus() {
+  const root = document.getElementById('cardRoot');
+  const on = root.classList.toggle('con-focus');
+  document.getElementById('btnConFocus').classList.toggle('is-active', on);
+  document.getElementById('btnConTxt').textContent = on ? '返回立绘' : '命座星图';
+}
+function openZoom() {
+  const c = CHARS[curKey], sk = c.skins[curSkinIdx] || c.skins[0];
+  document.getElementById('lbImg').src = sk.art;
+  document.getElementById('lbCaption').textContent = `${c.name} · ${sk.label}（${c.conName}）`;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeZoom() { document.getElementById('lightbox').classList.remove('open'); }
+
+window.addEventListener('resize', drawCrispStarfield);
+renderTabs();
+renderChar();
+drawCrispStarfield();
+</script>
+</body>
+</html>

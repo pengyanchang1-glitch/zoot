@@ -818,6 +818,791 @@
     .gi-dlg-box { padding-left: 98px; }
     .gi-dlg.player .gi-dlg-box { padding-left: 18px; padding-right: 98px; }
   }
+
+
+
+
+/* =====================================================================
+   对话框全端适配铁律（头像严格置于框内左上/右上顶对齐 · 长文仅向下扩张绝不双向/向上扩张）
+   + 网页窄屏 (<=780px) & 手机端 (<=480px) 全模块无溢出自适应布局
+   ===================================================================== */
+.gi-dlg {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  min-height: 0 !important;
+  margin: 12px 0 !important;
+}
+.gi-dlg.player {
+  flex-direction: row-reverse !important;
+  justify-content: flex-start !important;
+}
+.gi-dlg-ava {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  transform: none !important;
+  flex: 0 0 106px !important;
+  width: 106px !important;
+  height: 106px !important;
+  align-self: flex-start !important;
+  margin-top: 0 !important;
+  z-index: 4 !important;
+}
+.gi-dlg-box {
+  position: relative !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: calc(92% - 80px) !important;
+  min-height: 82px !important;
+  /* 往头像右下微移（16px 下移不夸张 + 轻度叠合头像右缘），顶边绝不超过头像，只向下扩张 */
+  margin-top: 16px !important;
+  margin-left: -26px !important;
+  padding: 12px 22px 13px 40px !important;
+  z-index: 2 !important;
+}
+.gi-dlg.player .gi-dlg-box {
+  margin-left: 0 !important;
+  margin-right: -26px !important;
+  padding: 12px 40px 13px 22px !important;
+}
+.gi-dlg-box > div { min-width: 0; }
+.gi-dlg-hd { flex-wrap: wrap; }
+.gi-dlg-txt { word-break: break-word; overflow-wrap: anywhere; }
+
+/* ── 网页端窄屏 / SillyTavern 侧栏窄窗适配 (<= 780px) ── */
+@media (max-width: 780px) {
+  .preview-dock { padding: 7px 10px !important; }
+  .gi-folio {
+    margin: 8px 6px 28px !important;
+    padding: 14px 12px 18px !important;
+    gap: 12px !important;
+  }
+  .folio-masthead { padding: 11px 13px !important; }
+  .mh-ar { white-space: nowrap !important; flex-shrink: 0 !important; }
+  .story-sheet { padding: 18px 16px 20px !important; }
+  .gi-dlg-ava {
+    flex: 0 0 80px !important;
+    width: 80px !important;
+    height: 80px !important;
+  }
+  .gi-dlg-box {
+    flex: 1 1 auto !important;
+    max-width: calc(100% - 58px) !important;
+    min-height: 64px !important;
+    margin-top: 13px !important;
+    margin-left: -22px !important;
+    padding: 11px 14px 12px 32px !important;
+  }
+  .gi-dlg.player .gi-dlg-box {
+    margin-left: 0 !important;
+    margin-right: -22px !important;
+    padding: 11px 32px 12px 14px !important;
+  }
+  .stele-dock { grid-template-columns: 1fr !important; height: auto !important; }
+  .mail-desk { grid-template-columns: 1fr !important; }
+  .mail-list { border-right: none !important; border-bottom: 1.5px solid #bfa26e !important; }
+  .board-wood { grid-template-columns: 1fr !important; padding: 14px 11px !important; }
+  .scenery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .char-split { grid-template-columns: 1fr !important; padding: 13px 12px !important; }
+  .pedestal-stage { min-height: 360px !important; max-height: 440px !important; }
+  .arc-grid, .priv-grid { grid-template-columns: 1fr !important; }
+  .gi-quest-right { align-items: flex-start !important; width: 100% !important; }
+  /* 窄屏保留右下角实景小窗以便随时切换实景/舆图 */
+  .pano-pip {
+    display: block !important;
+    width: 122px !important;
+    height: 62px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+  }
+  .pano-pip-lbl { white-space: nowrap !important; gap: 4px !important; }
+  .pano-pip-lbl > span:first-child { overflow: hidden !important; text-overflow: ellipsis !important; min-width: 0 !important; }
+  .pano-pip-lbl > span:last-child { flex-shrink: 0 !important; }
+  .pano-caption { right: 138px !important; font-size: 10px !important; }
+  .pano-caption > span:last-child { display: none !important; }
+  .folio-foot { flex-direction: column !important; align-items: flex-start !important; gap: 5px !important; }
+}
+
+/* ── 手机端超窄屏适配 (<= 480px) ── */
+@media (max-width: 480px) {
+  .gi-folio {
+    margin: 4px 3px 22px !important;
+    padding: 11px 9px 14px !important;
+  }
+  .star-corner { width: 20px !important; height: 20px !important; }
+  .mh-left {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 7px 9px !important;
+  }
+  .mh-crest { width: 34px !important; height: 34px !important; flex: 0 0 34px !important; }
+  .mh-title { flex: 1 1 calc(100% - 46px) !important; min-width: 0 !important; }
+  .mh-title b { font-size: 14.5px !important; line-height: 1.32 !important; }
+  .mh-title small { font-size: 8.6px !important; letter-spacing: 0.04em !important; }
+  .mh-ar {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 10px !important;
+    padding: 3px 10px !important;
+    margin-left: 0 !important;
+  }
+  .gi-panel > summary {
+    flex-wrap: wrap !important;
+    gap: 5px 8px !important;
+    padding: 9px 11px !important;
+    font-size: 12.2px !important;
+  }
+  .sum-l {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px 6px !important;
+    width: 100% !important;
+    line-height: 1.42 !important;
+  }
+  .sum-tag {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 9.6px !important;
+    padding: 2px 7px !important;
+  }
+  .sum-r-group {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+  .story-sheet { padding: 14px 11px 16px !important; }
+  .story-p { font-size: 14px !important; line-height: 1.82 !important; }
+  .gi-dlg-ava {
+    flex: 0 0 66px !important;
+    width: 66px !important;
+    height: 66px !important;
+    border-width: 2.5px !important;
+    box-shadow:
+      0 0 0 2px rgba(34, 42, 58, 0.88),
+      0 0 0 3.8px rgba(212, 174, 102, 0.54),
+      0 5px 12px rgba(24, 18, 10, 0.34) !important;
+  }
+  .gi-dlg-box {
+    flex: 1 1 auto !important;
+    max-width: calc(100% - 48px) !important;
+    min-height: 54px !important;
+    margin-top: 10px !important;
+    margin-left: -18px !important;
+    padding: 9px 11px 10px 26px !important;
+  }
+  .gi-dlg.player .gi-dlg-box {
+    margin-left: 0 !important;
+    margin-right: -18px !important;
+    padding: 9px 26px 10px 11px !important;
+  }
+  .gi-dlg-hd { font-size: 10.8px !important; }
+  .gi-dlg-txt { font-size: 13px !important; line-height: 1.56 !important; }
+  .pano-canvas { height: 244px !important; }
+  .pano-top-l {
+    left: 7px !important;
+    top: 7px !important;
+    max-width: 46% !important;
+    padding: 3px 7px 3px 5px !important;
+    gap: 5px !important;
+  }
+  .pano-top-l img { width: 18px !important; height: 18px !important; flex: 0 0 18px !important; }
+  .pano-top-l > div { min-width: 0 !important; overflow: hidden !important; }
+  .pano-top-l b {
+    font-size: 10.2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+  .pano-top-l small { display: none !important; }
+  .pano-top-r {
+    right: 7px !important;
+    top: 7px !important;
+    max-width: 49% !important;
+  }
+  .pano-clock-pill {
+    font-size: 9px !important;
+    padding: 3px 7px 3px 5px !important;
+    gap: 4px !important;
+    max-width: 100% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .pano-clock-pill img { width: 13px !important; height: 13px !important; flex: 0 0 13px !important; }
+  .pano-pip {
+    display: block !important;
+    width: 92px !important;
+    height: 48px !important;
+    right: 7px !important;
+    bottom: 7px !important;
+  }
+  .pano-pip-lbl { font-size: 8px !important; padding: 2px 4px !important; }
+  .pano-caption {
+    left: 7px !important;
+    right: 105px !important;
+    bottom: 7px !important;
+    padding: 4px 7px !important;
+    font-size: 9.4px !important;
+  }
+  .pano-caption > span:last-child { display: none !important; }
+  .mp-co-avas img { width: 18px !important; height: 18px !important; }
+  .mp-tag { font-size: 9.4px !important; gap: 4px !important; padding: 2px 7px 2px 4px !important; }
+  .cn-ava { width: 60px !important; height: 60px !important; flex: 0 0 60px !important; }
+  .cn-name { font-size: 18px !important; }
+  .mail-reply-btn { min-width: 100% !important; }
+  .gi-choice { padding: 9px 11px !important; }
+  .gi-tbl th, .gi-tbl td { padding: 5px 5px !important; font-size: 11px !important; }
+  .gi-tbl th { width: auto !important; }
+}
+
+
+
+/* ── 状态栏下方 3 条原神冒险之证「人物志书卷」折叠栏（零 //，零星铁胶囊，纯原神菱星与好感启封） ── */
+.archive-wrap {
+  padding: 13px 16px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  background: var(--wm-pattern), #efe7d5 !important;
+  border-top: 1px solid rgba(196, 166, 110, 0.48) !important;
+}
+details.arc-fold {
+  border-radius: 10px;
+  border: 1.2px solid #cbb384;
+  background: #fcf9f2;
+  box-shadow: 0 2px 8px rgba(64, 48, 22, 0.06);
+  overflow: hidden;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+details.arc-fold:hover {
+  border-color: var(--gold-deep);
+  box-shadow: 0 4px 12px rgba(64, 48, 22, 0.10);
+}
+details.arc-fold[open] {
+  background: #fffdf8;
+  border-color: #b59254;
+}
+details.arc-fold.priv {
+  border-color: #d4a3ae;
+  background: #fdf8f9;
+}
+details.arc-fold.priv[open] {
+  border-color: #b5687a;
+  background: #fffbfc;
+}
+details.arc-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-serif, "Noto Serif SC", Georgia, serif);
+  font-size: 13.2px;
+  font-weight: 900;
+  color: var(--slate-deep);
+  background: linear-gradient(90deg, rgba(200, 170, 112, 0.15), transparent 64%);
+}
+details.arc-fold > summary::-webkit-details-marker { display: none; }
+details.arc-fold[open] > summary {
+  border-bottom: 1px solid rgba(196, 166, 110, 0.40);
+  background: linear-gradient(90deg, rgba(200, 170, 112, 0.22), rgba(255, 253, 248, 0.4) 68%);
+}
+details.arc-fold.priv > summary {
+  color: #7c3045;
+  background: linear-gradient(90deg, rgba(182, 92, 118, 0.10), transparent 64%);
+}
+details.arc-fold.priv[open] > summary {
+  border-bottom-color: rgba(182, 92, 118, 0.28);
+}
+.af-l { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
+.af-ico {
+  width: 24px; height: 24px; flex-shrink: 0;
+  transform: rotate(45deg); border-radius: 4px;
+  background: #384152; border: 1.2px solid #d5ba84;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 2px;
+}
+.af-ico img { width: 13px; height: 13px; object-fit: contain; transform: rotate(-45deg); }
+details.arc-fold.priv .af-ico { background: #8f3a52; border-color: #e4aebc; }
+.af-r { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.af-bond-seal {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--font-sans, "Microsoft YaHei", sans-serif);
+  font-size: 10.4px; font-weight: 800;
+  padding: 2px 9px; border-radius: 999px;
+  color: #8c344d; background: rgba(255, 238, 242, 0.92); border: 1px solid rgba(190, 96, 120, 0.44);
+}
+.af-bond-seal img {
+  width: 11px; height: 10px; object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(26%) sepia(48%) saturate(1350%) hue-rotate(312deg) brightness(86%);
+}
+/* 原神旋转菱星展开扣（零星铁胶囊！） */
+.af-diamond {
+  width: 21px; height: 21px; flex-shrink: 0;
+  border: 1.2px solid #bfa16a; background: #f3ead7;
+  transform: rotate(45deg);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all .18s ease;
+}
+.af-diamond::after {
+  content: ""; width: 5.5px; height: 5.5px;
+  border-right: 1.6px solid #384152; border-bottom: 1.6px solid #384152;
+  transform: translate(-1px, -1px); transition: transform .18s ease, border-color .18s ease;
+}
+details.arc-fold[open] > summary .af-diamond { background: #384152; border-color: #c8aa70; }
+details.arc-fold[open] > summary .af-diamond::after { border-color: #f6e7c4; transform: rotate(180deg) translate(-1px, -1px); }
+details.arc-fold.priv > summary .af-diamond { background: #faecf0; border-color: #cf90a0; }
+details.arc-fold.priv[open] > summary .af-diamond { background: #8f3a52; border-color: #cf8a9d; }
+details.arc-fold.priv[open] > summary .af-diamond::after { border-color: #fff; }
+
+/* 展开内容：彻底去框化原神宣纸条目 */
+.arc-clean-list { padding: 5px 18px 13px; display: flex; flex-direction: column; }
+.arc-row {
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(184, 152, 94, 0.42);
+  display: flex; flex-direction: column; gap: 3px;
+}
+.arc-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.arc-row b {
+  font-size: 11.6px; font-weight: 900; color: var(--gold-deep); letter-spacing: 0.03em;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.arc-row b::before { content: "✦"; font-size: 9px; color: #b5843c; }
+details.arc-fold.priv .arc-row b { color: #963852; }
+details.arc-fold.priv .arc-row b::before { color: #b84a68; }
+.arc-row span { font-size: 12.9px; line-height: 1.72; color: #362f26; word-break: break-word; }
+.arc-row span b { display: inline; font-size: inherit; color: var(--slate-deep); }
+.arc-row span b::before { content: none; }
+@media (max-width: 480px) {
+  .archive-wrap { padding: 10px 10px 12px !important; }
+  .af-bond-seal { display: none !important; }
+  .arc-clean-list { padding: 4px 12px 10px; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   方案 1 终极定稿 · 原神实机「角色与动态命之座」状态栏（8元素全支持 · 并入 01A & 酒馆 CustomCSS）
+   ═══════════════════════════════════════════════════════════════════════════ */
+.gis-screen {
+  --sky-top: #4e2018; --sky-mid: #371917; --sky-bot: #211316;
+  --nebula-a: rgba(182, 74, 34, 0.48); --nebula-b: rgba(224, 112, 46, 0.28);
+  --accent: #ff6a38; --accent-bright: #ffd5a8; --ring-core-bg: rgba(92, 30, 18, 0.72);
+  --gis-gold: #d3bc8e; --gis-gold-hi: #f2e2be; --gis-ivory: #ece5d8; --gis-slate: #3b4255;
+  position: relative;
+  overflow: hidden;
+  color: var(--gis-ivory);
+  background:
+    radial-gradient(ellipse 56% 42% at 64% 36%, var(--nebula-b), transparent 68%),
+    radial-gradient(ellipse 78% 58% at 58% 28%, var(--nebula-a), transparent 72%),
+    radial-gradient(ellipse 46% 38% at 86% 58%, var(--nebula-a), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-bot) 100%);
+  border-top: 1px solid rgba(211, 188, 142, 0.36);
+}
+.gis-screen[data-elem="hydro"] {
+  --sky-top: #15355a; --sky-mid: #122642; --sky-bot: #0e192c;
+  --nebula-a: rgba(34, 138, 224, 0.46); --nebula-b: rgba(84, 196, 255, 0.25);
+  --accent: #4ec2ff; --accent-bright: #cef0ff; --ring-core-bg: rgba(18, 56, 98, 0.74);
+}
+.gis-screen[data-elem="anemo"] {
+  --sky-top: #153e3b; --sky-mid: #132c2d; --sky-bot: #0f1e21;
+  --nebula-a: rgba(46, 182, 148, 0.44); --nebula-b: rgba(102, 232, 194, 0.24);
+  --accent: #62e4bf; --accent-bright: #d4fff2; --ring-core-bg: rgba(18, 70, 62, 0.74);
+}
+.gis-screen[data-elem="electro"] {
+  --sky-top: #321f4d; --sky-mid: #231838; --sky-bot: #161226;
+  --nebula-a: rgba(154, 82, 226, 0.46); --nebula-b: rgba(206, 136, 255, 0.25);
+  --accent: #c986ff; --accent-bright: #efd6ff; --ring-core-bg: rgba(62, 30, 96, 0.74);
+}
+.gis-screen[data-elem="dendro"] {
+  --sky-top: #1f3c1b; --sky-mid: #182b18; --sky-bot: #111c13;
+  --nebula-a: rgba(102, 186, 42, 0.42); --nebula-b: rgba(164, 232, 82, 0.22);
+  --accent: #9fe052; --accent-bright: #e4ffbe; --ring-core-bg: rgba(38, 72, 24, 0.74);
+}
+.gis-screen[data-elem="cryo"] {
+  --sky-top: #1a3b56; --sky-mid: #15293e; --sky-bot: #101b29;
+  --nebula-a: rgba(54, 152, 214, 0.44); --nebula-b: rgba(112, 212, 255, 0.24);
+  --accent: #6ad2ff; --accent-bright: #d4f5ff; --ring-core-bg: rgba(20, 62, 92, 0.72);
+}
+.gis-screen[data-elem="geo"] {
+  --sky-top: #4a3518; --sky-mid: #2f2314; --sky-bot: #1b1610;
+  --nebula-a: rgba(196, 136, 36, 0.46); --nebula-b: rgba(242, 188, 68, 0.25);
+  --accent: #f5b842; --accent-bright: #ffecb3; --ring-core-bg: rgba(86, 58, 18, 0.74);
+}
+.gis-screen[data-elem="star"] {
+  --sky-top: #312c62; --sky-mid: #211f42; --sky-bot: #15152b;
+  --nebula-a: rgba(128, 108, 224, 0.44); --nebula-b: rgba(214, 188, 255, 0.24);
+  --accent: #c8beff; --accent-bright: #f3eeff; --ring-core-bg: rgba(54, 44, 108, 0.74);
+}
+
+/* 针尖级繁星底纹（纯CSS+SVG无JS依赖，酒馆与本地一致高清） */
+.gis-screen::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 14% 18%, rgba(255,248,236,0.85), transparent),
+    radial-gradient(1.2px 1.2px at 28% 42%, rgba(255,232,196,0.75), transparent),
+    radial-gradient(1px 1px at 42% 14%, rgba(255,250,240,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 58% 26%, rgba(255,245,220,0.82), transparent),
+    radial-gradient(1px 1px at 72% 16%, rgba(255,250,242,0.88), transparent),
+    radial-gradient(1.3px 1.3px at 84% 34%, rgba(255,228,186,0.78), transparent),
+    radial-gradient(1px 1px at 64% 62%, rgba(255,248,236,0.80), transparent),
+    radial-gradient(1.4px 1.4px at 49% 74%, rgba(255,240,210,0.72), transparent),
+    radial-gradient(1px 1px at 79% 78%, rgba(255,248,236,0.75), transparent),
+    radial-gradient(1px 1px at 91% 52%, rgba(255,248,236,0.68), transparent);
+  background-size: 360px 280px;
+  opacity: 0.78;
+}
+.gis-nc-wash {
+  position: absolute; inset: 0 0 auto 0; height: 210px;
+  background-size: cover; background-position: center 35%;
+  opacity: 0.14; pointer-events: none; z-index: 0;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.82) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.82) 0%, transparent 100%);
+}
+.gis-inner {
+  position: relative; z-index: 2;
+  margin: 8px; border-radius: 10px;
+  border: 1px solid rgba(211, 188, 142, 0.24);
+  overflow: hidden;
+}
+.gis-topbar {
+  position: relative; z-index: 6;
+  padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: linear-gradient(180deg, rgba(14, 15, 22, 0.54), rgba(14, 15, 22, 0.14));
+  border-bottom: 1px solid rgba(211, 188, 142, 0.20);
+}
+.gis-crumb { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.gis-elem-orb {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.20), rgba(18, 20, 28, 0.74));
+  border: 1.4px solid rgba(211, 188, 142, 0.56);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 12px var(--nebula-a);
+}
+.gis-elem-orb img { width: 20px; height: 20px; object-fit: contain; filter: drop-shadow(0 0 4px var(--accent)); }
+.gis-crumb-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.gis-crumb-path { font-size: 11.8px; color: #fff8eb; font-weight: 800; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+.gis-crumb-path .sep { color: var(--gis-gold); opacity: 0.65; }
+.gis-crumb-sub { font-size: 10.8px; color: rgba(236, 229, 216, 0.70); }
+
+.gis-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.gis-ivory-btn {
+  appearance: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3.5px 12px 3.5px 4.5px; border-radius: 999px;
+  background: linear-gradient(180deg, #f3ede0 0%, #e4dac5 100%);
+  color: var(--gis-slate); font-size: 11.4px; font-weight: 800; font-family: inherit;
+  border: 1.4px solid #cbb78e;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition: transform .15s ease, background .15s ease;
+}
+.gis-ivory-btn:hover { transform: translateY(-1px); background: #faf5e9; }
+.gis-ivory-btn .coin {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #353b4a; border: 1px solid #c9b07c; color: var(--gis-gold-hi);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 10.4px; flex-shrink: 0;
+}
+.gis-ivory-btn.is-active { background: linear-gradient(180deg, #f6e6be 0%, #dfc07b 100%); border-color: #fff0c7; color: #2b2318; }
+.gis-ivory-btn.is-active .coin { background: #2b2318; color: #ffe7a6; border-color: #ffe7a6; }
+
+/* 主展台 */
+.gis-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 356px minmax(0, 1fr);
+  min-height: 468px;
+  overflow: hidden;
+}
+.gis-attr {
+  position: relative; z-index: 5;
+  padding: 16px 15px 16px 18px;
+  display: flex; flex-direction: column; justify-content: center; gap: 11px;
+  background: linear-gradient(90deg, rgba(14, 15, 22, 0.62) 0%, rgba(14, 15, 22, 0.30) 86%, transparent 100%);
+}
+.gis-id-head { display: flex; align-items: center; gap: 11px; }
+.gis-ava {
+  width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+  border: 2px solid var(--gis-gold);
+  background: radial-gradient(circle, rgba(255,255,255,0.16), rgba(18, 20, 30, 0.84));
+  box-shadow: 0 0 16px var(--nebula-a);
+}
+.gis-ava img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.gis-id-main { flex: 1; min-width: 0; }
+.gis-name-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.gis-name { font-family: "Noto Serif SC", "STZhongsong", Georgia, serif; font-size: 24px; font-weight: 900; line-height: 1.08; color: #fffbf2; letter-spacing: 0.04em; text-shadow: 0 2px 10px rgba(0,0,0,0.48); }
+.gis-epithet { font-size: 12px; font-weight: 700; color: var(--gis-gold-hi); letter-spacing: 0.05em; }
+.gis-stars-row { margin-top: 4px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.gis-stars { color: #ffcc57; font-size: 12px; letter-spacing: 2px; text-shadow: 0 0 8px rgba(255, 204, 87, 0.55); }
+.gis-con-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px 2px 5px; border-radius: 999px;
+  background: rgba(211, 188, 142, 0.15); border: 1px solid rgba(211, 188, 142, 0.38);
+  font-size: 10.4px; font-weight: 800; color: var(--gis-gold-hi);
+}
+.gis-con-pill img { width: 14px; height: 14px; object-fit: contain; filter: drop-shadow(0 0 3px var(--accent)); }
+
+/* 旅行者专属暗玻璃双子/衣装/七神像共鸣切换条 */
+.gis-trav-ctrl {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 7px 9px; border-radius: 8px;
+  background: rgba(14, 16, 24, 0.44);
+  border: 1px solid rgba(211, 188, 142, 0.22);
+}
+.gis-trow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.gis-tlbl { font-size: 9.8px; font-weight: 800; color: var(--gis-gold); margin-right: 2px; }
+.gis-tbtn {
+  appearance: none; cursor: pointer; font-family: inherit;
+  border: 1px solid rgba(211, 188, 142, 0.30);
+  background: rgba(255, 255, 255, 0.05); color: rgba(236, 229, 216, 0.84);
+  padding: 2px 7px; border-radius: 999px; font-size: 10.2px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.gis-tbtn img { width: 12px; height: 12px; object-fit: contain; }
+.gis-tbtn:hover { border-color: var(--gis-gold-hi); color: #fff; }
+.gis-tbtn.active { background: var(--gis-ivory); color: var(--gis-slate); border-color: var(--gis-gold-hi); font-weight: 900; }
+
+.gis-zebra { border-top: 1px solid rgba(211, 188, 142, 0.24); border-bottom: 1px solid rgba(211, 188, 142, 0.24); }
+.gis-zrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5.5px 9px; font-size: 11.6px; }
+.gis-zrow:nth-child(odd) { background: rgba(14, 15, 22, 0.38); }
+.gis-zrow:nth-child(even) { background: rgba(255, 250, 238, 0.04); }
+.gis-zrow .k { color: rgba(211, 188, 142, 0.90); font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.gis-zrow .k::before { content: "✦"; font-size: 8.8px; color: var(--accent-bright); }
+.gis-zrow .v { color: #f6f0e4; font-weight: 700; text-align: right; }
+
+.gis-equip-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.gis-eq-item {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 7px; border-radius: 8px;
+  background: rgba(16, 18, 26, 0.48); border: 1px solid rgba(211, 188, 142, 0.24);
+}
+.gis-rtile {
+  position: relative; width: 38px; height: 38px; flex-shrink: 0; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(155deg, #8e5624 0%, #c68436 52%, #e6b35a 100%);
+  border: 1px solid rgba(242, 226, 190, 0.58); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.34);
+}
+.gis-rtile::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4.5px;
+  background: var(--gis-ivory); border-radius: 50% 50% 0 0 / 100% 100% 0 0; opacity: 0.88;
+}
+.gis-rtile img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.gis-eq-txt { min-width: 0; display: flex; flex-direction: column; gap: 1.5px; }
+.gis-eq-lbl { font-size: 9.4px; color: var(--gis-gold); font-weight: 800; }
+.gis-eq-name { font-size: 10.4px; font-weight: 800; color: #fff8ea; line-height: 1.26; word-break: keep-all; }
+
+.gis-meter { display: flex; flex-direction: column; gap: 4.5px; }
+.gis-mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+.gis-mtitle { font-size: 10.6px; font-weight: 800; color: var(--gis-gold-hi); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.gis-mtitle img { width: 13.5px; height: 13.5px; object-fit: contain; }
+.gis-mval { font-size: 10.2px; font-weight: 900; color: var(--accent-bright); white-space: nowrap; }
+.gis-track { height: 6.5px; border-radius: 999px; background: rgba(10, 12, 18, 0.70); border: 1px solid rgba(211, 188, 142, 0.28); overflow: hidden; }
+.gis-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gis-gold) 0%, var(--accent) 68%, var(--accent-bright) 100%); box-shadow: 0 0 10px var(--nebula-a); transition: width .28s ease; }
+.gis-fill.bond { background: linear-gradient(90deg, #d78fa2 0%, #f1b7b7 60%, #ffe6cc 100%); box-shadow: 0 0 10px rgba(241, 183, 183, 0.40); }
+.gis-ticks { display: flex; justify-content: space-between; font-size: 9.4px; color: rgba(236, 229, 216, 0.56); }
+.gis-ticks .on { color: var(--gis-gold-hi); font-weight: 800; }
+
+/* 右侧英雄与 1024px SDF 命座星图舞台 */
+.gis-hero {
+  position: relative; min-height: 468px;
+  display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+}
+.gis-con-canvas {
+  position: absolute; left: 44%; top: 50%; width: 428px; height: 428px;
+  transform: translate(-50%, -50%); pointer-events: none; z-index: 2;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.gis-con-rot { position: relative; width: 100%; height: 100%; transition: transform .35s ease; }
+.gis-con-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0.72; transition: opacity .35s ease; }
+.gis-con-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gis-screen.con-focus .gis-con-canvas { transform: translate(-50%, -50%) scale(1.06); }
+.gis-screen.con-focus .gis-con-art { opacity: 0.96; }
+.gis-screen.con-focus .gis-splash { opacity: 0.08; filter: blur(1.5px) saturate(0.6); pointer-events: none; }
+
+.gis-splash-wrap {
+  position: relative; z-index: 3; width: 100%; height: 100%;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 8px 80px 0 6px; pointer-events: none;
+}
+.gis-splash {
+  pointer-events: auto; max-width: 100%; max-height: 458px; width: auto; height: auto;
+  object-fit: contain; object-position: bottom center; cursor: zoom-in;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.52));
+  mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 90%, transparent 100%);
+  transition: opacity .35s ease, filter .35s ease, transform .25s ease;
+}
+.gis-splash:hover { transform: scale(1.015); }
+
+/* 最右侧靠边弧线 + 6 枚角色专属命座图标（静态无图标动效，点击联动星图点亮） */
+.gis-arc {
+  position: absolute; right: 15px; top: 20px; bottom: 20px; z-index: 5;
+  width: 68px; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+}
+.gis-arc-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.gis-cnode {
+  position: relative; z-index: 2;
+  width: 46px; height: 46px; border-radius: 50%; padding: 0; cursor: pointer; outline: none;
+  border: 1.4px solid rgba(211, 188, 142, 0.36);
+  background: radial-gradient(circle at 35% 30%, rgba(44, 48, 64, 0.90), rgba(18, 20, 28, 0.92));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36); user-select: none;
+}
+.gis-cnode:hover { border-color: var(--gis-gold-hi); }
+.gis-cnode:hover img { opacity: 0.88; }
+.gis-cnode.n1 { transform: translateX(6px); }
+.gis-cnode.n2 { transform: translateX(-4px); }
+.gis-cnode.n3 { transform: translateX(-10px); }
+.gis-cnode.n4 { transform: translateX(-10px); }
+.gis-cnode.n5 { transform: translateX(-4px); }
+.gis-cnode.n6 { transform: translateX(6px); }
+.gis-cnode::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1px dashed rgba(211, 188, 142, 0.28); pointer-events: none; }
+.gis-cnode img { width: 26px; height: 26px; object-fit: contain; opacity: 0.45; }
+.gis-cnode .clv {
+  position: absolute; left: -9px; bottom: -2px;
+  font-size: 8.8px; font-weight: 900; padding: 1px 4px; border-radius: 4px;
+  background: #1b1f2c; color: rgba(211, 188, 142, 0.72); border: 1px solid rgba(211, 188, 142, 0.34);
+}
+.gis-cnode.lit {
+  border-color: var(--accent-bright);
+  background: radial-gradient(circle at 35% 30%, var(--accent), var(--ring-core-bg));
+  box-shadow: 0 0 16px var(--nebula-a), 0 0 8px var(--accent), inset 0 0 8px rgba(255, 245, 224, 0.35);
+}
+.gis-cnode.lit::before { border-color: rgba(255, 245, 224, 0.48); }
+.gis-cnode.lit img { opacity: 1; filter: brightness(1.12) drop-shadow(0 0 4px #fff4d8); }
+.gis-cnode.lit .clv { background: var(--gis-ivory); color: var(--gis-slate); border-color: var(--gis-gold-hi); }
+
+.gis-star-lit { animation: gisStarTwinkle 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.gis-star-lit.d2 { animation-delay: -1.1s; }
+.gis-star-lit.d3 { animation-delay: -2.2s; }
+.gis-beam-new { stroke-dasharray: 700; stroke-dashoffset: 700; animation: gisBeamDraw .5s cubic-bezier(.2,.85,.3,1) forwards; }
+.gis-shock { transform-box: fill-box; transform-origin: center; animation: gisShock .7s cubic-bezier(.12,.82,.28,1) forwards; }
+@keyframes gisStarTwinkle { 0%, 100% { transform: scale(0.95); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes gisBeamDraw { to { stroke-dashoffset: 0; } }
+@keyframes gisShock { 0% { transform: scale(0.18); opacity: 0.95; } 100% { transform: scale(2.2); opacity: 0; } }
+
+/* 中段无缝分隔与当下见闻 */
+.gis-div { display: flex; align-items: center; gap: 12px; padding: 0 20px; margin: 2px 0; }
+.gis-div::before, .gis-div::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(211, 188, 142, 0.44), transparent); }
+.gis-div span { font-size: 10.8px; font-weight: 800; color: var(--gis-gold); letter-spacing: 0.14em; }
+
+.gis-live {
+  padding: 13px 20px 15px;
+  display: grid; grid-template-columns: 1.16fr 1fr; gap: 20px;
+  background: linear-gradient(180deg, rgba(14, 15, 22, 0.28), rgba(14, 15, 22, 0.44));
+}
+.gis-live-col { display: flex; flex-direction: column; gap: 10px; }
+.gis-note { display: flex; flex-direction: column; gap: 3px; }
+.gis-nlbl { font-size: 11.4px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 5px; }
+.gis-nlbl::before { content: "✦"; font-size: 9.5px; color: var(--accent-bright); }
+.gis-ntxt { font-size: 12.8px; line-height: 1.72; color: rgba(244, 238, 226, 0.92); margin: 0; }
+.gis-mood {
+  position: relative; padding: 11px 15px; border-radius: 9px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(14, 16, 24, 0.50));
+  border: 1px solid rgba(211, 188, 142, 0.26);
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+}
+.gis-mood::before { content: ""; position: absolute; left: 0; top: 13px; bottom: 13px; width: 2.5px; border-radius: 2px; background: linear-gradient(180deg, var(--accent-bright), var(--gis-gold)); }
+
+/* 底部 3 条纯原神实机「资料 · 角色故事」折叠卷 */
+.gis-stories {
+  padding: 11px 20px 18px; display: flex; flex-direction: column; gap: 8px;
+  background: rgba(12, 14, 20, 0.46);
+}
+details.gis-story {
+  border-radius: 9px; border: 1px solid rgba(211, 188, 142, 0.26);
+  background: rgba(24, 26, 36, 0.66); overflow: hidden;
+  transition: border-color .16s ease, background .16s ease;
+}
+details.gis-story:hover { border-color: rgba(211, 188, 142, 0.50); background: rgba(32, 34, 46, 0.76); }
+details.gis-story[open] { border-color: rgba(226, 202, 152, 0.56); background: rgba(22, 24, 34, 0.86); }
+details.gis-story.bond { border-color: rgba(224, 154, 168, 0.34); background: linear-gradient(90deg, rgba(58, 32, 42, 0.52), rgba(24, 26, 36, 0.66) 68%); }
+details.gis-story.bond[open] { border-color: rgba(238, 174, 186, 0.58); }
+details.gis-story > summary {
+  list-style: none; cursor: pointer; user-select: none; padding: 9.5px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+details.gis-story > summary::-webkit-details-marker { display: none; }
+details.gis-story[open] > summary { border-bottom: 1px solid rgba(211, 188, 142, 0.22); background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 64%); }
+details.gis-story.bond[open] > summary { border-bottom-color: rgba(224, 154, 168, 0.26); background: linear-gradient(90deg, rgba(224, 142, 160, 0.16), transparent 64%); }
+.gis-sl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.gis-sico {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(14, 16, 24, 0.74); border: 1px solid rgba(211, 188, 142, 0.44);
+  display: flex; align-items: center; justify-content: center;
+}
+.gis-sico img { width: 15px; height: 15px; object-fit: contain; opacity: 0.92; }
+details.gis-story.bond .gis-sico { border-color: rgba(238, 170, 184, 0.56); background: rgba(74, 34, 48, 0.74); }
+.gis-stitle { font-family: "Noto Serif SC", "STZhongsong", Georgia, serif; font-size: 13.2px; font-weight: 800; color: #f6efe0; letter-spacing: 0.03em; }
+details.gis-story.bond .gis-stitle { color: #fce4ea; }
+.gis-sr { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.gis-smeta { font-size: 10.8px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
+.gis-bseal {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.4px; font-weight: 800; color: #ffd9e2;
+  background: rgba(218, 126, 148, 0.18); border: 1px solid rgba(236, 162, 180, 0.44);
+}
+.gis-bseal img { width: 11px; height: 10px; object-fit: contain; }
+.gis-dm {
+  width: 20px; height: 20px; flex-shrink: 0; border: 1.2px solid rgba(211, 188, 142, 0.52);
+  background: rgba(14, 16, 24, 0.55); transform: rotate(45deg);
+  display: inline-flex; align-items: center; justify-content: center; transition: all .2s ease;
+}
+.gis-dm::after {
+  content: ""; width: 5.5px; height: 5.5px;
+  border-right: 1.5px solid var(--gis-gold-hi); border-bottom: 1.5px solid var(--gis-gold-hi);
+  transform: translate(-1px, -1px); transition: transform .2s ease, border-color .2s ease;
+}
+details.gis-story[open] > summary .gis-dm { background: var(--gis-ivory); border-color: var(--gis-gold-hi); }
+details.gis-story[open] > summary .gis-dm::after { border-color: var(--gis-slate); transform: rotate(180deg) translate(-1px, -1px); }
+details.gis-story.bond[open] > summary .gis-dm { background: #f5cbd5; border-color: #ffe3ea; }
+
+.gis-sbody { padding: 5px 16px 13px; display: flex; flex-direction: column; }
+.gis-srow { padding: 8px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22); display: flex; flex-direction: column; gap: 3px; }
+.gis-srow:last-child { border-bottom: none; padding-bottom: 2px; }
+.gis-srow b { font-size: 11.4px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 5px; }
+.gis-srow b::before { content: "✦"; font-size: 8.8px; color: var(--accent-bright); }
+details.gis-story.bond .gis-srow b { color: #f6b8c6; }
+details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
+.gis-srow span { font-size: 12.6px; line-height: 1.72; color: rgba(244, 238, 226, 0.90); }
+.gis-srow span b { display: inline; font-size: inherit; color: #fff8ea; }
+.gis-srow span b::before { content: none; }
+
+@media (max-width: 840px) {
+  .gis-stage { grid-template-columns: 1fr; }
+  .gis-attr { order: 2; padding: 14px 15px; background: rgba(14, 15, 22, 0.40); }
+  .gis-hero { order: 1; min-height: 360px; }
+  .gis-con-canvas { left: 45%; width: 326px; height: 326px; }
+  .gis-splash-wrap { padding-right: 74px; }
+  .gis-splash { max-height: 348px; }
+  .gis-live { grid-template-columns: 1fr; gap: 13px; padding: 12px 15px 14px; }
+  .gis-stories { padding: 10px 15px 15px; }
+}
+@media (max-width: 520px) {
+  .gis-inner { margin: 5px; }
+  .gis-topbar { padding: 9px 11px; }
+  .gis-hero { min-height: auto; flex-direction: column; align-items: center; justify-content: flex-start; padding: 8px 8px 12px; }
+  .gis-con-canvas { left: 50%; top: 146px; width: 260px; height: 260px; }
+  .gis-splash-wrap { padding: 0; height: 268px; justify-content: center; }
+  .gis-splash { max-height: 262px; }
+  .gis-arc { position: static; width: 100%; height: auto; flex-direction: row; justify-content: space-between; padding: 10px 6px 6px; }
+  .gis-arc-svg { display: none; }
+  .gis-cnode { width: 40px; height: 40px; transform: none !important; }
+  .gis-cnode img { width: 22px; height: 22px; }
+  .gis-cnode .clv { left: 50%; transform: translateX(-50%); bottom: -7px; font-size: 8.2px; padding: 0 3.5px; }
+  .gis-mhead { flex-wrap: wrap; row-gap: 2px; }
+  .gis-equip-pair { grid-template-columns: 1fr; }
+  .gis-smeta { display: none; }
+  .gis-stories { padding: 8px 10px 13px; }
+}
+
 </style>
 </head>
 <body>
@@ -1005,8 +1790,8 @@
     <p class="story-p">只见一顶缀着干梅花的深褐乾坤泰卦帽先探出栏杆，紧接着一袭玄红鎏金衣摆轻巧旋过屏风。<strong>胡桃</strong>双手背在身后，眼尾弯成两枚狡黠的月牙，绕着木桌转了半圈便自然地坐到你对面的长凳上，顺手还把两张散发着淡淡墨香与红梅脂粉气的宣传笺「啪」地按在了茶壶旁边。</p>
 
     <div class="gi-dlg">
+      <div class="gi-dlg-ava"><img class="js-ht-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao.png" alt="胡桃" /></div>
       <div class="gi-dlg-box">
-        <div class="gi-dlg-ava"><img class="js-ht-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao.png" alt="胡桃" /></div>
         <div>
           <div class="gi-dlg-hd"><img class="el-mini" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/pyro_color.png" alt="火" />胡桃 · 往生堂第七十七代堂主</div>
           <div class="gi-dlg-txt">“哟，大名鼎鼎的旅行者和小派蒙！这叫什么——有缘千里来吃面，不如顺带看看本堂主亲手题词的《秋冬平安礼单》？放心放心，今天不谈买卖也不发碑券，纯粹是碰见老朋友心情好，这顿水煮黑背鲈和绝云锅巴归本堂主请客！”</div>
@@ -1017,8 +1802,8 @@
     <p class="story-p">「请客」与「水煮黑背鲈」两个词刚一出口，派蒙整个人顿时从椅背旁拔高了半尺，连头顶那顶星芒小冠都仿佛跟着一亮。她嘴上虽还煞有介事地叉着腰嘀咕「胡桃突然请客该不会又藏着什么奇怪的打油诗吧」，眼睛却已经极其诚实地锁定了香菱从后厨端出来的第一只滚烫红釉砂锅——滚油浇在细嫩雪白的鱼片与青翠葱丝上，发出细密诱人的「滋啦」轻响，鲜辣香气瞬间漫满整座二楼雅间。香菱系着鹅黄围裙笑盈盈地替大家布好碗筷，顺口还热情嘱咐你们替她尝尝海灯节前夕刚试调的「金火椒香汁」，说若是够劲儿，明日就正式挂上万民堂的木牌。</p>
 
     <div class="gi-dlg player">
+      <div class="gi-dlg-ava"><img class="js-trav-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/lumine.png" alt="旅行者" /></div>
       <div class="gi-dlg-box">
-        <div class="gi-dlg-ava"><img class="js-trav-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/lumine.png" alt="旅行者" /></div>
         <div>
           <div class="gi-dlg-hd"><span class="js-trav-name">荧（旅行者）</span><img class="el-mini js-trav-el-ico" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="元素" /></div>
           <div class="gi-dlg-txt">“先说好，香菱的新菜我可以替你试，往生堂的买一送一礼券就不必偷偷塞进我行囊里了。……倒是方才路过玉京台时看见月海亭还亮着灯，甘雨忙了一整天，要不要捎一碟清心素菜等她下值？”</div>
@@ -1031,8 +1816,8 @@
     <p class="story-p">你话音才落，临街门廊那道细竹帘便被人轻柔地挑开一角，一抹清雅的冰蓝鎏金裙摆随之映入暖黄灯影。<strong>甘雨</strong>怀里还抱着用蓝绸细绳整整齐齐捆好的半叠月海亭商贸呈文，乌蓝发梢沾着一丝微凉山风，眉宇间藏着连续核验数十卷契约后的淡淡倦意。她原本只是下值路过绯云坡准备买份素包便回府歇息，未曾料到抬眼竟撞见你们与胡桃正围坐在热气腾腾的桌边，微微一怔之后，柔和的笑意便像春水般在清澈眼眸里荡漾开来。</p>
 
     <div class="gi-dlg">
+      <div class="gi-dlg-ava"><img class="js-gy-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu.png" alt="甘雨" /></div>
       <div class="gi-dlg-box">
-        <div class="gi-dlg-ava"><img class="js-gy-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu.png" alt="甘雨" /></div>
         <div>
           <div class="gi-dlg-hd"><img class="el-mini" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/cryo_color.png" alt="冰" />甘雨 · 月海亭总秘书</div>
           <div class="gi-dlg-txt">“旅行者、派蒙，还有胡桃堂主……没想到会在这里巧遇。玉京台关于归离原商路与群玉阁仪典的呈文方才核完最后一卷，天色已晚，若不打扰各位雅兴，我可以拼桌点一碟清炒绝云青菜与一盏清心茶吗？”</div>
@@ -1045,8 +1830,8 @@
     <p class="story-p">正说着，胡桃忽然耳朵微动，探出身子朝雕花木窗外瞥了一眼，顿时「咦」地轻呼一声，指尖隔着栏杆往街角古玩摊的方向遥遥一点。只见华灯初上的青石路旁，一袭玄金长衫的修长身影正负手而立，修长指节轻拈着一块泛着幽蓝微光的夜泊石原矿，神情沉静笃定得宛如正在审阅千年山河——不是往生堂客卿<strong>钟离</strong>又是何人？胡桃嘴角抽了抽，半真半假地替自家账房先生长叹了一口气，还没等她喊出声，钟离便似有所感地微微抬头望向二楼雅座，向摊主温和颔首致意后，不疾不徐地拾阶登楼而来。</p>
 
     <div class="gi-dlg">
+      <div class="gi-dlg-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/zhongli.png" alt="钟离" /></div>
       <div class="gi-dlg-box">
-        <div class="gi-dlg-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/zhongli.png" alt="钟离" /></div>
         <div>
           <div class="gi-dlg-hd"><img class="el-mini" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="岩" />钟离 · 往生堂客卿</div>
           <div class="gi-dlg-txt">“方才在三碗不过港听完一折《海山履云记》，途经绯云坡又见一块成色极佳的夜泊石，便多驻足片刻。既逢旅人、堂主与甘雨小姐同席品茗，钟离便叨扰一杯轻策嫩芽。只是……方才出门仓促，似又忘携摩拉。”</div>
@@ -1055,8 +1840,8 @@
     </div>
 
     <div class="gi-dlg">
+      <div class="gi-dlg-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/paimon.png" alt="派蒙" /></div>
       <div class="gi-dlg-box">
-        <div class="gi-dlg-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/paimon.png" alt="派蒙" /></div>
         <div>
           <div class="gi-dlg-hd"><img class="el-mini" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/teyvat.png" alt="向导" />派蒙 · 提瓦特第一向导</div>
           <div class="gi-dlg-txt">“唔哇——我就知道钟离出门肯定又忘了带钱袋！不过既然胡桃堂主难得豪爽请客，这顿水煮黑背鲈和香菱新调的金火椒香锅，派蒙可要替大家多吃两碗才不辜负这满桌香气呀！”</div>
@@ -1128,423 +1913,722 @@
     </details>
   </details>
 
-  <!-- 模块 05-A // 主角满配状态栏（外貌与着装上移左栏紧贴大立绘 · 下方补齐全部人物内核/行囊/七国声望） -->
+  <!-- 模块 05-A // 主角状态栏（方案 1 终极定稿 · 双子/衣装/七神像元素与命座全联动） -->
   <details class="gi-panel" id="s-protag" open>
     <summary>
       <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">旅人 · PROTAGONIST</span>主角状态栏 · <span class="js-trav-name">荧（旅行者）</span></span>
-      <span class="sum-r" id="travSumR">岩元素共鸣 · 战力 6 档 · AR 60</span>
+      <span class="sum-r" id="travSumR">岩元素共鸣 · 初始旅装 · 战力 6 档</span>
     </summary>
-    <div class="char-namecard-hd" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_liyue2.jpg')">
-      <div class="cn-id">
-        <div class="cn-ava"><img class="js-trav-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/lumine.png" alt="旅行者" /></div>
-        <div>
-          <div class="cn-kicker">FOURTH DESCENDER // TEYVAT TRAVELER</div>
-          <div class="cn-name"><span class="js-trav-name">荧（Lumine）</span><small>异乡的旅人</small></div>
-          <div class="cn-sub" id="travSub">第四降临者 · 当前共鸣：岩元素（荒星 / 岩潮叠嶂）｜ 兼容自设 OC</div>
-        </div>
-      </div>
-      <div class="cn-icons"><img class="cn-el js-trav-el-ico" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="元素" /><img class="cn-nat" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/teyvat.png" alt="星芒" /></div>
-    </div>
-
-    <div class="char-split">
-      <div class="char-core">
-        <div class="tag-row">
-          <span class="gi-chip hi">✦ 璃月港 · 绯云坡</span>
-          <span class="gi-chip">万民堂晚膳邀约</span>
-          <span class="gi-chip">荣誉骑士 / 璃月英雄</span>
-          <span class="gi-chip">尘歌壶已开启</span>
-        </div>
-
-        <div class="sw-box">
-          <div class="sw-row" id="travTwinBtns">
-            <span class="sw-lbl">旅人双子:</span>
-            <button type="button" class="sw-btn active" data-who="lumine">荧 (Lumine)</button>
-            <button type="button" class="sw-btn" data-who="aether">空 (Aether)</button>
-            <span class="sw-lbl" style="margin-left:6px">衣装:</span>
-            <button type="button" class="sw-btn active" data-costume="default">初始旅装</button>
-            <button type="button" class="sw-btn" data-costume="alt">复地重天</button>
-            <button type="button" class="sw-btn" data-costume="winter">冬狩夜巡</button>
+    <section class="gis-screen" id="gisCard_trav" data-elem="geo" data-gis-key="trav">
+      <div class="gis-nc-wash" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_liyue2.jpg')"></div>
+      <div class="gis-inner">
+        <header class="gis-topbar">
+          <div class="gis-crumb">
+            <div class="gis-elem-orb"><img class="js-trav-el-ico" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="元素" /></div>
+            <div class="gis-crumb-txt">
+              <div class="gis-crumb-path"><span id="travElemTop">岩元素</span><span class="sep">/</span><span class="js-trav-name">荧（旅行者）</span></div>
+              <div class="gis-crumb-sub" id="travSub">第四降临者 · 当前共鸣：岩元素（荒星 / 岩潮叠嶂）｜ 兼容自设 OC</div>
+            </div>
           </div>
-          <div class="sw-row" id="travElemBtns">
-            <span class="sw-lbl">七天神像共鸣:</span>
-            <button type="button" class="sw-btn" data-el="anemo"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/anemo_color.png" alt="" />风</button>
-            <button type="button" class="sw-btn active" data-el="geo"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="" />岩</button>
-            <button type="button" class="sw-btn" data-el="electro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/electro_color.png" alt="" />雷</button>
-            <button type="button" class="sw-btn" data-el="dendro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/dendro_color.png" alt="" />草</button>
-            <button type="button" class="sw-btn" data-el="hydro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/hydro_color.png" alt="" />水</button>
-            <button type="button" class="sw-btn" data-el="pyro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/pyro_color.png" alt="" />火</button>
+          <div class="gis-actions">
+            <button type="button" class="gis-ivory-btn" onclick="toggleGisConFocus('trav', this)"><span class="coin">✦</span><span class="js-con-lbl">命座星图</span></button>
+            <button type="button" class="gis-ivory-btn" onclick="openArtZoom('travStageImg', '旅行者 · 全身立绘鉴赏')"><span class="coin">镜</span><span>立绘鉴赏</span></button>
+          </div>
+        </header>
+
+        <div class="gis-stage">
+          <aside class="gis-attr">
+            <div class="gis-id-head">
+              <div class="gis-ava"><img class="js-trav-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/lumine.png" alt="旅行者" /></div>
+              <div class="gis-id-main">
+                <div class="gis-name-row">
+                  <span class="gis-name js-trav-name">荧</span>
+                  <span class="gis-epithet">异乡的旅人</span>
+                </div>
+                <div class="gis-stars-row">
+                  <span class="gis-stars">★★★★★</span>
+                  <span class="gis-con-pill"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/chapter_traveler.png" alt="旅人座" /><span id="gisConTag_trav">旅人座 · 六命</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gis-trav-ctrl">
+              <div class="gis-trow" id="travTwinBtns">
+                <span class="gis-tlbl">双子:</span>
+                <button type="button" class="gis-tbtn active" data-who="lumine">荧</button>
+                <button type="button" class="gis-tbtn" data-who="aether">空</button>
+                <span class="gis-tlbl" style="margin-left:4px">衣装:</span>
+                <button type="button" class="gis-tbtn active" data-costume="default">初始旅装</button>
+                <button type="button" class="gis-tbtn" data-costume="alt">复地重天</button>
+                <button type="button" class="gis-tbtn" data-costume="winter">冬狩夜巡</button>
+              </div>
+              <div class="gis-trow" id="travElemBtns">
+                <span class="gis-tlbl">神像共鸣:</span>
+                <button type="button" class="gis-tbtn" data-el="anemo"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/anemo_color.png" alt="" />风</button>
+                <button type="button" class="gis-tbtn active" data-el="geo"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="" />岩</button>
+                <button type="button" class="gis-tbtn" data-el="electro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/electro_color.png" alt="" />雷</button>
+                <button type="button" class="gis-tbtn" data-el="dendro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/dendro_color.png" alt="" />草</button>
+                <button type="button" class="gis-tbtn" data-el="hydro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/hydro_color.png" alt="" />水</button>
+                <button type="button" class="gis-tbtn" data-el="pyro"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/pyro_color.png" alt="" />火</button>
+              </div>
+            </div>
+
+            <div class="gis-zebra">
+              <div class="gis-zrow"><span class="k">身份与等阶</span><span class="v">第四降临者 · AR 60</span></div>
+              <div class="gis-zrow"><span class="k">命之座</span><span class="v" id="gisConName_trav">旅人座（已激活 6/6 层）</span></div>
+              <div class="gis-zrow"><span class="k">囊中资产</span><span class="v">248,600 摩拉 · 1,920 原石</span></div>
+            </div>
+
+            <div class="gis-equip-pair">
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_skyward_blade.png" alt="天空之刃" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">佩带武器</span><span class="gis-eq-name">天空之刃（精炼1）</span></div>
+              </div>
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/teapot.png" alt="尘歌壶" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">随身法器</span><span class="gis-eq-name">尘歌壶 · 风物之诗琴</span></div>
+              </div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle">✦ 提瓦特战力标尺 · Lv.06/12</span>
+                <span class="gis-mval">仙众 / 骑士团精英 · 5–7档</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill" style="width:50%"></div></div>
+              <div class="gis-ticks"><span class="on">凡人</span><span class="on">冒险家</span><span class="on">仙众</span><span>执行官</span><span>天理</span></div>
+            </div>
+          </aside>
+
+          <div class="gis-hero">
+            <div class="gis-con-canvas">
+              <div class="gis-con-rot" id="gisConRot_trav">
+                <img class="gis-con-art" id="gisConArt_trav" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/maps/PlayerGirl_Rock.png" alt="旅人座" />
+                <svg class="gis-con-svg" id="gisConSvg_trav" viewBox="0 0 1000 1000"></svg>
+              </div>
+            </div>
+            <div class="gis-splash-wrap">
+              <img class="gis-splash" id="travStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/lumine_default.png" alt="旅行者立绘" onclick="openArtZoom('travStageImg', '旅行者 · 全身立绘鉴赏')" />
+            </div>
+            <div class="gis-arc" id="gisArc_trav"></div>
           </div>
         </div>
 
-        <div class="power-card">
-          <div class="pw-top"><span class="pw-num">提瓦特战力标尺 · LV.<b>06</b>/12</span><span class="pw-rank">仙众 / 骑士团精英 · 5–7档</span></div>
-          <div class="pw-track-wrap">
-            <div class="pw-track"><div class="pw-fill" style="width:50%"></div><div class="pw-ticks"><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span></div><span class="pw-cursor" style="left:50%"><i>6</i></span></div>
-            <div class="pw-axis"><span style="left:0%">0 凡人</span><span style="left:25%">3 冒险家</span><span style="left:50%">6 精英/仙众</span><span style="left:75%">9 执行官</span><span style="left:100%">12 降临/天理</span></div>
+        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
+        <div class="gis-live">
+          <div class="gis-live-col">
+            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt" id="travLookText">浅金色齐肩短发配发间两朵洁白因提瓦特花，澄澈金瞳温润坚定，眉宇间沉淀着远行星海的清朗英气。</p></div>
+            <div class="gis-note"><span class="gis-nlbl">当前着装 · <span id="travStageCostume">初始旅装</span></span><p class="gis-ntxt" id="travOutfitText">白金镶边异乡旅人长裙、浅蓝流苏丝巾与鎏金护腕，脚踏白金饰扣短靴。</p></div>
+          </div>
+          <div class="gis-mood">
+            <span class="gis-nlbl">精神与当下姿态</span>
+            <p class="gis-ntxt">清爽松弛、傍晚逛街兴致正高，正靠坐万民堂二楼临窗木桌边替派蒙倒茶，体力充沛无元素淤积。<span class="stress-extra">脚尖自然微收保持着常年冒险的警觉本能，听着故人谈笑眉眼温和舒展。</span></p>
           </div>
         </div>
 
-        <div class="equip-strip">
-          <div class="equip-icos"><div class="equip-slot"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_skyward_blade.png" alt="天空之刃" /></div><div class="equip-slot"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/teapot.png" alt="尘歌壶" /></div></div>
-          <div><b>单手剑 · 天空之刃 (精炼1)</b> ｜ 随身法器：<b>尘歌壶</b> · 风物之诗琴<br>资产：<b>248,600 摩拉</b> ｜ 1,920 原石 ｜ 冒险等阶 AR 60</div>
-        </div>
-
-        <!-- 上移至左栏的外貌与着装，与右侧大立绘完全等高齐平！ -->
-        <div class="look-card">
-          <div class="look-row"><b>[外貌特征]</b><span id="travLookText">浅金色齐肩短发配发间两朵洁白因提瓦特花，澄澈金瞳温润坚定，眉宇间沉淀着远行星海的清朗英气。</span></div>
-          <div class="look-row"><b>[当前着装]</b><span id="travOutfitText">白金镶边异乡旅人长裙、浅蓝流苏丝巾与鎏金护腕，脚踏白金饰扣短靴（随右侧衣装切换实时同步）。</span></div>
-        </div>
-
-        <div class="live-note"><b>[精神与当下姿态]</b> 清爽松弛、傍晚逛街兴致正高，正靠坐万民堂二楼临窗木桌边替派蒙倒茶，体力充沛无元素淤积。<span class="stress-extra">脚尖自然微收保持着常年冒险的警觉本能，听着故人谈笑眉眼温和舒展。</span></div>
-      </div>
-
-      <div class="pedestal-card">
-        <div class="pedestal-stage" onclick="openArtZoom('travStageImg', '旅行者 · 全身立绘鉴赏')">
-          <img class="pedestal-con" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/teyvat.png" alt="" />
-          <span class="pedestal-tag-l" id="travStageEl">岩元素共鸣</span>
-          <span class="pedestal-tag-r" id="travStageCostume">初始旅装</span>
-          <img class="pedestal-art" id="travStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/lumine_default.png" alt="旅行者立绘" />
-          <span class="pedestal-zoom-tip">🔍 点击大图鉴赏</span>
-          <div class="pedestal-foot"><span>DESCENDER · IV</span><span>AR 60 · LV.90</span></div>
-        </div>
-        <div class="pedestal-dock">
-          <span style="font-size:10.6px;color:var(--ink-soft);font-weight:800">支持左侧自由切换双子 / 星海礼装 / 六元素共鸣</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="archive-wrap">
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 人物内核 · 武装元素力 · 性格与过往经历</span><span style="font-size:10px;color:var(--gold-deep)">TRAVELER CORE</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>武装与元素特性</b><span id="travElemDesc"><b>天空之刃 + 岩元素共鸣</b> — 无需神之眼即可引动七天神像之力，唤出荒星构筑地形与共鸣冲击，重岩护体稳健克敌。</span></div>
-          <div class="arc-kv"><b>性格特点</b><span>沉稳善良、偶带冷面吐槽幽默感，重诺守信，面对绝境与魔神威压亦绝不轻言退缩。</span></div>
-          <div class="arc-kv full"><b>核心驱动力</b><span>跨越七国风物寻找失散至亲的足迹，铭记提瓦特每一段不该被世界树抹去的相逢与契约，成为真正的「见证者」。</span></div>
-          <div class="arc-kv full"><b>当前目标与内心活动</b><span>在吃虎岩万民堂与胡桃、甘雨、钟离共进晚膳小憩，筹备两日后的群玉阁登阁仪典（防抢话开启时严禁代写主角内心台词）。</span></div>
-          <div class="arc-kv full"><b>随身行囊与过往经历</b><span>冒险之证×1、尘歌壶×1、苍天清风之翼、岩之寻宝罗盘、甜甜花酿鸡×4、杏仁豆腐×2、248,600 摩拉。自星落湖苏醒以来，先后平息蒙德风魔龙之乱、与璃月七星仙众共抗漩涡之魔神奥赛尔，足迹已遍及尘世诸国。</span></div>
+        <div class="gis-stories">
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色故事" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">旅人记录 · 5 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>武装与元素特性</b><span id="travElemDesc"><b>天空之刃 + 岩元素共鸣</b> — 无需神之眼即可引动七天神像之力，唤出荒星构筑地形与共鸣冲击，重岩护体稳健克敌。</span></div>
+              <div class="gis-srow"><b>性格特点</b><span>沉稳善良、偶带冷面吐槽幽默感，重诺守信，面对绝境与魔神威压亦绝不轻言退缩。</span></div>
+              <div class="gis-srow"><b>核心驱动力</b><span>跨越七国风物寻找失散至亲的足迹，铭记提瓦特每一段不该被世界树抹去的相逢与契约，成为真正的「见证者」。</span></div>
+              <div class="gis-srow"><b>当前目标与内心活动</b><span>在吃虎岩万民堂与胡桃、甘雨、钟离共进晚膳小憩，筹备两日后的群玉阁登阁仪典（防抢话开启时严禁代写主角内心台词）。</span></div>
+              <div class="gis-srow"><b>随身行囊与过往经历</b><span>冒险之证×1、尘歌壶×1、苍天清风之翼、岩之寻宝罗盘、甜甜花酿鸡×4、杏仁豆腐×2、248,600 摩拉。自星落湖苏醒以来，先后平息蒙德风魔龙之乱、与璃月七星仙众共抗漩涡之魔神奥赛尔，足迹已遍及尘世诸国。</span></div>
+            </div>
+          </details>
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="游历声望" /></span><span class="gis-stitle">游历声望 · 七国声望与尘世评价</span></span>
+              <span class="gis-sr"><span class="gis-smeta">七国声望 · 2 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>蒙德 / 璃月</b><span>西风骑士团荣誉骑士（满级）｜ 璃月港击退奥赛尔之英雄（满级 · 七星与仙众皆敬重）</span></div>
+              <div class="gis-srow"><b>稻妻 / 须弥 / 枫丹 / 纳塔</b><span>剑鱼二番队队长 ｜ 须弥初始贤者 ｜ 枫丹荣誉见证人 ｜ 纳塔巡火者盟友</span></div>
+            </div>
+          </details>
         </div>
       </div>
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 七国声望与尘世评价</span><span style="font-size:10px;color:var(--gold-deep)">REPUTATION</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>蒙德 / 璃月</b><span>西风骑士团荣誉骑士（满级）｜ 璃月港击退奥赛尔之英雄（满级 · 七星与仙众皆敬重）</span></div>
-          <div class="arc-kv"><b>稻妻 / 须弥 / 枫丹 / 纳塔</b><span>剑鱼二番队队长 ｜ 须弥初始贤者 ｜ 枫丹荣誉见证人 ｜ 纳塔巡火者盟友</span></div>
-        </div>
-      </div>
-    </div>
+    </section>
   </details>
 
-  <!-- 模块 05-B1 // 同行满配档案：胡桃（外貌+着装上移左栏紧贴大立绘 · 武装/性格/全量细节下沉档案） -->
+  <!-- 模块 05-B1 // 同行档案：胡桃（方案 1 终极定稿） -->
   <details class="gi-panel" id="s-comp" open>
     <summary>
-      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">同行 · COMPANION</span>同行档案：胡桃 <small style="opacity:.8">Hu Tao</small>（大画幅齐平展台 · 支持「宿雪桃红」切换）</span>
+      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">同行 · COMPANION</span>同行档案：胡桃 <small style="opacity:.8">Hu Tao</small>（实机角色与命之座展厅 · 支持「宿雪桃红」切换）</span>
       <span class="sum-r">火 · 长柄武器 ｜ 5★ · 战力 LV.<span id="htSumLv">05</span></span>
     </summary>
-    <div class="char-namecard-hd" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_hutao.jpg')">
-      <div class="cn-id">
-        <div class="cn-ava"><img class="js-ht-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao.png" alt="胡桃" /></div>
-        <div>
-          <div class="cn-kicker">WANGSHENG FUNERAL PARLOR // 77TH DIRECTOR</div>
-          <div class="cn-name">胡桃 <small>Hu Tao · 雪霁梅香</small></div>
-          <div class="cn-sub">往生堂第七十七代堂主 ｜ 命之座：引蝶座 · 火元素神之眼</div>
-        </div>
-      </div>
-      <div class="cn-icons"><img class="cn-el" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/pyro_color.png" alt="火" /><img class="cn-nat" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/liyue.png" alt="璃月" /></div>
-    </div>
+    <section class="gis-screen" id="gisCard_hutao" data-elem="pyro" data-gis-key="hutao">
+      <div class="gis-nc-wash" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_hutao.jpg')"></div>
+      <div class="gis-inner">
+        <header class="gis-topbar">
+          <div class="gis-crumb">
+            <div class="gis-elem-orb"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/pyro_color.png" alt="火" /></div>
+            <div class="gis-crumb-txt">
+              <div class="gis-crumb-path"><span>火元素</span><span class="sep">/</span><span>胡桃</span></div>
+              <div class="gis-crumb-sub">璃月 · 往生堂 · 引蝶座（Papilio Charontis）</div>
+            </div>
+          </div>
+          <div class="gis-actions">
+            <button type="button" class="gis-ivory-btn" id="htSkinToggleBtn" onclick="cycleGisSkin('hutao')"><span class="coin">衣</span><span id="htSkinTag">扮装 · 梅霁春行</span></button>
+            <button type="button" class="gis-ivory-btn" onclick="toggleGisConFocus('hutao', this)"><span class="coin">✦</span><span class="js-con-lbl">命座星图</span></button>
+            <button type="button" class="gis-ivory-btn" onclick="openArtZoom('htStageImg', '胡桃 · 全身立绘鉴赏')"><span class="coin">镜</span><span>立绘鉴赏</span></button>
+          </div>
+        </header>
 
-    <div class="char-split">
-      <div class="char-core">
-        <div class="power-card" id="htPowerMeter">
-          <div class="pw-top"><span class="pw-num">提瓦特战力标尺 · LV.<b class="m-val">05</b>/12</span><span class="pw-rank m-rank">秘传神之眼精锐 · 4–5档</span></div>
-          <div class="pw-track-wrap">
-            <div class="pw-track"><div class="pw-fill m-fill" style="width:41.67%"></div><div class="pw-ticks"><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span></div><span class="pw-cursor m-cur" style="left:41.67%"><i>5</i></span></div>
-            <div class="pw-axis"><span style="left:0%">0 凡人</span><span style="left:25%">3 冒险家</span><span style="left:50%">6 精英/仙众</span><span style="left:75%">9 执行官</span><span style="left:100%">12 降临/天理</span></div>
+        <div class="gis-stage">
+          <aside class="gis-attr">
+            <div class="gis-id-head">
+              <div class="gis-ava"><img class="js-ht-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao.png" alt="胡桃" /></div>
+              <div class="gis-id-main">
+                <div class="gis-name-row"><span class="gis-name">胡桃</span><span class="gis-epithet">雪霁梅香</span></div>
+                <div class="gis-stars-row">
+                  <span class="gis-stars">★★★★★</span>
+                  <span class="gis-con-pill"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/emblems/Hutao.png" alt="引蝶座" /><span id="gisConTag_hutao">引蝶座 · 一命</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gis-zebra">
+              <div class="gis-zrow"><span class="k">所属与身份</span><span class="v">往生堂第七十七代堂主</span></div>
+              <div class="gis-zrow"><span class="k">命之座</span><span class="v" id="gisConName_hutao">引蝶座（已激活 1/6 层）</span></div>
+              <div class="gis-zrow"><span class="k">血脉与神之眼</span><span class="v">人类（往生堂传人）· 火</span></div>
+            </div>
+
+            <div class="gis-equip-pair">
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_homa.png" alt="护摩之杖" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">佩带武器</span><span class="gis-eq-name">护摩之杖（精炼1）</span></div>
+              </div>
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/art_crimson.png" alt="炽烈的炎之魔女" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">圣遗物套装</span><span class="gis-eq-name">炽烈的炎之魔女 4 件套</span></div>
+              </div>
+            </div>
+
+            <div class="gis-meter" id="htPowerMeter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle">✦ 提瓦特战力标尺 · Lv.<b class="m-val">05</b>/12</span>
+                <span class="gis-mval m-rank">秘传神之眼精锐 · 4–5档</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill m-fill" style="width:41.67%"></div></div>
+              <div class="gis-ticks"><span class="on">凡人</span><span class="on">冒险家</span><span>仙众</span><span>执行官</span><span>天理</span></div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感等级 · Lv.8</span>
+                <span class="gis-mval">挚友知音（82%）</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill bond" style="width:82%"></div></div>
+              <div class="gis-ticks"><span class="on">Lv.1 初识</span><span class="on">Lv.3 熟稔</span><span class="on">Lv.6 信赖</span><span class="on">Lv.8 挚友</span><span>Lv.10 铭心</span></div>
+            </div>
+          </aside>
+
+          <div class="gis-hero">
+            <div class="gis-con-canvas">
+              <div class="gis-con-rot" id="gisConRot_hutao">
+                <img class="gis-con-art" id="gisConArt_hutao" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/maps/Hutao.png" alt="引蝶座" />
+                <svg class="gis-con-svg" id="gisConSvg_hutao" viewBox="0 0 1000 1000"></svg>
+              </div>
+            </div>
+            <div class="gis-splash-wrap">
+              <img class="gis-splash" id="htStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/hutao_default.png" alt="胡桃立绘" onclick="openArtZoom('htStageImg', '胡桃 · 全身立绘鉴赏')" />
+            </div>
+            <div class="gis-arc" id="gisArc_hutao"></div>
           </div>
         </div>
 
-        <div class="equip-strip">
-          <div class="equip-icos"><div class="equip-slot"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_homa.png" alt="护摩之杖" /></div><div class="equip-slot"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/art_crimson.png" alt="炽烈的炎之魔女" /></div></div>
-          <div><b>武器：护摩之杖（精炼1）</b> ｜ 圣遗物：<b>炽烈的炎之魔女 4 件套</b><br>命之座：引蝶座 C1（赤团开时斜飞去）｜ 种族：人类（往生堂传人）</div>
+        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
+        <div class="gis-live">
+          <div class="gis-live-col">
+            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">深棕及腰双马尾配齐刘海，绯红眸中映着独一无二的梅花状瞳孔，肤白纤巧、神采灵动。<span class="stress-extra">笑起来眼尾微扬，指尖常绕着一缕轻盈绯红蝶影。</span></p></div>
+            <div class="gis-note"><span class="gis-nlbl">当前着装 · <span id="htOutfitLbl">梅霁春行</span></span><p class="gis-ntxt" id="htOutfitText">深褐鎏金长襟唐装外套配暗红内衬、缀梅乾坤泰卦帽、红色盘扣短裤与白色长袜黑布鞋。</p></div>
+          </div>
+          <div class="gis-mood">
+            <span class="gis-nlbl">当下心绪与姿态</span>
+            <p class="gis-ntxt">兴致勃勃、眉眼弯弯，托着腮边晃脚尖边琢磨打油诗；豪爽请客吃水煮黑背鲈，顺便准备向钟离讨一段古岩掌故抵夜泊石账单。</p>
+          </div>
         </div>
 
-        <div class="bond-box">
-          <div class="bond-top"><span>✦ 好感羁绊阶梯（Lv.1–10）</span><b>好感 Lv.8 · 挚友知音 (82%)</b></div>
-          <div class="bond-steps"><span class="b-pill done">Lv.1 初识</span><span class="b-pill done">Lv.3 熟稔</span><span class="b-pill done">Lv.6 信赖</span><span class="b-pill hit">Lv.8 知音</span><span class="b-pill">Lv.10 铭心</span></div>
-          <div class="bond-bar"><i style="width:82%"></i></div>
-        </div>
-
-        <!-- 上移至左栏的外貌特征 + 当前着装（随右侧衣装切换同步） -->
-        <div class="look-card">
-          <div class="look-row"><b>[外貌特征]</b><span>深棕及腰双马尾配齐刘海，绯红眸中映着独一无二的梅花状瞳孔，肤白纤巧、神采灵动。<span class="stress-extra">笑起来眼尾微扬，指尖常绕着一缕轻盈绯红蝶影。</span></span></div>
-          <div class="look-row"><b>[当前着装]</b><span id="htOutfitText">深褐鎏金长襟唐装外套配暗红内衬、缀梅乾坤泰卦帽、红色盘扣短裤与白色长袜黑布鞋。</span></div>
-        </div>
-
-        <div class="live-note"><b>[当下心绪与姿态]</b> 兴致勃勃、眉眼弯弯，托着腮边晃脚尖边琢磨打油诗；豪爽请客吃水煮黑背鲈，顺便准备向钟离讨一段古岩掌故抵夜泊石账单。</div>
-      </div>
-
-      <div class="pedestal-card">
-        <div class="pedestal-stage" onclick="openArtZoom('htStageImg', '胡桃 · 全身立绘鉴赏')">
-          <img class="pedestal-con" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/con_hutao.png" alt="引蝶座" />
-          <span class="pedestal-tag-l">火 · 往生堂</span>
-          <span class="pedestal-tag-r" id="htSkinTag">梅霁春行</span>
-          <img class="pedestal-art" id="htStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/hutao_default.png" alt="胡桃立绘" />
-          <span class="pedestal-zoom-tip">🔍 点击大图鉴赏</span>
-          <div class="pedestal-foot"><span>PAPILIO CHARONTIS</span><span>5★ PYRO</span></div>
-        </div>
-        <div class="pedestal-dock" id="htSkinBtns">
-          <button type="button" class="skin-pill active" data-skin="default">常服 · 梅霁春行</button>
-          <button type="button" class="skin-pill" data-skin="winter">衣装 · 宿雪桃红</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="archive-wrap">
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 武装与元素力 · 性格特点 · 核心驱动力与能力</span><span style="font-size:10px;color:var(--gold-deep)">COMBAT &amp; PERSONA</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>武装与元素力</b><span>赤红「护摩之杖」｜ 火元素神之眼，精擅往生秘传「蝶引来生」枪法与「安神秘法」彼岸蝶舞烈焰。</span></div>
-          <div class="arc-kv"><b>性格特点</b><span>古灵精怪、妙语连珠、不拘世俗礼法；看似爱编顺口溜吓人，实则极其通透温柔，对生死仪轨一丝不苟。</span></div>
-          <div class="arc-kv full"><b>核心驱动力</b><span>守望阴阳边界之平衡，以豁达笑意化解世人对生死的畏惧，让每一位行至终途的灵魂都能体面安然地告别尘世。</span></div>
-          <div class="arc-kv full"><b>专长与秘术</b><span>往生堂秘传枪术、阴阳境界感知与渡魂仪轨、即兴打油诗创作、神出鬼没的街头宣传奇招。</span></div>
-        </div>
-      </div>
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 喜好、秘密、人际、特写、心理与今日备忘</span><span style="font-size:10px;color:var(--gold-deep)">BONDS &amp; NOTES</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>喜欢</b><span>水煮鱼、清蒸烤鱼、月亮高悬时写打油诗、和香菱行秋重云一起闹腾。</span></div>
-          <div class="arc-kv"><b>讨厌</b><span>把生死当作儿戏的不敬之徒、过于清汤寡水的苦药、刻板冷清的规矩。</span></div>
-          <div class="arc-kv full"><b>秘密与人际</b><span>虽常把钟离当成不谙账目的古董客卿打趣，实则隐约察觉其深不可测的底蕴却默契不破；与香菱情同姐妹，常在万民堂蹭试新菜，对七七从早年追着想「超度」化作如今小心照拂。</span></div>
-          <div class="arc-kv"><b>画面特写</b><span>手指轻转青瓷茶杯，红梅发簪随偏头动作微晃，眼底映着万民堂温暖的朱灯火光。</span></div>
-          <div class="arc-kv"><b>此刻心理</b><span>“嘿嘿，今天人齐菜香真痛快！待会儿钟离要是不讲一段压箱底的古事，这夜泊石的账可不能白放过！”</span></div>
-          <div class="arc-kv full"><b>随身携带 / 今日备忘</b><span>红梅诗词手札×1、往生堂宣传笺×6、小幽灵糖果盒 ｜ 备忘：晚膳后拉旅行者顺路去无妄坡看萤火。</span></div>
+        <div class="gis-stories">
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 4 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>武装与元素力</b><span>赤红「护摩之杖」｜ 火元素神之眼，精擅往生秘传「蝶引来生」枪法与「安神秘法」彼岸蝶舞烈焰。</span></div>
+              <div class="gis-srow"><b>性格特点</b><span>古灵精怪、妙语连珠、不拘世俗礼法；看似爱编顺口溜吓人，实则极其通透温柔，对生死仪轨一丝不苟。</span></div>
+              <div class="gis-srow"><b>核心驱动力</b><span>守望阴阳边界之平衡，以豁达笑意化解世人对生死的畏惧，让每一位行至终途的灵魂都能体面安然地告别尘世。</span></div>
+              <div class="gis-srow"><b>专长与秘术</b><span>往生堂秘传枪术、阴阳境界感知与渡魂仪轨、即兴打油诗创作、神出鬼没的街头宣传奇招。</span></div>
+            </div>
+          </details>
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、秘密与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>喜欢</b><span>水煮鱼、清蒸烤鱼、月亮高悬时写打油诗、和香菱行秋重云一起闹腾。</span></div>
+              <div class="gis-srow"><b>讨厌</b><span>把生死当作儿戏的不敬之徒、过于清汤寡水的苦药、刻板冷清的规矩。</span></div>
+              <div class="gis-srow"><b>秘密与人际</b><span>虽常把钟离当成不谙账目的古董客卿打趣，实则隐约察觉其深不可测的底蕴却默契不破；与香菱情同姐妹，常在万民堂蹭试新菜，对七七从早年追着想「超度」化作如今小心照拂。</span></div>
+              <div class="gis-srow"><b>画面特写</b><span>手指轻转青瓷茶杯，红梅发簪随偏头动作微晃，眼底映着万民堂温暖的朱灯火光。</span></div>
+              <div class="gis-srow"><b>此刻心理</b><span>“嘿嘿，今天人齐菜香真痛快！待会儿钟离要是不讲一段压箱底的古事，这夜泊石的账可不能白放过！”</span></div>
+              <div class="gis-srow"><b>随身携带与今日备忘</b><span>红梅诗词手札×1、往生堂宣传笺×6、小幽灵糖果盒 ｜ 备忘：晚膳后拉旅行者顺路去无妄坡看萤火。</span></div>
+            </div>
+          </details>
+          <details class="gis-story bond">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="尘世心语" /></span><span class="gis-stitle">尘世心语 · 私密状态与细节档案</span></span>
+              <span class="gis-sr"><span class="gis-bseal"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感 Lv.8 已启封</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>唇齿</b><span>唇色樱润，笑语连珠间偶带微辛花椒与清茶回甘。</span></div>
+              <div class="gis-srow"><b>衣襟</b><span id="htPrivCoat">深褐金绣立领唐装严整扣拢，盘扣精致端正。</span></div>
+              <div class="gis-srow"><b>腰臀</b><span>长摆下摆随步履轻扬，玄红短裤利落轻便。</span></div>
+              <div class="gis-srow"><b>腿部</b><span>小腿纤细匀称，着纯白中筒袜配红绳踝饰。</span></div>
+              <div class="gis-srow"><b>足履</b><span>轻巧深色云纹绣鞋，踏阶无声、步法轻捷如蝶。</span></div>
+              <div class="gis-srow"><b>私密状态</b><span>日常仪容端整洁净，无任何异常。</span></div>
+              <div class="gis-srow"><b>心防与亲近细节</b><span>表面大咧咧不怕生，真被重要的人认真夸奖或轻抚帽檐干梅花时，反而会难得耳尖发红、转而念起绕口令掩饰羞意。</span></div>
+            </div>
+          </details>
         </div>
       </div>
-      <div class="arc-sec priv">
-        <div class="arc-hd"><span>◆ 火漆封缄 · 贴身状态手记（平铺直阅）</span><span class="priv-seal">PRIVATE SEAL</span></div>
-        <div class="priv-grid">
-          <div class="priv-item"><b>唇齿</b><span>唇色樱润，笑语连珠间偶带微辛花椒与清茶回甘。</span></div>
-          <div class="priv-item"><b>衣襟</b><span id="htPrivCoat">深褐金绣立领唐装严整扣拢，盘扣精致端正。</span></div>
-          <div class="priv-item"><b>腰臀</b><span>长摆下摆随步履轻扬，玄红短裤利落轻便。</span></div>
-          <div class="priv-item"><b>腿部</b><span>小腿纤细匀称，着纯白中筒袜配红绳踝饰。</span></div>
-          <div class="priv-item"><b>足履</b><span>轻巧深色云纹绣鞋，踏阶无声、步法轻捷如蝶。</span></div>
-          <div class="priv-item"><b>私密状态</b><span>日常仪容端整洁净，无任何异常。</span></div>
-          <div class="priv-item full"><b>心防与亲近细节</b><span>表面大咧咧不怕生，真被重要的人认真夸奖或轻抚帽檐干梅花时，反而会难得耳尖发红、转而念起绕口令掩饰羞意。</span></div>
-        </div>
-      </div>
-    </div>
+    </section>
   </details>
 
-  <!-- 模块 05-B2 // 同行满配档案：甘雨（补齐完整档案 + 外貌/着装上移左栏紧贴大立绘！） -->
+  <!-- 模块 05-B2 // 同行档案：甘雨（方案 1 终极定稿） -->
   <details class="gi-panel" open>
     <summary>
-      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">同行 · COMPANION</span>同行档案：甘雨 <small style="opacity:.8">Ganyu</small>（大画幅齐平展台 · 支持「玄玉瑶芳」切换）</span>
+      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">同行 · COMPANION</span>同行档案：甘雨 <small style="opacity:.8">Ganyu</small>（实机角色与命之座展厅 · 支持「玄玉瑶芳」切换）</span>
       <span class="sum-r">冰 · 弓 ｜ 5★ · 仙兽血脉 · LV.06</span>
     </summary>
-    <div class="char-namecard-hd" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_ganyu.jpg')">
-      <div class="cn-id">
-        <div class="cn-ava"><img class="js-gy-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu.png" alt="甘雨" /></div>
-        <div>
-          <div class="cn-kicker">YUEHAI PAVILION // GENERAL SECRETARY</div>
-          <div class="cn-name">甘雨 <small>Ganyu · 循循守月</small></div>
-          <div class="cn-sub">月海亭总秘书 ｜ 命之座：仙麟座 · 冰元素神之眼 · 麒麟仙兽混血</div>
-        </div>
-      </div>
-      <div class="cn-icons"><img class="cn-el" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/cryo_color.png" alt="冰" /><img class="cn-nat" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/liyue.png" alt="璃月" /></div>
-    </div>
+    <section class="gis-screen" id="gisCard_ganyu" data-elem="cryo" data-gis-key="ganyu">
+      <div class="gis-nc-wash" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_ganyu.jpg')"></div>
+      <div class="gis-inner">
+        <header class="gis-topbar">
+          <div class="gis-crumb">
+            <div class="gis-elem-orb"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/cryo_color.png" alt="冰" /></div>
+            <div class="gis-crumb-txt">
+              <div class="gis-crumb-path"><span>冰元素</span><span class="sep">/</span><span>甘雨</span></div>
+              <div class="gis-crumb-sub">璃月 · 月海亭 · 仙麟座（Sinae Unicornis）</div>
+            </div>
+          </div>
+          <div class="gis-actions">
+            <button type="button" class="gis-ivory-btn" id="gySkinToggleBtn" onclick="cycleGisSkin('ganyu')"><span class="coin">衣</span><span id="gySkinTag">扮装 · 霜麟聚露</span></button>
+            <button type="button" class="gis-ivory-btn" onclick="toggleGisConFocus('ganyu', this)"><span class="coin">✦</span><span class="js-con-lbl">命座星图</span></button>
+            <button type="button" class="gis-ivory-btn" onclick="openArtZoom('gyStageImg', '甘雨 · 全身立绘鉴赏')"><span class="coin">镜</span><span>立绘鉴赏</span></button>
+          </div>
+        </header>
 
-    <div class="char-split">
-      <div class="char-core">
-        <div class="power-card">
-          <div class="pw-top"><span class="pw-num">提瓦特战力标尺 · LV.<b>06</b>/12</span><span class="pw-rank">三千年仙众精锐 · 6–7档</span></div>
-          <div class="pw-track-wrap">
-            <div class="pw-track"><div class="pw-fill" style="width:50%"></div><div class="pw-ticks"><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span></div><span class="pw-cursor" style="left:50%"><i>6</i></span></div>
-            <div class="pw-axis"><span style="left:0%">0 凡人</span><span style="left:25%">3 冒险家</span><span style="left:50%">6 精英/仙众</span><span style="left:75%">9 执行官</span><span style="left:100%">12 降临/天理</span></div>
+        <div class="gis-stage">
+          <aside class="gis-attr">
+            <div class="gis-id-head">
+              <div class="gis-ava"><img class="js-gy-ava" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu.png" alt="甘雨" /></div>
+              <div class="gis-id-main">
+                <div class="gis-name-row"><span class="gis-name">甘雨</span><span class="gis-epithet">循循守月</span></div>
+                <div class="gis-stars-row">
+                  <span class="gis-stars">★★★★★</span>
+                  <span class="gis-con-pill"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/emblems/Ganyu.png" alt="仙麟座" /><span id="gisConTag_ganyu">仙麟座 · 一命</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gis-zebra">
+              <div class="gis-zrow"><span class="k">所属与身份</span><span class="v">月海亭总秘书</span></div>
+              <div class="gis-zrow"><span class="k">命之座</span><span class="v" id="gisConName_ganyu">仙麟座（已激活 1/6 层）</span></div>
+              <div class="gis-zrow"><span class="k">血脉与神之眼</span><span class="v">人仙混血（麒麟）· 冰</span></div>
+            </div>
+
+            <div class="gis-equip-pair">
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_amos.png" alt="阿莫斯之弓" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">佩带武器</span><span class="gis-eq-name">阿莫斯之弓（精炼1）</span></div>
+              </div>
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/art_blizzard.png" alt="冰风迷途的勇士" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">圣遗物套装</span><span class="gis-eq-name">冰风迷途的勇士 4 件套</span></div>
+              </div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle">✦ 提瓦特战力标尺 · Lv.06/12</span>
+                <span class="gis-mval">三千年仙众精锐 · 6–7档</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill" style="width:50%"></div></div>
+              <div class="gis-ticks"><span class="on">凡人</span><span class="on">冒险家</span><span class="on">仙众</span><span>执行官</span><span>天理</span></div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感等级 · Lv.7</span>
+                <span class="gis-mval">温润信赖（74%）</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill bond" style="width:74%"></div></div>
+              <div class="gis-ticks"><span class="on">Lv.1 初识</span><span class="on">Lv.3 熟稔</span><span class="on">Lv.6 信赖</span><span>Lv.8 挚友</span><span>Lv.10 铭心</span></div>
+            </div>
+          </aside>
+
+          <div class="gis-hero">
+            <div class="gis-con-canvas">
+              <div class="gis-con-rot" id="gisConRot_ganyu">
+                <img class="gis-con-art" id="gisConArt_ganyu" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/maps/Ganyu.png" alt="仙麟座" />
+                <svg class="gis-con-svg" id="gisConSvg_ganyu" viewBox="0 0 1000 1000"></svg>
+              </div>
+            </div>
+            <div class="gis-splash-wrap">
+              <img class="gis-splash" id="gyStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/ganyu_default.png" alt="甘雨立绘" onclick="openArtZoom('gyStageImg', '甘雨 · 全身立绘鉴赏')" />
+            </div>
+            <div class="gis-arc" id="gisArc_ganyu"></div>
           </div>
         </div>
 
-        <div class="equip-strip">
-          <div class="equip-icos"><div class="equip-slot"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_amos.png" alt="阿莫斯之弓" /></div><div class="equip-slot"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/art_blizzard.png" alt="冰风迷途的勇士" /></div></div>
-          <div><b>武器：阿莫斯之弓（精炼1）</b> ｜ 圣遗物：<b>冰风迷途的勇士 4 件套</b><br>命之座：仙麟座 C1（饮露）｜ 血脉：人仙混血（麒麟）</div>
+        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
+        <div class="gis-live">
+          <div class="gis-live-col">
+            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">冰蓝长发柔顺垂落，头顶生有一对黑红纹路的精致麒麟角，紫金渐变瞳仁温润柔和，气质宛如月下雪莲。</p></div>
+            <div class="gis-note"><span class="gis-nlbl">当前着装 · <span id="gyOutfitLbl">霜麟聚露</span></span><p class="gis-ntxt" id="gyOutfitText">「霜麟聚露」常服：玄黑修身底衣配白蓝金绣云纹礼裙、冰蓝鎏金铃铛与白手套，仪态端庄清雅。</p></div>
+          </div>
+          <div class="gis-mood">
+            <span class="gis-nlbl">当下心绪与姿态</span>
+            <p class="gis-ntxt">刚审完玉京台数十卷商贸呈文，端着热清心茶轻抿一口，柔和眉眼间带着一丝难得下值后的松弛与浅浅倦意。</p>
+          </div>
         </div>
 
-        <div class="bond-box">
-          <div class="bond-top"><span>✦ 好感羁绊阶梯（Lv.1–10）</span><b>好感 Lv.7 · 温润信赖 (74%)</b></div>
-          <div class="bond-steps"><span class="b-pill done">Lv.1 初识</span><span class="b-pill done">Lv.3 熟稔</span><span class="b-pill done">Lv.6 信赖</span><span class="b-pill hit">Lv.7 温润</span><span class="b-pill">Lv.10 铭心</span></div>
-          <div class="bond-bar"><i style="width:74%"></i></div>
-        </div>
-
-        <!-- 上移至左栏的外貌特征 + 当前着装（随右侧衣装切换同步） -->
-        <div class="look-card">
-          <div class="look-row"><b>[外貌特征]</b><span>冰蓝长发柔顺垂落，头顶生有一对黑红纹路的精致麒麟角，紫金渐变瞳仁温润柔和，气质宛如月下雪莲。</span></div>
-          <div class="look-row"><b>[当前着装]</b><span id="gyOutfitText">「霜麟聚露」常服：玄黑修身底衣配白蓝金绣云纹礼裙、冰蓝鎏金铃铛与白手套，仪态端庄清雅。</span></div>
-        </div>
-
-        <div class="live-note"><b>[当下心绪与姿态]</b> 刚审完玉京台数十卷商贸呈文，端着热清心茶轻抿一口，柔和眉眼间带着一丝难得下值后的松弛与浅浅倦意。</div>
-      </div>
-
-      <div class="pedestal-card">
-        <div class="pedestal-stage" onclick="openArtZoom('gyStageImg', '甘雨 · 全身立绘鉴赏')">
-          <img class="pedestal-con" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/con_ganyu.png" alt="仙麟座" />
-          <span class="pedestal-tag-l">冰 · 月海亭</span>
-          <span class="pedestal-tag-r" id="gySkinTag">霜麟聚露</span>
-          <img class="pedestal-art" id="gyStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/ganyu_default.png" alt="甘雨立绘" />
-          <span class="pedestal-zoom-tip">🔍 点击大图鉴赏</span>
-          <div class="pedestal-foot"><span>SINAE UNICORNIS</span><span>5★ CRYO</span></div>
-        </div>
-        <div class="pedestal-dock" id="gySkinBtns">
-          <button type="button" class="skin-pill active" data-skin="default">常服 · 霜麟聚露</button>
-          <button type="button" class="skin-pill" data-skin="yu">衣装 · 玄玉瑶芳</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="archive-wrap">
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 武装与元素力 · 性格特点 · 核心驱动力与能力</span><span style="font-size:10px;color:var(--gold-deep)">COMBAT &amp; PERSONA</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>武装与元素力</b><span>阿莫斯之弓 ｜ 冰元素神之眼，凝霜化矢「霜华矢」千里贯敌，「降众天华」冰灵珠降雪护阵。</span></div>
-          <div class="arc-kv"><b>性格特点</b><span>温柔敬业、克己奉公、细心周到；总把璃月苍生置于己先，午间极易犯困打盹。</span></div>
-          <div class="arc-kv full"><b>核心驱动力</b><span>恪守三千年前与岩王帝君定下的契约，守护璃月万家灯火；也在与人世和旅人的相处中找回独属自己的归属感。</span></div>
-          <div class="arc-kv full"><b>专长与仙家阅历</b><span>统筹七星政务与商贸账册、超远距冰霜箭术、绝云间仙家秘法、对清心花品质一眼辨优劣。</span></div>
-        </div>
-      </div>
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 喜好、秘密、人际、特写、心理与今日备忘</span><span style="font-size:10px;color:var(--gold-deep)">BONDS &amp; NOTES</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>喜欢</b><span>清心花瓣、素炒山珍、午后在安静草坪小憩半刻、看到账册完美无错。</span></div>
-          <div class="arc-kv"><b>讨厌</b><span>油腻荤腥、有人偷摸自己的麒麟角、被留云借风真君当众翻出幼年圆滚滚的糗事。</span></div>
-          <div class="arc-kv full"><b>秘密与人际</b><span>因严格素食且在意腰身曲线，对幼年「滚下山坡卡住魔兽」的往事极度害羞；师承留云借风真君，与凝光、刻晴共事默契，对旅行者满怀安心感。</span></div>
-          <div class="arc-kv"><b>画面特写</b><span>双手轻捧温热白瓷茶杯，听见钟离忘带摩拉时掩唇轻笑，垂落的冰蓝发丝映出柔光。</span></div>
-          <div class="arc-kv"><b>此刻心理</b><span>“难得不用赶回月海亭加班……能和旅行者、胡桃还有帝君……咳，钟离先生一起喝杯茶，真好呀。”</span></div>
-          <div class="arc-kv full"><b>随身携带 / 今日备忘</b><span>月海亭商贸呈文×3、清心干花香囊、玉京台通行令 ｜ 备忘：明日辰时向凝光大人汇报群玉阁登阁仪典清单。</span></div>
+        <div class="gis-stories">
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 4 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>武装与元素力</b><span>阿莫斯之弓 ｜ 冰元素神之眼，凝霜化矢「霜华矢」千里贯敌，「降众天华」冰灵珠降雪护阵。</span></div>
+              <div class="gis-srow"><b>性格特点</b><span>温柔敬业、克己奉公、细心周到；总把璃月苍生置于己先，午间极易犯困打盹。</span></div>
+              <div class="gis-srow"><b>核心驱动力</b><span>恪守三千年前与岩王帝君定下的契约，守护璃月万家灯火；也在与人世和旅人的相处中找回独属自己的归属感。</span></div>
+              <div class="gis-srow"><b>专长与仙家阅历</b><span>统筹七星政务与商贸账册、超远距冰霜箭术、绝云间仙家秘法、对清心花品质一眼辨优劣。</span></div>
+            </div>
+          </details>
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、秘密与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>喜欢</b><span>清心花瓣、素炒山珍、午后在安静草坪小憩半刻、看到账册完美无错。</span></div>
+              <div class="gis-srow"><b>讨厌</b><span>油腻荤腥、有人偷摸自己的麒麟角、被留云借风真君当众翻出幼年圆滚滚的糗事。</span></div>
+              <div class="gis-srow"><b>秘密与人际</b><span>因严格素食且在意腰身曲线，对幼年「滚下山坡卡住魔兽」的往事极度害羞；师承留云借风真君，与凝光、刻晴共事默契，对旅行者满怀安心感。</span></div>
+              <div class="gis-srow"><b>画面特写</b><span>双手轻捧温热白瓷茶杯，听见钟离忘带摩拉时掩唇轻笑，垂落的冰蓝发丝映出柔光。</span></div>
+              <div class="gis-srow"><b>此刻心理</b><span>“难得不用赶回月海亭加班……能和旅行者、胡桃还有帝君……咳，钟离先生一起喝杯茶，真好呀。”</span></div>
+              <div class="gis-srow"><b>随身携带与今日备忘</b><span>月海亭商贸呈文×3、清心干花香囊、玉京台通行令 ｜ 备忘：明日辰时向凝光大人汇报群玉阁登阁仪典清单。</span></div>
+            </div>
+          </details>
+          <details class="gis-story bond">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="尘世心语" /></span><span class="gis-stitle">尘世心语 · 私密状态与细节档案</span></span>
+              <span class="gis-sr"><span class="gis-bseal"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感 Lv.7 已启封</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>唇齿</b><span>唇瓣淡粉温润，说话轻柔清甜，沾着清心花茶幽香。</span></div>
+              <div class="gis-srow"><b>衣襟</b><span id="gyPrivCoat">玄黑冰蓝云纹礼裙修身贴合，胸前金铃轻晃无声。</span></div>
+              <div class="gis-srow"><b>双角</b><span>黑红纹麒麟角极其敏感，平日绝不容外人随意触碰。</span></div>
+              <div class="gis-srow"><b>腿部</b><span>纤细修长，裹于深色连体暗纹袜裤之中，仪态优雅。</span></div>
+              <div class="gis-srow"><b>足履</b><span>着白金云纹系带短跟鞋，落步轻盈如踏霜雪。</span></div>
+              <div class="gis-srow"><b>私密状态</b><span>日常着装严密端整，清雅洁净无异常。</span></div>
+              <div class="gis-srow"><b>心防与亲近细节</b><span>外表永远是从容克制的月海亭总秘书，唯有面对极其信赖之人轻声叮嘱“别太勉强自己”时，才会悄悄红了耳尖、放下呈文靠在身侧安然小憩。</span></div>
+            </div>
+          </details>
         </div>
       </div>
-      <div class="arc-sec priv">
-        <div class="arc-hd"><span>◆ 火漆封缄 · 贴身状态手记（平铺直阅）</span><span class="priv-seal">PRIVATE SEAL</span></div>
-        <div class="priv-grid">
-          <div class="priv-item"><b>唇齿</b><span>唇瓣淡粉温润，说话轻柔清甜，沾着清心花茶幽香。</span></div>
-          <div class="priv-item"><b>衣襟</b><span id="gyPrivCoat">玄黑冰蓝云纹礼裙修身贴合，胸前金铃轻晃无声。</span></div>
-          <div class="priv-item"><b>双角</b><span>黑红纹麒麟角极其敏感，平日绝不容外人随意触碰。</span></div>
-          <div class="priv-item"><b>腿部</b><span>纤细修长，裹于深色连体暗纹袜裤之中，仪态优雅。</span></div>
-          <div class="priv-item"><b>足履</b><span>着白金云纹系带短跟鞋，落步轻盈如踏霜雪。</span></div>
-          <div class="priv-item"><b>私密状态</b><span>日常着装严密端整，清雅洁净无异常。</span></div>
-          <div class="priv-item full"><b>心防与亲近细节</b><span>外表永远是从容克制的月海亭总秘书，唯有面对极其信赖之人轻声叮嘱“别太勉强自己”时，才会悄悄红了耳尖、放下呈文靠在身侧安然小憩。</span></div>
-        </div>
-      </div>
-    </div>
+    </section>
   </details>
 
-  <!-- 模块 05-B3 // 同行满配档案：钟离（补齐完整档案 + 外貌/着装上移左栏） -->
+  <!-- 模块 05-B3 // 同行档案：钟离（方案 1 终极定稿） -->
   <details class="gi-panel">
     <summary>
-      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">同行 · COMPANION</span>同行档案：钟离 <small style="opacity:.8">Zhongli</small>（点击展开 · 满配大画幅档案）</span>
+      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">同行 · COMPANION</span>同行档案：钟离 <small style="opacity:.8">Zhongli</small>（点击展开 · 实机角色与命之座展厅）</span>
       <span class="sum-r">岩 · 长柄武器 ｜ 5★ 岩王帝君 · LV.10</span>
     </summary>
-    <div class="char-namecard-hd" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_zhongli.jpg')">
-      <div class="cn-id">
-        <div class="cn-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/zhongli.png" alt="钟离" /></div>
-        <div>
-          <div class="cn-kicker">WANGSHENG CONSULTANT // REX LAPIS</div>
-          <div class="cn-name">钟离 <small>Zhongli · 尘世闲游</small></div>
-          <div class="cn-sub">往生堂客卿 ｜ 命之座：岩王帝君座 · 契约之神</div>
-        </div>
-      </div>
-      <div class="cn-icons"><img class="cn-el" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="岩" /><img class="cn-nat" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/nations/liyue.png" alt="璃月" /></div>
-    </div>
-    <div class="char-split">
-      <div class="char-core">
-        <div class="power-card">
-          <div class="pw-top"><span class="pw-num">提瓦特战力标尺 · LV.<b>10</b>/12</span><span class="pw-rank">尘世七执政 · 武神 · 10–11档</span></div>
-          <div class="pw-track-wrap">
-            <div class="pw-track"><div class="pw-fill" style="width:83.33%"></div><div class="pw-ticks"><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span><span class="pw-tk"></span><span class="pw-tk major"></span></div><span class="pw-cursor" style="left:83.33%"><i>10</i></span></div>
-            <div class="pw-axis"><span style="left:0%">0 凡人</span><span style="left:25%">3 冒险家</span><span style="left:50%">6 精英/仙众</span><span style="left:75%">9 执行官</span><span style="left:100%">12 降临/天理</span></div>
+    <section class="gis-screen" id="gisCard_zhongli" data-elem="geo" data-gis-key="zhongli">
+      <div class="gis-nc-wash" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_zhongli.jpg')"></div>
+      <div class="gis-inner">
+        <header class="gis-topbar">
+          <div class="gis-crumb">
+            <div class="gis-elem-orb"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png" alt="岩" /></div>
+            <div class="gis-crumb-txt">
+              <div class="gis-crumb-path"><span>岩元素</span><span class="sep">/</span><span>钟离</span></div>
+              <div class="gis-crumb-sub">璃月 · 往生堂 · 岩王帝君座（Lapis Dei）</div>
+            </div>
+          </div>
+          <div class="gis-actions">
+            <button type="button" class="gis-ivory-btn" onclick="toggleGisConFocus('zhongli', this)"><span class="coin">✦</span><span class="js-con-lbl">命座星图</span></button>
+            <button type="button" class="gis-ivory-btn" onclick="openArtZoom('zlStageImg', '钟离 · 全身立绘鉴赏')"><span class="coin">镜</span><span>立绘鉴赏</span></button>
+          </div>
+        </header>
+
+        <div class="gis-stage">
+          <aside class="gis-attr">
+            <div class="gis-id-head">
+              <div class="gis-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/zhongli.png" alt="钟离" /></div>
+              <div class="gis-id-main">
+                <div class="gis-name-row"><span class="gis-name">钟离</span><span class="gis-epithet">尘世闲游</span></div>
+                <div class="gis-stars-row">
+                  <span class="gis-stars">★★★★★</span>
+                  <span class="gis-con-pill"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/emblems/Zhongli.png" alt="岩王帝君座" /><span id="gisConTag_zhongli">岩王帝君座 · 二命</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gis-zebra">
+              <div class="gis-zrow"><span class="k">所属与身份</span><span class="v">往生堂客卿</span></div>
+              <div class="gis-zrow"><span class="k">命之座</span><span class="v" id="gisConName_zhongli">岩王帝君座（已激活 2/6 层）</span></div>
+              <div class="gis-zrow"><span class="k">血脉与神之眼</span><span class="v">尘世七执政（岩神摩拉克斯）· 岩</span></div>
+            </div>
+
+            <div class="gis-equip-pair">
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_vortex.png" alt="贯虹之槊" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">佩带武器</span><span class="gis-eq-name">贯虹之槊（精炼1）</span></div>
+              </div>
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/artifacts/sets/RelicSet_15017.png" alt="千岩牢固" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">圣遗物套装</span><span class="gis-eq-name">千岩牢固 4 件套</span></div>
+              </div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle">✦ 提瓦特战力标尺 · Lv.10/12</span>
+                <span class="gis-mval">尘世七执政 · 武神 · 10–11档</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill" style="width:83.33%"></div></div>
+              <div class="gis-ticks"><span class="on">凡人</span><span class="on">冒险家</span><span class="on">仙众</span><span class="on">执行官</span><span>天理</span></div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感等级 · Lv.8</span>
+                <span class="gis-mval">尘世忘年交（85%）</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill bond" style="width:85%"></div></div>
+              <div class="gis-ticks"><span class="on">Lv.1 初识</span><span class="on">Lv.3 熟稔</span><span class="on">Lv.6 信赖</span><span class="on">Lv.8 挚友</span><span>Lv.10 铭心</span></div>
+            </div>
+          </aside>
+
+          <div class="gis-hero">
+            <div class="gis-con-canvas">
+              <div class="gis-con-rot" id="gisConRot_zhongli">
+                <img class="gis-con-art" id="gisConArt_zhongli" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/maps/Zhongli.png" alt="岩王帝君座" />
+                <svg class="gis-con-svg" id="gisConSvg_zhongli" viewBox="0 0 1000 1000"></svg>
+              </div>
+            </div>
+            <div class="gis-splash-wrap">
+              <img class="gis-splash" id="zlStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/zhongli_default.png" alt="钟离立绘" onclick="openArtZoom('zlStageImg', '钟离 · 全身立绘鉴赏')" />
+            </div>
+            <div class="gis-arc" id="gisArc_zhongli"></div>
           </div>
         </div>
-        <div class="equip-strip">
-          <div class="equip-icos"><div class="equip-slot"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/weapons/wp_vortex.png" alt="贯虹之槊" /></div></div>
-          <div><b>武器：贯虹之槊（长柄武器）</b> ｜ 命之座：岩王帝君座<br>身份：往生堂博学客卿（隐退之尘世岩神摩拉克斯）</div>
+
+        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
+        <div class="gis-live">
+          <div class="gis-live-col">
+            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">深棕渐变琥珀发尾长束于脑后，锐利深邃的鎏金琥珀瞳孔如古玉生光，身姿挺拔儒雅、气度沉厚如山。</p></div>
+            <div class="gis-note"><span class="gis-nlbl">当前着装 · 尘世闲游</span><p class="gis-ntxt">玄黑褐金织锦长摆燕尾礼服配暗金龙鳞纹衣襟、琉璃领针与玄色手套，端方雅致。</p></div>
+          </div>
+          <div class="gis-mood">
+            <span class="gis-nlbl">当下心绪与姿态</span>
+            <p class="gis-ntxt">端坐木椅品啜轻策嫩芽，面容从容含笑，正准备娓娓道来一段三千年前夜泊石与归离原的古岩旧闻。</p>
+          </div>
         </div>
-        <div class="bond-box">
-          <div class="bond-top"><span>✦ 好感羁绊阶梯（Lv.1–10）</span><b>好感 Lv.8 · 尘世忘年交 (85%)</b></div>
-          <div class="bond-steps"><span class="b-pill done">Lv.1 初识</span><span class="b-pill done">Lv.3 熟稔</span><span class="b-pill done">Lv.6 信赖</span><span class="b-pill hit">Lv.8 忘年</span><span class="b-pill">Lv.10 铭心</span></div>
-          <div class="bond-bar"><i style="width:85%"></i></div>
-        </div>
-        <div class="look-card">
-          <div class="look-row"><b>[外貌特征]</b><span>深棕渐变琥珀发尾长束于脑后，锐利深邃的鎏金琥珀瞳孔如古玉生光，身姿挺拔儒雅、气度沉厚如山。</span></div>
-          <div class="look-row"><b>[当前着装]</b><span>玄黑褐金织锦长摆燕尾礼服配暗金龙鳞纹衣襟、琉璃领针与玄色手套，端方雅致。</span></div>
-        </div>
-        <div class="live-note"><b>[当下心绪与姿态]</b> 端坐木椅品啜轻策嫩芽，面容从容含笑，正准备娓娓道来一段三千年前夜泊石与归离原的古岩旧闻。</div>
-      </div>
-      <div class="pedestal-card">
-        <div class="pedestal-stage" onclick="openArtZoom('zlStageImg', '钟离 · 全身立绘鉴赏')">
-          <img class="pedestal-con" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/con_zhongli.png" alt="岩王帝君座" />
-          <span class="pedestal-tag-l">岩 · 往生堂客卿</span>
-          <span class="pedestal-tag-r">尘世闲游</span>
-          <img class="pedestal-art" id="zlStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/zhongli_default.png" alt="钟离立绘" />
-          <span class="pedestal-zoom-tip">🔍 点击大图鉴赏</span>
-          <div class="pedestal-foot"><span>LAPIS DEI</span><span>5★ GEO</span></div>
-        </div>
-        <div class="pedestal-dock">
-          <span style="font-size:10.6px;color:var(--ink-soft);font-weight:800">常服 · 尘世闲游（往生堂客卿正装）</span>
-        </div>
-      </div>
-    </div>
-    <div class="archive-wrap">
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 武装与元素力 · 性格特点 · 核心驱动力与能力</span><span style="font-size:10px;color:var(--gold-deep)">REX LAPIS ARCHIVE</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>武装与元素力</b><span>贯虹之槊 ｜ 玉璋护盾坚不可摧，地心岩脊共鸣震荡，「天星」召陨石定乾坤，博通六千年岩之法则。</span></div>
-          <div class="arc-kv"><b>性格特点</b><span>渊博沉稳、礼数周全、重诺守约；对市井器物与古玉茶道极有讲究，唯独对「随身携带摩拉」一事始终缺乏概念。</span></div>
-          <div class="arc-kv full"><b>核心驱动力</b><span>卸下神明重担后以凡人客卿之身步入人间烟火，见证璃月七星与民众自立前行，同时将不该被磨损遗忘的契约与历史托付给「见证者」。</span></div>
-          <div class="arc-kv full"><b>专长与尘世阅历</b><span>通晓七国典章仪轨、古玉矿石鉴赏、茶道戏曲评鉴、契约缔结与岩元素权能掌控。</span></div>
-        </div>
-      </div>
-      <div class="arc-sec">
-        <div class="arc-hd"><span>◆ 喜好、秘密、人际、特写、心理与今日备忘</span><span style="font-size:10px;color:var(--gold-deep)">BONDS &amp; NOTES</span></div>
-        <div class="arc-grid">
-          <div class="arc-kv"><b>喜欢</b><span>品茗（尤爱轻策嫩芽）、听云堇与田铁嘴说书唱戏、赏鉴夜泊石、文火慢炖的腌笃鲜。</span></div>
-          <div class="arc-kv"><b>讨厌</b><span>海鲜（尤其忌惮触须黏滑的软体海产，源于魔神战争旧事）、背弃契约之人。</span></div>
-          <div class="arc-kv full"><b>秘密与人际</b><span>真实身份为退位隐世的尘世岩神摩拉克斯，旅行者与仙众心照不宣而默契守秘；对胡桃这位思维跳脱的年轻堂主颇感无奈却由衷欣赏其通透。</span></div>
-          <div class="arc-kv"><b>画面特写</b><span>玄色手套轻托青瓷茶盏，琥珀瞳仁映着桌上热气与窗外灯火，举手投足皆带千年从容气度。</span></div>
-          <div class="arc-kv"><b>此刻心理</b><span>“以一段归离原古岩旧闻换一盏热茶与满座欢声，倒也称得上一笔极为公允的契约。”</span></div>
-          <div class="arc-kv full"><b>随身携带 / 今日备忘</b><span>方才相中的夜泊石原矿、锦缎空钱袋、往生堂账房催单×1 ｜ 备忘：向众人讲述三千年前夜泊石旧事抵账。</span></div>
-        </div>
-      </div>
-      <div class="arc-sec priv">
-        <div class="arc-hd"><span>◆ 火漆封缄 · 仪容与贴身手记（平铺直阅）</span><span class="priv-seal">PRIVATE SEAL</span></div>
-        <div class="priv-grid">
-          <div class="priv-item"><b>神态</b><span>声线低沉醇厚，语速不疾不徐，笑意温和内敛。</span></div>
-          <div class="priv-item"><b>衣襟</b><span>玄黑褐金织锦燕尾礼服平整挺括，领针与袖扣一丝不苟。</span></div>
-          <div class="priv-item"><b>手部</b><span>修长双手常戴玄色手套，指尖萦绕极淡的岩金尘息。</span></div>
-          <div class="priv-item"><b>佩饰</b><span>腰后悬着一枚温润的岩元素神之眼饰坠与玄金流苏玉佩。</span></div>
-          <div class="priv-item"><b>足履</b><span>黑金暗纹高帮礼靴，步履沉稳如岳，不疾不徐。</span></div>
-          <div class="priv-item"><b>私密状态</b><span>仪容端方肃整，尘世客卿风度无懈可击。</span></div>
-          <div class="priv-item full"><b>心防与亲近细节</b><span>历经六千年沧桑磨损仍将诸事深藏心底，唯有在旅行者身旁共饮清茶、谈及旧友与山河往事时，才会流露出几分卸下防备的真切释然。</span></div>
+
+        <div class="gis-stories">
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 4 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>武装与元素力</b><span>贯虹之槊 ｜ 玉璋护盾坚不可摧，地心岩脊共鸣震荡，「天星」召陨石定乾坤，博通六千年岩之法则。</span></div>
+              <div class="gis-srow"><b>性格特点</b><span>渊博沉稳、礼数周全、重诺守约；对市井器物与古玉茶道极有讲究，唯独对「随身携带摩拉」一事始终缺乏概念。</span></div>
+              <div class="gis-srow"><b>核心驱动力</b><span>卸下神明重担后以凡人客卿之身步入人间烟火，见证璃月七星与民众自立前行，同时将不该被磨损遗忘的契约与历史托付给「见证者」。</span></div>
+              <div class="gis-srow"><b>专长与尘世阅历</b><span>通晓七国典章仪轨、古玉矿石鉴赏、茶道戏曲评鉴、契约缔结与岩元素权能掌控。</span></div>
+            </div>
+          </details>
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、秘密与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>喜欢</b><span>品茗（尤爱轻策嫩芽）、听云堇与田铁嘴说书唱戏、赏鉴夜泊石、文火慢炖的腌笃鲜。</span></div>
+              <div class="gis-srow"><b>讨厌</b><span>海鲜（尤其忌惮触须黏滑的软体海产，源于魔神战争旧事）、背弃契约之人。</span></div>
+              <div class="gis-srow"><b>秘密与人际</b><span>真实身份为退位隐世的尘世岩神摩拉克斯，旅行者与仙众心照不宣而默契守秘；对胡桃这位思维跳脱的年轻堂主颇感无奈却由衷欣赏其通透。</span></div>
+              <div class="gis-srow"><b>画面特写</b><span>玄色手套轻托青瓷茶盏，琥珀瞳仁映着桌上热气与窗外灯火，举手投足皆带千年从容气度。</span></div>
+              <div class="gis-srow"><b>此刻心理</b><span>“以一段归离原古岩旧闻换一盏热茶与满座欢声，倒也称得上一笔极为公允的契约。”</span></div>
+              <div class="gis-srow"><b>随身携带与今日备忘</b><span>方才相中的夜泊石原矿、锦缎空钱袋、往生堂账房催单×1 ｜ 备忘：向众人讲述三千年前夜泊石旧事抵账。</span></div>
+            </div>
+          </details>
+          <details class="gis-story bond">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="尘世心语" /></span><span class="gis-stitle">尘世心语 · 私密状态与细节档案</span></span>
+              <span class="gis-sr"><span class="gis-bseal"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感 Lv.8 已启封</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>神态</b><span>声线低沉醇厚，语速不疾不徐，笑意温和内敛。</span></div>
+              <div class="gis-srow"><b>衣襟</b><span>玄黑褐金织锦燕尾礼服平整挺括，领针与袖扣一丝不苟。</span></div>
+              <div class="gis-srow"><b>手部</b><span>修长双手常戴玄色手套，指尖萦绕极淡的岩金尘息。</span></div>
+              <div class="gis-srow"><b>佩饰</b><span>腰后悬着一枚温润的岩元素神之眼饰坠与玄金流苏玉佩。</span></div>
+              <div class="gis-srow"><b>足履</b><span>黑金暗纹高帮礼靴，步履沉稳如岳，不疾不徐。</span></div>
+              <div class="gis-srow"><b>私密状态</b><span>仪容端方肃整，尘世客卿风度无懈可击。</span></div>
+              <div class="gis-srow"><b>心防与亲近细节</b><span>历经六千年沧桑磨损仍将诸事深藏心底，唯有在旅行者身旁共饮清茶、谈及旧友与山河往事时，才会流露出几分卸下防备的真切释然。</span></div>
+            </div>
+          </details>
         </div>
       </div>
-    </div>
+    </section>
   </details>
 
-  <!-- 随行派蒙与仙灵栏 -->
-  <details class="gi-panel" open>
+  <!-- 模块 05-B4 // 同行档案：派蒙（取消旅伴栏，正式升级为完整同行角色状态栏！） -->
+  <details class="gi-panel">
     <summary>
-      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">旅伴 · COMPANION PET</span>随行旅伴 · <span id="petTitleHd">派蒙（提瓦特最好的向导）</span></span>
-      <span class="sum-r">饱腹度 78% · 随时在线吐槽</span>
+      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">同行 · COMPANION</span>同行档案：派蒙 <small style="opacity:.8">Paimon</small>（点击展开 · 提瓦特第一向导完整档案）</span>
+      <span class="sum-r">星海 · 浮游伴行 ｜ 唯一挚友 · LV.01</span>
     </summary>
-    <div class="pet-bar">
-      <div class="pet-stage"><img id="petImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/paimon_card.png" alt="派蒙" /></div>
-      <div class="pet-info">
-        <b id="petName">派蒙 · 提瓦特第一向导（非应急食品！）</b>
-        <p id="petDesc">漂浮在旅人肩头的神秘小白毛，精通七国美食地图与摩拉记账，一闻到万民堂的锅气就会自动加速。</p>
-        <div class="sw-row" id="petBtns">
-          <button type="button" class="sw-btn active" data-p="paimon">派蒙</button>
-          <button type="button" class="sw-btn" data-p="blue">迷你仙灵·露草</button>
-          <button type="button" class="sw-btn" data-p="rose">迷你仙灵·薄红</button>
-          <button type="button" class="sw-btn" data-p="gold">迷你仙灵·郁金</button>
-          <button type="button" class="sw-btn" data-p="endora">纯水·嫣朵拉</button>
+    <section class="gis-screen" id="gisCard_paimon" data-elem="star" data-gis-key="paimon">
+      <div class="gis-nc-wash" style="background-image:url('https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/namecards/nc_paimon_star.png')"></div>
+      <div class="gis-inner">
+        <header class="gis-topbar">
+          <div class="gis-crumb">
+            <div class="gis-elem-orb"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_paimon.png" alt="派蒙" /></div>
+            <div class="gis-crumb-txt">
+              <div class="gis-crumb-path"><span>星海元素</span><span class="sep">/</span><span>派蒙</span></div>
+              <div class="gis-crumb-sub">提瓦特 · 星海旅伴 · 旅人同行印记（Best Travel Companion）</div>
+            </div>
+          </div>
+          <div class="gis-actions">
+            <button type="button" class="gis-ivory-btn" onclick="toggleGisConFocus('paimon', this)"><span class="coin">✦</span><span class="js-con-lbl">命座星图</span></button>
+            <button type="button" class="gis-ivory-btn" onclick="openArtZoom('pmStageImg', '派蒙 · 全身立绘鉴赏')"><span class="coin">镜</span><span>立绘鉴赏</span></button>
+          </div>
+        </header>
+
+        <div class="gis-stage">
+          <aside class="gis-attr">
+            <div class="gis-id-head">
+              <div class="gis-ava"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/paimon.png" alt="派蒙" /></div>
+              <div class="gis-id-main">
+                <div class="gis-name-row"><span class="gis-name">派蒙</span><span class="gis-epithet">星海向导</span></div>
+                <div class="gis-stars-row">
+                  <span class="gis-stars">★★★★★</span>
+                  <span class="gis-con-pill"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/chapter_traveler.png" alt="旅人同行印记" /><span id="gisConTag_paimon">旅人同行印记 · 六命</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="gis-zebra">
+              <div class="gis-zrow"><span class="k">所属与身份</span><span class="v">提瓦特第一向导（绝非应急食品！）</span></div>
+              <div class="gis-zrow"><span class="k">命之座</span><span class="v" id="gisConName_paimon">旅人同行印记（已激活 6/6 层）</span></div>
+              <div class="gis-zrow"><span class="k">血脉与特性</span><span class="v">神秘星海浮游精灵 · 星海</span></div>
+            </div>
+
+            <div class="gis-equip-pair">
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/mora.png" alt="星海记账小本本" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">随身法宝</span><span class="gis-eq-name">星海记账小本本</span></div>
+              </div>
+              <div class="gis-eq-item">
+                <div class="gis-rtile"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/kamera_1.png" alt="留影机" /></div>
+                <div class="gis-eq-txt"><span class="gis-eq-lbl">贴身行囊</span><span class="gis-eq-name">秘密藏靴摩拉袋 &amp; 留影机</span></div>
+              </div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle">✦ 提瓦特战力标尺 · Lv.01/12</span>
+                <span class="gis-mval">星海向导 · 美食与后勤雷达 · 1档</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill" style="width:8.33%"></div></div>
+              <div class="gis-ticks"><span class="on">凡人</span><span>冒险家</span><span>仙众</span><span>执行官</span><span>天理</span></div>
+            </div>
+
+            <div class="gis-meter">
+              <div class="gis-mhead">
+                <span class="gis-mtitle"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感等级 · Lv.10</span>
+                <span class="gis-mval">唯一挚友（100%）</span>
+              </div>
+              <div class="gis-track"><div class="gis-fill bond" style="width:100%"></div></div>
+              <div class="gis-ticks"><span class="on">Lv.1 初识</span><span class="on">Lv.3 熟稔</span><span class="on">Lv.6 信赖</span><span class="on">Lv.8 挚友</span><span class="on">Lv.10 铭心</span></div>
+            </div>
+          </aside>
+
+          <div class="gis-hero">
+            <div class="gis-con-canvas">
+              <div class="gis-con-rot" id="gisConRot_paimon">
+                <img class="gis-con-art" id="gisConArt_paimon" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/maps/Paimon.png" alt="旅人同行印记" />
+                <svg class="gis-con-svg" id="gisConSvg_paimon" viewBox="0 0 1000 1000"></svg>
+              </div>
+            </div>
+            <div class="gis-splash-wrap">
+              <img class="gis-splash" id="pmStageImg" src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/paimon_full.png" alt="派蒙立绘" onclick="openArtZoom('pmStageImg', '派蒙 · 全身立绘鉴赏')" />
+            </div>
+            <div class="gis-arc" id="gisArc_paimon"></div>
+          </div>
+        </div>
+
+        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
+        <div class="gis-live">
+          <div class="gis-live-col">
+            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">雪白齐耳短发配一枚悬浮鎏金王冠与深蓝星芒发夹，深邃星空紫黑大眼睛水灵灵的，娇小身躯能自如漂浮在旅行者肩头左右。</p></div>
+            <div class="gis-note"><span class="gis-nlbl">当前着装 · 璀璨星河披风</span><p class="gis-ntxt">白金镶边泡泡袖连体旅装、深蓝璀璨星河披风（尾端洒满细碎星尘微光）与带金扣的白金小短靴。</p></div>
+          </div>
+          <div class="gis-mood">
+            <span class="gis-nlbl">当下心绪与姿态</span>
+            <p class="gis-ntxt">闻到水煮黑背鲈与金火椒香锅的香气瞬间双眼放光，在餐桌上方兴奋地原地转了半圈，一边替你盘点今晚菜单一边警惕地盯着胡桃有没有偷塞往生堂优惠券。</p>
+          </div>
+        </div>
+
+        <div class="gis-stories">
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 法宝、性格与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 3 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>随身法宝与特性</b><span>自由悬浮飞行、七国美食方位嗅觉、精准起外号天赋、绝境不离不弃的陪伴。</span></div>
+              <div class="gis-srow"><b>性格特点</b><span>直率话痨、贪吃爱财、反应夸张却心地极其柔软；嘴上爱斗嘴吐槽，关键时刻永远第一个飞到旅行者身边打气。</span></div>
+              <div class="gis-srow"><b>核心驱动力</b><span>陪着旅行者走遍提瓦特七国，寻找失散的至亲，也品尝世间每一道热腾腾的美味佳肴。</span></div>
+            </div>
+          </details>
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、特写与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 5 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>喜欢</b><span>蜜酱胡萝卜煎肉、水煮黑背鲈、亮晶晶的摩拉与宝箱、和旅行者一起看遍七国风景。</span></div>
+              <div class="gis-srow"><b>讨厌</b><span>被人叫「应急食品」、饿肚子、和旅行者分开太久。</span></div>
+              <div class="gis-srow"><b>画面特写</b><span>双手捧着比脸还大的瓷碗，嘴角沾着一点红油鲜汁，星河披风随着晃动的小靴子洒下点点金芒。</span></div>
+              <div class="gis-srow"><b>此刻心理</b><span>“嘿嘿，胡桃请客的万民堂大餐绝对不能客气！不过待会儿可要盯紧钟离，别让他把夜泊石账单也算在旅行者头上呀！”</span></div>
+              <div class="gis-srow"><b>随身携带与今日备忘</b><span>星海记账小本本、秘密藏靴摩拉袋、七国美食笔记 ｜ 备忘：绝不放过香菱新调的金火椒香锅！</span></div>
+            </div>
+          </details>
+          <details class="gis-story bond">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="尘世心语" /></span><span class="gis-stitle">尘世心语 · 伴行细节与心防档案</span></span>
+              <span class="gis-sr"><span class="gis-bseal"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="好感" />好感 Lv.10 已启封</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>状态速写</b><span>精力充沛、浮空高度比平时高了半尺，完全被满桌菜香吸引。</span></div>
+              <div class="gis-srow"><b>衣襟</b><span>白金泡泡袖连体旅装干干净净，靴筒里悄悄藏着一袋亮晶晶的小私房摩拉。</span></div>
+              <div class="gis-srow"><b>心防与亲近细节</b><span>平时大大咧咧爱斗嘴，但只要察觉旅行者情绪低落或身陷险境，就会立刻慌慌张张飞到面前牵住你的衣角，绝不肯离开半步。</span></div>
+            </div>
+          </details>
         </div>
       </div>
-    </div>
+    </section>
   </details>
 
   <!-- 模块 06 // 地脉记忆手记 -->
@@ -1677,8 +2761,7 @@ function updateHutaoPower(v) {
   m.querySelector('.m-val').textContent = String(lv).padStart(2, '0');
   m.querySelector('.m-rank').textContent = tier[2];
   m.querySelector('.m-fill').style.width = pct;
-  m.querySelector('.m-cur').style.left = pct;
-  m.querySelector('.m-cur i').textContent = lv;
+  const cur = m.querySelector('.m-cur'); if (cur) { cur.style.left = pct; cur.querySelector('i').textContent = lv; }
 }
 
 const ATLAS_DATA = {"world": {"file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/world/teyvat_world.jpg", "w": 5376, "h": 4608, "tilePx": 256, "minX": -7, "maxX": 10, "minY": -6, "maxY": 14}, "regions": {"liyue_harbor": {"id": "liyue_harbor", "name": "璃月港城区", "en": "LIYUE HARBOR", "nation": "璃月", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_liyue_harbor.jpg", "w": 1540, "h": 700, "worldRect": [3642.9, 2900.5, 3896.3, 3015.7], "defaultFocus": [45.0, 56.0], "defaultZoom": 1.24, "landmarks": [{"id": "ly_chihu_wanmin", "name": "吃虎岩 · 万民堂", "type": "spot", "pct": [56.0, 66.0], "worldPx": [3784.8, 2976.5]}, {"id": "ly_sanwan", "name": "吃虎岩 · 三碗不过港", "type": "spot", "pct": [52.5, 60.5], "worldPx": [3775.9, 2970.2]}, {"id": "ly_wangsheng", "name": "绯云坡 · 往生堂", "type": "landmark", "pct": [49.2, 54.5], "worldPx": [3767.6, 2963.3]}, {"id": "ly_feiyun", "name": "绯云坡 · 琉璃亭与新月轩", "type": "spot", "pct": [44.5, 47.0], "worldPx": [3755.7, 2954.6]}, {"id": "ly_yujing_plaza", "name": "玉京台广场", "type": "landmark", "pct": [38.5, 61.5], "worldPx": [3740.5, 2971.3]}, {"id": "ly_yuehai", "name": "玉京台 · 月海亭", "type": "landmark", "pct": [31.0, 53.0], "worldPx": [3721.5, 2961.6]}, {"id": "ly_bubu", "name": "不卜庐", "type": "spot", "pct": [34.5, 20.5], "worldPx": [3730.3, 2924.1]}, {"id": "ly_north_dock", "name": "璃月港北码头", "type": "dock", "pct": [47.5, 34.0], "worldPx": [3763.3, 2939.7]}, {"id": "ly_south_dock", "name": "璃月港南码头", "type": "dock", "pct": [68.5, 77.5], "worldPx": [3816.5, 2989.8]}, {"id": "ly_tianheng", "name": "天衡山山口", "type": "waypoint", "pct": [17.0, 34.0], "worldPx": [3686.0, 2939.7]}]}, "mondstadt": {"id": "mondstadt", "name": "蒙德城与果酒湖", "en": "MONDSTADT", "nation": "蒙德", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_mondstadt.jpg", "w": 1540, "h": 700, "worldRect": [3827.2, 2168.3, 4334.1, 2398.7], "defaultFocus": [48.0, 42.0], "defaultZoom": 1.08, "landmarks": [{"id": "md_cathedral", "name": "西风大教堂", "type": "landmark", "pct": [34.8, 23.5], "worldPx": [4003.6, 2222.4]}, {"id": "md_plaza", "name": "风神像广场", "type": "statue", "pct": [38.8, 28.2], "worldPx": [4023.9, 2233.3]}, {"id": "md_hq", "name": "西风骑士团总部", "type": "landmark", "pct": [40.2, 36.8], "worldPx": [4031.0, 2253.1]}, {"id": "md_fountain", "name": "蒙德城 · 喷泉广场与猫尾酒馆", "type": "spot", "pct": [45.8, 34.2], "worldPx": [4059.4, 2247.1]}, {"id": "md_bridge", "name": "蒙德城正门石桥", "type": "waypoint", "pct": [50.2, 38.8], "worldPx": [4081.7, 2257.7]}, {"id": "md_whispering", "name": "低语森林", "type": "waypoint", "pct": [50.5, 16.5], "worldPx": [4083.2, 2206.3]}, {"id": "md_windrise", "name": "风起地 · 七天神像与巨橡", "type": "statue", "pct": [65.5, 69.5], "worldPx": [4159.2, 2328.4]}, {"id": "md_springvale", "name": "清泉镇", "type": "spot", "pct": [46.5, 71.0], "worldPx": [4062.9, 2331.9]}, {"id": "md_wolvendom", "name": "奔狼领 · 北风狼试炼场", "type": "waypoint", "pct": [15.4, 63.0], "worldPx": [3905.3, 2313.5]}, {"id": "md_winery", "name": "晨曦酒庄", "type": "landmark", "pct": [22.3, 87.8], "worldPx": [3940.2, 2370.6]}, {"id": "md_thousand_winds", "name": "千风神殿", "type": "landmark", "pct": [88.0, 24.2], "worldPx": [4273.3, 2224.1]}]}, "inazuma": {"id": "inazuma", "name": "稻妻 · 鸣神岛", "en": "INAZUMA · NARUKAMI", "nation": "稻妻", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_inazuma.jpg", "w": 1540, "h": 700, "worldRect": [4608.0, 3407.4, 5171.2, 3663.4], "defaultFocus": [56.0, 56.0], "defaultZoom": 1.0, "landmarks": [{"id": "iz_shrine", "name": "鸣神大社 · 神樱树", "type": "landmark", "pct": [58.8, 11.2], "worldPx": [4939.2, 3436.1]}, {"id": "iz_aroumi", "name": "荒海古遗迹", "type": "waypoint", "pct": [51.5, 5.8], "worldPx": [4898.0, 3422.2]}, {"id": "iz_ritou", "name": "离岛 · 勘定奉行码头", "type": "dock", "pct": [33.0, 19.5], "worldPx": [4793.9, 3457.3]}, {"id": "iz_kamisato", "name": "神里屋敷 · 社奉行", "type": "landmark", "pct": [68.4, 18.2], "worldPx": [4993.2, 3454.0]}, {"id": "iz_chinju", "name": "镇守之森", "type": "waypoint", "pct": [55.5, 29.5], "worldPx": [4920.6, 3482.9]}, {"id": "iz_konda", "name": "绀田村", "type": "spot", "pct": [46.8, 39.5], "worldPx": [4871.6, 3508.5]}, {"id": "iz_byakko", "name": "白狐之野", "type": "waypoint", "pct": [53.2, 56.0], "worldPx": [4907.6, 3550.8]}, {"id": "iz_hanamizaka", "name": "稻妻城 · 花见坂与木漏茶室", "type": "spot", "pct": [60.0, 71.0], "worldPx": [4945.9, 3589.2]}, {"id": "iz_tenshukaku", "name": "天守阁", "type": "landmark", "pct": [66.2, 92.5], "worldPx": [4980.8, 3644.2]}, {"id": "iz_kujou", "name": "九条阵屋", "type": "landmark", "pct": [23.5, 79.5], "worldPx": [4740.4, 3610.9]}, {"id": "iz_tatarasuna", "name": "踏鞴砂 · 御影炉心", "type": "waypoint", "pct": [18.2, 88.5], "worldPx": [4710.5, 3634.0]}]}, "sumeru": {"id": "sumeru", "name": "须弥城与道成林", "en": "SUMERU CITY", "nation": "须弥", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_sumeru.jpg", "w": 1540, "h": 700, "worldRect": [2828.8, 2810.9, 3392.0, 3066.9], "defaultFocus": [52.0, 52.0], "defaultZoom": 1.08, "landmarks": [{"id": "sm_akademiya", "name": "须弥城 · 净善宫与教令院", "type": "landmark", "pct": [53.5, 39.0], "worldPx": [3130.1, 2910.7]}, {"id": "sm_bazaar", "name": "须弥城 · 大巴扎与祖拜尔剧场", "type": "spot", "pct": [57.2, 44.5], "worldPx": [3151.0, 2924.8]}, {"id": "sm_dock", "name": "须弥城 · 宝商街南码头", "type": "dock", "pct": [54.5, 52.5], "worldPx": [3135.7, 2945.3]}, {"id": "sm_yazadaha", "name": "天臂池", "type": "waypoint", "pct": [45.2, 34.0], "worldPx": [3083.4, 2897.9]}, {"id": "sm_pardis", "name": "禅那园 · 温室穹顶", "type": "landmark", "pct": [30.8, 53.5], "worldPx": [3002.3, 2947.9]}, {"id": "sm_vimara", "name": "维摩庄", "type": "spot", "pct": [60.5, 86.5], "worldPx": [3169.5, 3032.3]}, {"id": "sm_gandharva", "name": "化城郭 · 巡林官总部", "type": "spot", "pct": [71.2, 79.8], "worldPx": [3229.8, 3015.2]}, {"id": "sm_chasm_gate", "name": "层岩巨渊西口绿道", "type": "waypoint", "pct": [95.5, 71.0], "worldPx": [3366.7, 2992.7]}]}, "fontaine": {"id": "fontaine", "name": "枫丹廷与伊黎耶", "en": "COURT OF FONTAINE", "nation": "枫丹", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_fontaine.jpg", "w": 1540, "h": 700, "worldRect": [2560.0, 1822.7, 3123.2, 2078.7], "defaultFocus": [44.0, 48.0], "defaultZoom": 1.05, "landmarks": [{"id": "ft_palais", "name": "沫芒宫 · 最高审判官府", "type": "landmark", "pct": [20.5, 31.5], "worldPx": [2675.5, 1903.3]}, {"id": "ft_vasari", "name": "枫丹廷 · 瓦萨里回廊与德波大饭店", "type": "spot", "pct": [26.5, 43.0], "worldPx": [2709.2, 1932.8]}, {"id": "ft_fleuve", "name": "灰河（下层暗渠入口）", "type": "waypoint", "pct": [29.5, 53.0], "worldPx": [2726.1, 1958.4]}, {"id": "ft_aquabus", "name": "枫丹廷巡轨船总站", "type": "dock", "pct": [36.5, 67.0], "worldPx": [2765.6, 1994.2]}, {"id": "ft_marcotte", "name": "茉洁站", "type": "waypoint", "pct": [50.2, 44.5], "worldPx": [2842.7, 1936.6]}, {"id": "ft_lucine", "name": "露景泉广场", "type": "spot", "pct": [55.8, 56.5], "worldPx": [2874.3, 1967.3]}, {"id": "ft_opera", "name": "欧庇克莱歌剧院", "type": "landmark", "pct": [60.0, 59.0], "worldPx": [2897.9, 1973.7]}, {"id": "ft_erinnyes", "name": "伊黎耶林区 · 幽林雾道", "type": "waypoint", "pct": [85.5, 16.5], "worldPx": [3041.5, 1864.9]}, {"id": "ft_weeping", "name": "湖中垂柳", "type": "spot", "pct": [88.5, 51.5], "worldPx": [3058.4, 1954.5]}]}, "natlan": {"id": "natlan", "name": "纳塔 · 圣火竞技场", "en": "NATLAN · STADIUM", "nation": "纳塔", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_natlan.jpg", "w": 1540, "h": 700, "worldRect": [1292.8, 3136.0, 1856.0, 3392.0], "defaultFocus": [52.0, 52.0], "defaultZoom": 1.02, "landmarks": [{"id": "nt_stadium", "name": "圣火竞技场 · 楚汶市集与倦意之屋", "type": "landmark", "pct": [49.8, 58.8], "worldPx": [1573.3, 3286.5]}, {"id": "nt_masters", "name": "烟谜主部族", "type": "landmark", "pct": [21.4, 28.5], "worldPx": [1413.3, 3209.0]}, {"id": "nt_hill", "name": "柴薪之丘北麓", "type": "waypoint", "pct": [53.5, 19.5], "worldPx": [1594.1, 3185.9]}, {"id": "nt_canopy", "name": "悬木人部族", "type": "landmark", "pct": [77.5, 80.5], "worldPx": [1729.3, 3342.1]}, {"id": "nt_echoes", "name": "坚岩隘谷 · 回声之子西驿", "type": "waypoint", "pct": [94.8, 88.5], "worldPx": [1826.7, 3362.6]}]}, "nodkrai": {"id": "nodkrai", "name": "挪德卡莱", "en": "NOD-KRAI", "nation": "挪德卡莱", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_nodkrai.jpg", "w": 1540, "h": 700, "worldRect": [1036.8, 1886.7, 1712.6, 2193.9], "defaultFocus": [52.0, 48.0], "defaultZoom": 1.02, "landmarks": [{"id": "nk_ringcity", "name": "那夏镇 · 月环要塞与冒险家协会", "type": "landmark", "pct": [48.5, 36.5], "worldPx": [1364.6, 1998.8]}, {"id": "nk_southdock", "name": "那夏镇 · 南港蒸汽船坞", "type": "dock", "pct": [48.5, 63.5], "worldPx": [1364.6, 2081.8]}, {"id": "nk_lempo", "name": "伦波岛 · 叮铃哐啷蛋卷工坊", "type": "spot", "pct": [31.5, 48.0], "worldPx": [1249.7, 2034.2]}, {"id": "nk_emerald", "name": "希汐岛 · 霜月之子圣所", "type": "landmark", "pct": [73.0, 86.0], "worldPx": [1530.1, 2150.9]}, {"id": "nk_scarletbay", "name": "帕哈岛 · 愚人众月矩力实验局", "type": "waypoint", "pct": [68.5, 23.0], "worldPx": [1499.7, 1957.4]}]}, "snezhnaya": {"id": "snezhnaya", "name": "至冬雪国", "en": "SNEZHNAYA", "nation": "至冬", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/regions/region_snezhnaya.jpg", "w": 1540, "h": 700, "worldRect": [1689.6, 268.8, 3041.3, 883.2], "defaultFocus": [42.0, 46.0], "defaultZoom": 1.0, "landmarks": [{"id": "sz_capital", "name": "至冬堡 · 至冬宫主殿", "type": "landmark", "pct": [36.0, 22.0], "worldPx": [2176.2, 404.0]}, {"id": "sz_palace", "name": "冬宫冰晶广场与至冬歌剧院", "type": "spot", "pct": [32.0, 34.0], "worldPx": [2122.1, 477.7]}, {"id": "sz_hotspring", "name": "西境红叶暖泉镇", "type": "waypoint", "pct": [6.5, 48.0], "worldPx": [1777.5, 563.7]}, {"id": "sz_sanctum", "name": "南境白沙皇陵寝与极冰圣殿", "type": "landmark", "pct": [46.5, 78.0], "worldPx": [2318.1, 748.0]}, {"id": "sz_rail", "name": "至冬堡 · 东线雪原列车总站", "type": "dock", "pct": [79.5, 28.0], "worldPx": [2764.2, 440.8]}]}}, "submaps": {"chasm": {"id": "chasm", "name": "层岩巨渊 · 地下矿区", "en": "THE CHASM: UNDERGROUND MINES", "parent": "璃月", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_chasm.jpg", "w": 944, "h": 784, "defaultFocus": [52.0, 46.0], "defaultZoom": 1.0, "landmarks": [{"id": "ch_main_tunnel", "name": "临时主矿道", "type": "spot", "submap": "chasm", "pct": [58.5, 28.0], "px": [552.2, 219.5]}, {"id": "ch_main_mine", "name": "巨渊主矿区", "type": "landmark", "submap": "chasm", "pct": [73.0, 35.0], "px": [689.1, 274.4]}, {"id": "ch_stony_hall", "name": "崎岖石厅", "type": "waypoint", "submap": "chasm", "pct": [41.0, 28.0], "px": [387.0, 219.5]}, {"id": "ch_waterway", "name": "地下水泽", "type": "waypoint", "submap": "chasm", "pct": [54.5, 41.5], "px": [514.5, 325.4]}, {"id": "ch_nameless", "name": "无名遗迹（倒立古城）", "type": "landmark", "submap": "chasm", "pct": [36.0, 44.0], "px": [339.8, 345.0]}, {"id": "ch_glowing", "name": "荧光狭道", "type": "spot", "submap": "chasm", "pct": [62.5, 63.5], "px": [590.0, 497.8]}, {"id": "ch_nail", "name": "寒天之钉深渊大洞", "type": "landmark", "submap": "chasm", "pct": [16.5, 69.0], "px": [155.8, 541.0]}, {"id": "ch_xamaran", "name": "大蘑菇 · 赞玛兰", "type": "spot", "submap": "chasm", "pct": [50.5, 83.5], "px": [476.7, 654.6]}]}, "enkanomiya": {"id": "enkanomiya", "name": "渊下宫", "en": "ENKANOMIYA", "parent": "稻妻", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_enkanomiya.jpg", "w": 1600, "h": 1146, "defaultFocus": [56.0, 48.0], "defaultZoom": 1.0, "landmarks": [{"id": "ek_dainichi", "name": "大日御舆", "type": "landmark", "submap": "enkanomiya", "pct": [63.5, 43.0], "px": [1016.0, 492.8]}, {"id": "ek_serpent", "name": "蛇肠之路", "type": "waypoint", "submap": "enkanomiya", "pct": [21.0, 64.5], "px": [336.0, 739.2]}, {"id": "ek_narrows", "name": "狭间之街", "type": "spot", "submap": "enkanomiya", "pct": [48.5, 28.5], "px": [776.0, 326.6]}, {"id": "ek_evernight", "name": "常夜灵庙", "type": "landmark", "submap": "enkanomiya", "pct": [83.5, 37.0], "px": [1336.0, 424.0]}, {"id": "ek_heart", "name": "蛇心之地", "type": "landmark", "submap": "enkanomiya", "pct": [57.0, 66.0], "px": [912.0, 756.4]}, {"id": "ek_vishap", "name": "岐之地", "type": "waypoint", "submap": "enkanomiya", "pct": [87.5, 29.0], "px": [1400.0, 332.3]}]}, "remuria": {"id": "remuria", "name": "旧日之海 · 雷穆利亚", "en": "SEA OF BYGONE ERAS", "parent": "枫丹", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_remuria.jpg", "w": 1136, "h": 623, "defaultFocus": [54.0, 50.0], "defaultZoom": 1.0, "landmarks": [{"id": "rm_janus", "name": "雅努斯之门 · 金色大厅", "type": "landmark", "submap": "remuria", "pct": [24.5, 39.0], "px": [278.3, 243.0]}, {"id": "rm_alta", "name": "崇高大道", "type": "spot", "submap": "remuria", "pct": [58.0, 49.0], "px": [658.9, 305.3]}, {"id": "rm_capitolium", "name": "卡皮托林山 · 黄金宫殿", "type": "landmark", "submap": "remuria", "pct": [79.5, 49.5], "px": [903.1, 308.4]}, {"id": "rm_harmonia", "name": "谐律院", "type": "waypoint", "submap": "remuria", "pct": [55.5, 77.5], "px": [630.5, 482.8]}]}, "volcano": {"id": "volcano", "name": "远古圣山（纳塔火山地底）", "en": "ANCIENT SACRED MOUNTAIN", "parent": "纳塔", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_volcano.jpg", "w": 960, "h": 1110, "defaultFocus": [52.0, 50.0], "defaultZoom": 1.0, "landmarks": [{"id": "vl_core", "name": "圣山核心圆环", "type": "landmark", "submap": "volcano", "pct": [53.5, 47.0], "px": [513.6, 521.7]}, {"id": "vl_lava_west", "name": "赤炎熔岩岛", "type": "spot", "submap": "volcano", "pct": [24.0, 57.5], "px": [230.4, 638.2]}, {"id": "vl_north_peak", "name": "北岩高台", "type": "waypoint", "submap": "volcano", "pct": [41.5, 17.5], "px": [398.4, 194.2]}, {"id": "vl_east_isle", "name": "东境碧林浮岛", "type": "waypoint", "submap": "volcano", "pct": [84.5, 56.5], "px": [811.2, 627.1]}, {"id": "vl_south_ring", "name": "南端圣火巨环遗迹", "type": "landmark", "submap": "volcano", "pct": [59.5, 83.0], "px": [571.2, 921.3]}]}, "golden_apple": {"id": "golden_apple", "name": "金苹果群岛", "en": "GOLDEN APPLE ARCHIPELAGO", "parent": "限时海岛", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_golden_apple.jpg", "w": 869, "h": 1536, "defaultFocus": [48.0, 46.0], "defaultZoom": 1.0, "landmarks": [{"id": "ga_twining", "name": "双双岛", "type": "spot", "pct": [45.2, 20.2], "px": [392.8, 310.3]}, {"id": "ga_central", "name": "中心岛 · 留声机台", "type": "waypoint", "pct": [38.5, 27.5], "px": [334.6, 422.4]}, {"id": "ga_minacious", "name": "危危岛 · 星象圆台", "type": "landmark", "pct": [14.5, 43.0], "px": [126.0, 660.5]}, {"id": "ga_broken", "name": "破破岛 · 音律山洞", "type": "spot", "pct": [67.5, 46.5], "px": [586.6, 714.2]}, {"id": "ga_pudding", "name": "布丁岛 · 元素盆景", "type": "landmark", "pct": [54.5, 67.5], "px": [473.6, 1036.8]}, {"id": "ga_sw_isle", "name": "西南礁岛", "type": "waypoint", "pct": [11.5, 84.5], "px": [99.9, 1297.9]}]}, "penumbra": {"id": "penumbra", "name": "琉形蜃境", "en": "VELURIYAM MIRAGE", "parent": "限时秘境", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_penumbra.jpg", "w": 1600, "h": 1600, "defaultFocus": [52.0, 50.0], "defaultZoom": 1.0, "landmarks": [{"id": "pn_courtyard", "name": "银瓶庭院", "type": "spot", "submap": "penumbra", "pct": [52.5, 52.5], "px": [840.0, 840.0]}, {"id": "pn_overgrown", "name": "蔓生溪谷", "type": "waypoint", "submap": "penumbra", "pct": [35.5, 51.0], "px": [568.0, 816.0]}, {"id": "pn_pavilion", "name": "隐众游园", "type": "landmark", "submap": "penumbra", "pct": [57.5, 38.5], "px": [920.0, 616.0]}, {"id": "pn_theater", "name": "奇思剧场", "type": "landmark", "submap": "penumbra", "pct": [72.0, 53.0], "px": [1152.0, 848.0]}, {"id": "pn_lotus", "name": "莲花秘境", "type": "waypoint", "submap": "penumbra", "pct": [35.5, 62.5], "px": [568.0, 1000.0]}]}, "simulanka": {"id": "simulanka", "name": "希穆兰卡", "en": "SIMULANKA", "parent": "限时童话世界", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_simulanka.jpg", "w": 1600, "h": 1600, "defaultFocus": [48.0, 44.0], "defaultZoom": 1.0, "landmarks": [{"id": "sl_metropole", "name": "星轨王城", "type": "landmark", "submap": "simulanka", "pct": [45.5, 42.5], "px": [728.0, 680.0]}, {"id": "sl_forest", "name": "赐福森林", "type": "spot", "submap": "simulanka", "pct": [66.5, 52.0], "px": [1064.0, 832.0]}, {"id": "sl_blocks", "name": "积木矿场", "type": "waypoint", "submap": "simulanka", "pct": [28.0, 33.5], "px": [448.0, 536.0]}, {"id": "sl_broken_sea", "name": "破碎之海", "type": "landmark", "submap": "simulanka", "pct": [31.5, 22.5], "px": [504.0, 360.0]}]}, "moon_canon": {"id": "moon_canon", "name": "穹月双界", "en": "MOON CANON DUAL REALM", "parent": "特殊星域", "file": "https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/maps/submaps/sub_moon_canon.jpg", "w": 1600, "h": 831, "defaultFocus": [50.0, 52.0], "defaultZoom": 1.0, "landmarks": [{"id": "mc_left_core", "name": "左界 · 机械月环核心", "type": "landmark", "submap": "moon_canon", "pct": [24.8, 50.0], "px": [396.8, 415.5]}, {"id": "mc_right_core", "name": "右界 · 霜月赤核遗迹", "type": "landmark", "submap": "moon_canon", "pct": [73.8, 50.5], "px": [1180.8, 419.7]}, {"id": "mc_right_pool", "name": "右界 · 紫晶月潭", "type": "spot", "submap": "moon_canon", "pct": [73.0, 75.5], "px": [1168.0, 627.4]}, {"id": "mc_east_crater", "name": "右界 · 东环陨坑", "type": "waypoint", "submap": "moon_canon", "pct": [86.5, 47.0], "px": [1384.0, 390.6]}]}}};
@@ -3407,6 +4490,192 @@ document.querySelectorAll('#mailList .mail-env').forEach(b => { b.onclick = () =
 renderMail();
 document.querySelectorAll('#boardFilters .gb-tab').forEach(b => { b.onclick = () => { document.querySelectorAll('#boardFilters .gb-tab').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curBoardFilter=b.dataset.f; renderGuildBoard(); }; });
 
+
+/* ── 方案 1 终极定稿 · 多角色动态命之座联动引擎（点击右侧静态 C1-C6 图标同步点亮星图与金线） ── */
+const GIS_ELEM_PAL = {
+  pyro:    { dim:'rgba(232,92,46,0.52)',  glow:'#ff6826', mid:'#ffb638', core:'#fff9e6', iris:'rgba(235,118,192,0.44)', outer:'rgba(255,128,64,0.34)' },
+  hydro:   { dim:'rgba(72,182,248,0.48)', glow:'#2a9dff', mid:'#8ce0ff', core:'#f5fdff', iris:'rgba(146,184,255,0.44)', outer:'rgba(72,188,255,0.34)' },
+  anemo:   { dim:'rgba(76,216,178,0.48)', glow:'#28cfa0', mid:'#9efce2', core:'#f4fffc', iris:'rgba(136,246,218,0.42)', outer:'rgba(72,226,186,0.34)' },
+  electro: { dim:'rgba(196,124,250,0.48)',glow:'#9f52ff', mid:'#dfb2ff', core:'#fcf6ff', iris:'rgba(232,148,255,0.44)', outer:'rgba(182,110,255,0.34)' },
+  dendro:  { dim:'rgba(148,218,62,0.48)', glow:'#74c622', mid:'#c8f584', core:'#fafff0', iris:'rgba(186,245,124,0.42)', outer:'rgba(136,216,58,0.34)' },
+  cryo:    { dim:'rgba(92,198,246,0.48)', glow:'#38b6ff', mid:'#9ee8ff', core:'#f5fdff', iris:'rgba(154,178,255,0.44)', outer:'rgba(92,214,255,0.34)' },
+  geo:     { dim:'rgba(226,168,56,0.48)', glow:'#e8961c', mid:'#ffd166', core:'#fffbe8', iris:'rgba(255,176,112,0.42)', outer:'rgba(255,198,74,0.36)' },
+  star:    { dim:'rgba(176,164,245,0.48)',glow:'#9382ff', mid:'#dfd6ff', core:'#ffffff', iris:'rgba(232,162,255,0.46)', outer:'rgba(166,152,255,0.36)' }
+};
+const GIS_CN = ['零','一','二','三','四','五','六'];
+const GIS_TRAV_EL_MAP = { anemo:'Wind', geo:'Rock', electro:'Electric', dendro:'Grass', hydro:'Water', pyro:'Fire', cryo:'Ice' };
+
+const GIS_PANELS = {
+  trav: {
+    conName:'旅人座', elem:'geo', lv:6, rot:0,
+    stars:[[145, 155], [565, 155], [748, 482], [608, 618], [495, 752], [855, 896]],
+    edges:[[1, 4], [2, 3], [3, 4], [4, 5], [4, 6], [5, 6]],
+    names:['巍然的青岩','不稳的熔岩','八方之岩','险峻的重岩','天坠之岩','永世的磐岩'],
+    icons:[1,2,3,4,5,6].map(i=>`https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/icons/PlayerRock_${i}.png`)
+  },
+  hutao: {
+    conName:'引蝶座', elem:'pyro', lv:1, rot:7,
+    stars:[[402, 185], [852, 172], [332, 654], [718, 722], [552, 922], [764, 858]],
+    edges:[[1, 3], [2, 3], [3, 4], [3, 5], [4, 5], [5, 6]],
+    names:['赤团开时斜飞去','最不安神晴又复雨','逗留采血色','伴君眠花房','无可奈何燃花作香','幽蝶能留一缕芳'],
+    icons:[1,2,3,4,5,6].map(i=>`https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/icons/Hutao_${i}.png`),
+    skinIdx:0
+  },
+  ganyu: {
+    conName:'仙麟座', elem:'cryo', lv:1, rot:0,
+    stars:[[545, 98], [858, 218], [342, 505], [548, 452], [754, 692], [616, 928]],
+    edges:[[1, 3], [1, 4], [2, 4], [3, 5], [4, 5], [5, 6]],
+    names:['饮露','获麟','云行','西狩','折草','履虫'],
+    icons:[1,2,3,4,5,6].map(i=>`https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/icons/Ganyu_${i}.png`),
+    skinIdx:0
+  },
+  zhongli: {
+    conName:'岩王帝君座', elem:'geo', lv:2, rot:0,
+    stars:[[248, 66], [504, 112], [172, 438], [486, 448], [842, 432], [502, 946]],
+    edges:[[1, 3], [2, 4], [3, 4], [4, 5], [3, 6], [5, 6]],
+    names:['岩者，六合引之为骨','石者，八荒韫玉而明','圭璋，瞑仍不移其晖','黄琮，破而不夺其坚','苍璧，驱之长昭天理','金玉，礼予天地四方'],
+    icons:[1,2,3,4,5,6].map(i=>`https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/icons/Zhongli_${i}.png`)
+  },
+  paimon: {
+    conName:'旅人同行印记', elem:'star', lv:6, rot:0,
+    stars:[[145, 155], [565, 155], [748, 482], [608, 618], [495, 752], [855, 896]],
+    edges:[[1, 4], [2, 3], [3, 4], [4, 5], [4, 6], [5, 6]],
+    names:['坠星海滩的初遇','提瓦特向导心得','蜜酱胡萝卜煎肉','星穹披风的微光','永不走散的誓言','最好的伙伴'],
+    icons:[1,2,3,4,5,6].map(i=>`https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/icons/PlayerWind_${i}.png`)
+  }
+};
+
+function gisSpikes(cx, cy, R1, R2, R3, rotDeg, gradId) {
+  const rays = [
+    [0,R1,4.2],[90,R1,4.2],[180,R1,4.2],[270,R1,4.2],
+    [45,R2,3.0],[135,R2,3.0],[225,R2,3.0],[315,R2,3.0],
+    [22.5,R3,1.8],[67.5,R3,1.8],[112.5,R3,1.8],[157.5,R3,1.8],
+    [202.5,R3,1.8],[247.5,R3,1.8],[292.5,R3,1.8],[337.5,R3,1.8]
+  ];
+  return rays.map(([ang,len,hw]) => {
+    const rad = (ang + rotDeg) * Math.PI / 180;
+    const px = -Math.sin(rad)*hw, py = Math.cos(rad)*hw;
+    const tx = cx + Math.cos(rad)*len, ty = cy + Math.sin(rad)*len;
+    return `<polygon points="${(cx+px).toFixed(1)},${(cy+py).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} ${(cx-px).toFixed(1)},${(cy-py).toFixed(1)}" fill="url(#${gradId})"/>`;
+  }).join('');
+}
+
+function renderGisConstellation(key, prevLv, burstLv) {
+  const p = GIS_PANELS[key]; if (!p) return;
+  const lv = p.lv, th = GIS_ELEM_PAL[p.elem] || GIS_ELEM_PAL.star;
+  const tagEl = document.getElementById('gisConTag_' + key);
+  const nameEl = document.getElementById('gisConName_' + key);
+  const rotEl = document.getElementById('gisConRot_' + key);
+  if (tagEl) tagEl.textContent = `${p.conName} · ${GIS_CN[lv]}命`;
+  if (nameEl) nameEl.textContent = `${p.conName}（已激活 ${lv}/6 层）`;
+  if (rotEl) rotEl.style.transform = `rotate(${p.rot || 0}deg)`;
+
+  const bid = `gb_${key}`, lhg = `glh_${key}`, uhg = `guh_${key}`, spg = `gsp_${key}`;
+  let defs = `<defs>
+    <filter id="${bid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <radialGradient id="${lhg}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="16%" stop-color="#fff8ec" stop-opacity="0.95"/>
+      <stop offset="36%" stop-color="${th.iris}" stop-opacity="0.72"/><stop offset="64%" stop-color="${th.outer}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="${th.outer}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="${uhg}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/><stop offset="32%" stop-color="${th.mid}" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="${th.glow}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="${spg}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/><stop offset="100%" stop-color="#fff3d6" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>`;
+
+  let edgesSvg = '';
+  p.edges.forEach(([u, v], idx) => {
+    const [ax, ay] = p.stars[u - 1], [bx, by] = p.stars[v - 1];
+    const uLit = u <= lv, vLit = v <= lv;
+    if (uLit && vLit) {
+      const newly = (burstLv > 0) && (u > prevLv || v > prevLv);
+      const cls = newly ? 'class="gis-beam-new"' : '';
+      edgesSvg += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${th.glow}" stroke-width="15" stroke-linecap="round" filter="url(#${bid})" opacity="0.85" ${cls}/>`
+                + `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${th.mid}" stroke-width="5.6" stroke-linecap="round" ${cls}/>`
+                + `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${th.core}" stroke-width="2.2" stroke-linecap="round" ${cls}/>`;
+    } else {
+      edgesSvg += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${th.dim}" stroke-width="3.0" stroke-linecap="round"/>`;
+      if (uLit !== vLit) {
+        const [sx, sy] = uLit ? [ax, ay] : [bx, by], [tx, ty] = uLit ? [bx, by] : [ax, ay];
+        const mx = sx + (tx - sx) * 0.28, my = sy + (ty - sy) * 0.28, gid = `gh_${key}_${idx}`;
+        defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${sx}" y1="${sy}" x2="${mx}" y2="${my}"><stop offset="0%" stop-color="${th.mid}" stop-opacity="0.9"/><stop offset="100%" stop-color="${th.glow}" stop-opacity="0"/></linearGradient>`;
+        edgesSvg += `<line x1="${sx}" y1="${sy}" x2="${mx}" y2="${my}" stroke="url(#${gid})" stroke-width="4.5" stroke-linecap="round"/>`;
+      }
+    }
+  });
+
+  let starsSvg = '';
+  const crot = -(p.rot || 0);
+  p.stars.forEach(([nx, ny], i) => {
+    const nLv = i + 1;
+    if (nLv <= lv) {
+      const dCls = nLv % 3 === 0 ? 'd3' : (nLv % 2 === 0 ? 'd2' : '');
+      starsSvg += `<g class="gis-star-lit ${dCls}"><circle cx="${nx}" cy="${ny}" r="86" fill="url(#${lhg})"/>${gisSpikes(nx, ny, 90, 64, 36, crot, spg)}<circle cx="${nx}" cy="${ny}" r="14" fill="#fff"/></g>`;
+      if (nLv === burstLv) starsSvg += `<circle class="gis-shock" cx="${nx}" cy="${ny}" r="74" fill="none" stroke="#ffe59e" stroke-width="4"/>`;
+    } else {
+      starsSvg += `<g opacity="0.88"><circle cx="${nx}" cy="${ny}" r="22" fill="url(#${uhg})"/><polygon points="${nx-15},${ny} ${nx},${ny-2.1} ${nx+15},${ny} ${nx},${ny+2.1}" fill="#fff7e8"/><polygon points="${nx},${ny-15} ${nx-2.1},${ny} ${nx},${ny+15} ${nx+2.1},${ny}" fill="#fff7e8"/><circle cx="${nx}" cy="${ny}" r="4.6" fill="#fff"/></g>`;
+    }
+  });
+  const svgEl = document.getElementById('gisConSvg_' + key);
+  if (svgEl) svgEl.innerHTML = defs + edgesSvg + starsSvg;
+
+  const arcEl = document.getElementById('gisArc_' + key);
+  if (arcEl) {
+    const svgArc = `<svg class="gis-arc-svg" viewBox="0 0 68 428" preserveAspectRatio="none"><path d="M40 22 Q9 214 40 406" fill="none" stroke="rgba(211,188,142,0.34)" stroke-width="1.3" stroke-dasharray="4 4"/></svg>`;
+    arcEl.innerHTML = svgArc + p.icons.map((ic, i) => {
+      const nLv = i + 1, isLit = nLv <= lv;
+      return `<button type="button" class="gis-cnode n${nLv} ${isLit?'lit':''}" title="${GIS_CN[nLv]}命 · ${p.names[i]}" onclick="toggleGisConLv('${key}', ${nLv})"><img src="${ic}" alt="C${nLv}" /><span class="clv">C${nLv}</span></button>`;
+    }).join('');
+  }
+}
+
+function toggleGisConLv(key, lv) {
+  const p = GIS_PANELS[key]; if (!p) return;
+  const prev = p.lv;
+  const next = (prev === lv) ? lv - 1 : lv;
+  p.lv = Math.max(0, Math.min(6, next));
+  renderGisConstellation(key, prev, next > prev ? lv : -1);
+}
+
+function toggleGisConFocus(key, btn) {
+  const card = document.getElementById('gisCard_' + key);
+  if (!card) return;
+  const on = card.classList.toggle('con-focus');
+  if (btn) {
+    btn.classList.toggle('is-active', on);
+    const lbl = btn.querySelector('.js-con-lbl');
+    if (lbl) lbl.textContent = on ? '返回立绘' : '命座星图';
+  }
+}
+
+function cycleGisSkin(key) {
+  const p = GIS_PANELS[key]; if (!p) return;
+  p.skinIdx = p.skinIdx ? 0 : 1;
+  if (key === 'hutao') {
+    const isW = p.skinIdx === 1;
+    document.getElementById('htStageImg').src = isW ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/hutao_winter.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/hutao_default.png';
+    document.getElementById('htSkinTag').textContent = isW ? '扮装 · 宿雪桃红' : '扮装 · 梅霁春行';
+    document.getElementById('htSkinToggleBtn').classList.toggle('is-active', isW);
+    document.getElementById('htOutfitLbl').textContent = isW ? '宿雪桃红' : '梅霁春行';
+    document.querySelectorAll('.js-ht-ava').forEach(img => img.src = isW ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao_winter.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao.png');
+    document.getElementById('htOutfitText').textContent = isW ? '「宿雪桃红」海灯节新装：绯红金边毛领冬裙配红框圆眼镜与毛球贝雷帽，明媚喜气、俏皮夺目。' : '深褐鎏金长襟唐装外套配暗红内衬、缀梅乾坤泰卦帽、红色盘扣短裤与白色长袜黑布鞋。';
+    document.getElementById('htPrivCoat').textContent = isW ? '绯红金边毛领冬裙配白色绒边斗篷，暖意融融、喜气明媚。' : '深褐金绣立领唐装严整扣拢，盘扣精致端正。';
+  } else if (key === 'ganyu') {
+    const isYu = p.skinIdx === 1;
+    document.getElementById('gyStageImg').src = isYu ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/ganyu_yu.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/ganyu_default.png';
+    document.getElementById('gySkinTag').textContent = isYu ? '扮装 · 玄玉瑶芳' : '扮装 · 霜麟聚露';
+    document.getElementById('gySkinToggleBtn').classList.toggle('is-active', isYu);
+    document.getElementById('gyOutfitLbl').textContent = isYu ? '玄玉瑶芳' : '霜麟聚露';
+    document.querySelectorAll('.js-gy-ava').forEach(img => img.src = isYu ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu_yu.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu.png');
+    document.getElementById('gyOutfitText').textContent = isYu ? '「玄玉瑶芳」海灯节礼裙：墨青渐变薄纱旗袍裙配冰玉发簪与雪纺披帛，端庄仙雅、宛若月下瑶仙。' : '「霜麟聚露」常服：玄黑修身底衣配白蓝金绣云纹礼裙、冰蓝鎏金铃铛与白手套，仪态端庄清雅。';
+    document.getElementById('gyPrivCoat').textContent = isYu ? '墨青渐变薄纱旗袍礼裙轻盈修身，雪纺披帛随晚风飘举。' : '玄黑冰蓝云纹礼裙修身贴合，胸前金铃轻晃无声。';
+  }
+}
+
 const ELEMS = {
   anemo:{zh:'风元素', skill:'风涡剑 / 风息激荡', ico:'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/anemo_color.png', desc:'<b>天空之刃 + 风元素共鸣</b> — 掌心凝聚澄明清风，聚敌扩散，步履如风。'},
   geo:  {zh:'岩元素', skill:'荒星 / 岩潮叠嶂', ico:'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/elements/geo_color.png', desc:'<b>天空之刃 + 岩元素共鸣</b> — 无需神之眼即可引动七天神像之力，唤出荒星构筑地形与共鸣冲击，重岩护体稳健克敌。'},
@@ -3427,11 +4696,11 @@ function getTravStageArt() {
 function applyTraveler() {
   const isF = curTravWho === 'lumine', e = ELEMS[curTravEl];
   const costumeZh = curTravCostume === 'winter' ? '冬狩夜巡' : (curTravCostume === 'alt' ? '复地重天' : '初始旅装');
-  document.querySelectorAll('.js-trav-name').forEach(el => el.textContent = el.closest('.cn-name') ? (isF ? '荧（Lumine）' : '空（Aether）') : (isF ? '荧（旅行者）' : '空（旅行者）'));
+  document.querySelectorAll('.js-trav-name').forEach(el => el.textContent = el.classList.contains('gis-name') ? (isF ? '荧' : '空') : (isF ? '荧（旅行者）' : '空（旅行者）'));
   document.querySelectorAll('.js-trav-ava').forEach(img => img.src = getTravAva());
   document.querySelectorAll('.js-trav-el-ico').forEach(img => img.src = e.ico);
   document.getElementById('travStageImg').src = getTravStageArt();
-  document.getElementById('travStageEl').textContent = e.zh + '共鸣';
+  document.getElementById('travElemTop').textContent = e.zh;
   document.getElementById('travStageCostume').textContent = costumeZh;
   document.getElementById('travSumR').textContent = `${e.zh}共鸣 · ${costumeZh} · 战力 6 档`;
   document.getElementById('travSub').textContent = `第四降临者 · 当前共鸣：${e.zh}（${e.skill}）｜ 兼容自设 OC`;
@@ -3444,42 +4713,23 @@ function applyTraveler() {
     : (curTravCostume === 'alt'
       ? (isF ? '「复地重天」星海礼装：流金薄纱斗篷与雪白缀星长裙，尽显异世旅人风华。' : '「复地重天」星海礼装：深蓝鎏金披风与星辉饰扣礼服，俊朗挺拔。')
       : (isF ? '白金镶边异乡旅人长裙、浅蓝流苏丝巾与鎏金护腕，脚踏白金饰扣短靴。' : '玄金露脐短马甲与流苏长披风，配深色长裤与轻便旅途短靴。'));
+  // 同步切换旅行者元素天光背景 + 真实双子对应元素 1K SDF 命座星图 + 6 枚对应元素命座图标！
+  const card = document.getElementById('gisCard_trav');
+  if (card) card.setAttribute('data-elem', curTravEl);
+  const suf = GIS_TRAV_EL_MAP[curTravEl] || 'Rock';
+  const gCode = isF ? 'PlayerGirl' : 'PlayerBoy';
+  document.getElementById('gisConArt_trav').src = `https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/maps/${gCode}_${suf}.png`;
+  GIS_PANELS.trav.elem = curTravEl;
+  GIS_PANELS.trav.icons = [1,2,3,4,5,6].map(i => `https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/constellations/icons/Player${suf}_${i}.png`);
+  renderGisConstellation('trav', GIS_PANELS.trav.lv, -1);
 }
 document.querySelectorAll('#travTwinBtns [data-who]').forEach(b => { b.onclick = () => { document.querySelectorAll('#travTwinBtns [data-who]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curTravWho=b.dataset.who; applyTraveler(); }; });
 document.querySelectorAll('#travTwinBtns [data-costume]').forEach(b => { b.onclick = () => { document.querySelectorAll('#travTwinBtns [data-costume]').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curTravCostume=b.dataset.costume; applyTraveler(); }; });
-document.querySelectorAll('#travElemBtns .sw-btn').forEach(b => { b.onclick = () => { document.querySelectorAll('#travElemBtns .sw-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curTravEl=b.dataset.el; applyTraveler(); }; });
+document.querySelectorAll('#travElemBtns .gis-tbtn').forEach(b => { b.onclick = () => { document.querySelectorAll('#travElemBtns .gis-tbtn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curTravEl=b.dataset.el; applyTraveler(); }; });
 
-document.querySelectorAll('#htSkinBtns .skin-pill').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('#htSkinBtns .skin-pill').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); const isW = b.dataset.skin === 'winter';
-    document.getElementById('htStageImg').src = isW ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/hutao_winter.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/hutao_default.png';
-    document.getElementById('htSkinTag').textContent = isW ? '宿雪桃红' : '梅霁春行';
-    document.querySelectorAll('.js-ht-ava').forEach(img => img.src = isW ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao_winter.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/hutao.png');
-    document.getElementById('htOutfitText').textContent = isW ? '「宿雪桃红」海灯节新装：绯红金边毛领冬裙配红框圆眼镜与毛球贝雷帽，明媚喜气、俏皮夺目。' : '深褐鎏金长襟唐装外套配暗红内衬、缀梅乾坤泰卦帽、红色盘扣短裤与白色长袜黑布鞋。';
-    document.getElementById('htPrivCoat').textContent = isW ? '绯红金边毛领冬裙配白色绒边斗篷，暖意融融、喜气明媚。' : '深褐金绣立领唐装严整扣拢，盘扣精致端正。';
-  };
-});
-document.querySelectorAll('#gySkinBtns .skin-pill').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('#gySkinBtns .skin-pill').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); const isYu = b.dataset.skin === 'yu';
-    document.getElementById('gyStageImg').src = isYu ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/ganyu_yu.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/ganyu_default.png';
-    document.getElementById('gySkinTag').textContent = isYu ? '玄玉瑶芳' : '霜麟聚露';
-    document.querySelectorAll('.js-gy-ava').forEach(img => img.src = isYu ? 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu_yu.png' : 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/avatars/ganyu.png');
-    document.getElementById('gyOutfitText').textContent = isYu ? '「玄玉瑶芳」海灯节礼裙：墨青渐变薄纱旗袍裙配冰玉发簪与雪纺披帛，端庄仙雅、宛若月下瑶仙。' : '「霜麟聚露」常服：玄黑修身底衣配白蓝金绣云纹礼裙、冰蓝鎏金铃铛与白手套，仪态端庄清雅。';
-    document.getElementById('gyPrivCoat').textContent = isYu ? '墨青渐变薄纱旗袍礼裙轻盈修身，雪纺披帛随晚风飘举。' : '玄黑冰蓝云纹礼裙修身贴合，胸前金铃轻晃无声。';
-  };
-});
+// 初始化全部 5 个角色面板的 2K 命座星图与右侧静态联动图标
+Object.keys(GIS_PANELS).forEach(k => renderGisConstellation(k, GIS_PANELS[k].lv, -1));
 
-const PETS = {
-  paimon:{hd:'派蒙（提瓦特最好的向导）', name:'派蒙 · 提瓦特第一向导（非应急食品！）', img:'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/gacha/paimon_card.png', desc:'漂浮在旅人肩头的神秘小白毛，精通七国美食地图与摩拉记账，一闻到万民堂的锅气就会自动加速。'},
-  blue:{hd:'迷你仙灵 · 露草', name:'迷你仙灵 · 露草（Dayflower）', img:'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/seelie_blue.png', desc:'散发澄澈蔚蓝微光的温顺小仙灵，总爱绕着旅行者发出清脆可爱的呜噜声。'},
-  rose:{hd:'迷你仙灵 · 薄红', name:'迷你仙灵 · 薄红（Rosé）', img:'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/seelie_rose.png', desc:'柔和樱粉色的小仙灵，仿佛带着璃月春末落英般的轻盈暖意。'},
-  gold:{hd:'迷你仙灵 · 郁金', name:'迷你仙灵 · 郁金（Curcuma）', img:'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/seelie_gold.png', desc:'宛如摩拉光泽般明亮的金黄仙灵，据说带着它逛街更容易发现隐藏宝箱！'},
-  endora:{hd:'纯水伴侣 · 嫣朵拉', name:'纯水精灵 · 嫣朵拉（Endora）', img:'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/seelie_endora.png', desc:'充满好奇心的小纯水精灵，会吐出晶莹泡泡记录旅途中的每一段清泉与山风。'}
-};
-document.querySelectorAll('#petBtns .sw-btn').forEach(b => { b.onclick = () => { document.querySelectorAll('#petBtns .sw-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const p=PETS[b.dataset.p]; document.getElementById('petTitleHd').textContent=p.hd; document.getElementById('petName').textContent=p.name; document.getElementById('petImg').src=p.img; document.getElementById('petDesc').textContent=p.desc; }; });
 </script>
 </body>
 </html>

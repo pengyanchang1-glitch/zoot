@@ -513,33 +513,6 @@
   .gnb-btn img { width: 17px; height: 17px; object-fit: contain; }
   .gnb-btn:hover { background: rgba(235, 213, 166, 0.22); color: #fff; border-color: var(--gold-hi); }
   .gnb-btn.active { background: linear-gradient(135deg, #f3e2be, #c9aa6f); color: var(--slate-deep); border-color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28); }
-  .scenery-drawer {
-    background: var(--wm-pattern), #efe6d2; border-top: 1.5px solid #cab389;
-  }
-  .scenery-drawer > summary {
-    list-style: none; cursor: pointer; padding: 9px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 12px; font-weight: 900; color: var(--slate-deep);
-    background: rgba(200, 170, 112, 0.16);
-  }
-  .scenery-drawer > summary::-webkit-details-marker { display: none; }
-  .scenery-grid {
-    padding: 12px 14px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-  }
-  .sc-card {
-    cursor: pointer; border-radius: 7px; overflow: hidden; background: #262e3e;
-    border: 1.5px solid #c6ae82; box-shadow: 0 3px 10px rgba(52, 38, 18, 0.14);
-    transition: transform .16s ease, border-color .16s ease; display: flex; flex-direction: column;
-  }
-  .sc-card:hover { transform: translateY(-2px); border-color: var(--gold-deep); }
-  .sc-card img { width: 100%; height: 92px; object-fit: cover; display: block; }
-  .sc-card span {
-    padding: 5px 8px; font-size: 10.6px; font-weight: 800; color: var(--slate-deep);
-    background: #fcf8ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  @media (max-width: 780px) {
-    .scenery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
 
   /* ── 模块 05 // 角色名片顶栏 + 左右满高齐平大画幅展台（外貌+着装上移左栏填满零留白，武装/性格下沉档案！） ── */
   .char-namecard-hd {
@@ -917,7 +890,6 @@
   .mail-desk { grid-template-columns: 1fr !important; }
   .mail-list { border-right: none !important; border-bottom: 1.5px solid #bfa26e !important; }
   .board-wood { grid-template-columns: 1fr !important; padding: 14px 11px !important; }
-  .scenery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .char-split { grid-template-columns: 1fr !important; padding: 13px 12px !important; }
   .pedestal-stage { min-height: 360px !important; max-height: 440px !important; }
   .arc-grid, .priv-grid { grid-template-columns: 1fr !important; }
@@ -1680,7 +1652,7 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
       <details class="cot-sub">
         <summary><span>▸ 02 · 在场角色口吻、时装形态与世界观禁词锁</span><span class="cot-code">LORE &amp; ANTI-OOC</span></summary>
         <pre>├─ [在场角色] 旅行者（空/荧）、派蒙、胡桃（常服/宿雪桃红）、甘雨（常服/玄玉瑶芳）、钟离（常服）
-└─ [术语自检] 摩拉 / 原石 / 神之眼 / 往生堂 / 月海亭 / 绝云椒椒 / 琉璃百合 / 尘歌壶 / 群玉阁 ｜ 零跨作品串词 ✓</pre>
+└─ [术语自检] 摩拉 / 神之眼 / 往生堂 / 月海亭 / 绝云椒椒 / 琉璃百合 / 尘歌壶 / 群玉阁 ｜ 零跨作品串词 ✓</pre>
       </details>
     </div>
   </details>
@@ -1861,8 +1833,8 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
   <!-- 模块 04 // 冒险家协会委托布告板 -->
   <details class="gi-panel" id="s-board" open>
     <summary>
-      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">协会 · GUILD</span><span id="boardPanelTitle">冒险家协会委托布告板 &amp; 八国风物传闻（支持切换八国分部与官方实景图库）</span></span>
-      <span class="sum-r" id="boardPanelMeta">璃月分部 · 6 项委托与传闻 · 24 幅本地实景</span>
+      <span class="sum-l"><i class="sum-diamond"></i><span class="sum-tag">协会 · GUILD</span><span id="boardPanelTitle">冒险家协会委托布告板 &amp; 八国风物传闻（支持切换八国分部）</span></span>
+      <span class="sum-r" id="boardPanelMeta">璃月分部 · 6 项委托与风声</span>
     </summary>
     <div class="guild-nation-bar" id="boardNationTabs">
       <span class="gnb-lbl">✦ 八国协会分部：</span>
@@ -1888,13 +1860,6 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
       </div>
     </div>
     <div class="board-wood" id="boardGrid"></div>
-    <details class="scenery-drawer" id="sceneryDrawer" open>
-      <summary>
-        <span id="sceneryDrawerTitle">🖼 本国地理志 · 官方解包风物实景图库（点击任意画作大图鉴赏 / 投射至主舆图实景窗）</span>
-        <span style="font-size:10.6px;color:var(--gold-deep)" id="sceneryDrawerCount">24 幅官方原画</span>
-      </summary>
-      <div class="scenery-grid" id="sceneryGrid"></div>
-    </details>
   </details>
 
   <!-- 模块 05-A // 主角状态栏（方案 1 终极定稿 · 双子/衣装/七神像元素与命座全联动） -->
@@ -2587,7 +2552,7 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
     <div class="mem-body">
       <details class="mem-sec">
         <summary><span>▸ [CFG] 冒险之证封存参数（13 项演算）</span><span>LIMIT: 6 STM</span></summary>
-        <pre class="mem-pre">1.货币=摩拉/原石｜2.防抢话=关闭｜3.主线时间锁=璃月后｜4.私笺上限=5 FIFO｜5.群笺上限=10 FIFO｜6.对话头像=1.5×(114px)｜7.舆图=368px广角全景+画中画实景+双联平铺实况坞｜8.任务HUD=魔神/传说/邀约/日常/世界/活动全6类实机联动｜9.立绘展台=左右齐平大画幅+全屏灯箱｜10.私密手记=全员平铺直阅｜11.STM=2/6｜12.距总结=4轮｜13.LTM=1</pre>
+        <pre class="mem-pre">1.货币=摩拉｜2.防抢话=关闭｜3.主线时间锁=璃月后｜4.私笺上限=5 FIFO｜5.群笺上限=10 FIFO｜6.对话头像=右下错位106px｜7.舆图=380px广角全景+画中画实景+通栏实况条｜8.任务HUD=魔神/传说/邀约/日常/世界/活动全6类实机联动｜9.状态栏=方案1实机命座展厅(含派蒙完整面板)｜10.档案折叠=底部三栏紧凑收拢｜11.STM=2/6｜12.距总结=4轮｜13.LTM=1</pre>
       </details>
       <details class="mem-sec" open>
         <summary><span>▸ [STM] 短期旅途手记</span><span>2 / 6 条</span></summary>
@@ -3696,7 +3661,7 @@ const QUEST_PROFILES = {
              sub:'陪甘雨暂别月海亭呈文，在绯云坡茶肆小憩并挑选清心干花', metaHtml:'心跳值 <span class="gi-hearts">♥♥♥♥♥</span>', pinLbl:'玉京台 · 甘雨邀约' },
   daily:   { ico:'../assets/icons/q_daily.png',   mapIco:'../assets/icons/map_mark_daily.png',    txt:'#e4bdff', bdr:'#c576ff', glow:'rgba(197,118,255,0.85)',
              wm:'../assets/icons/reputation.png', tag:'每日委托 · 冒险家协会', title:'万民堂特急 · 绝云椒香',
-             sub:'替香菱采摘 3 枚绝云间带露绝云椒椒并送回万民堂后厨', metaHtml:'<img src="../assets/icons/primogem.png" alt="" />10 原石 · 6,500 摩拉', pinLbl:'绯云坡 · 每日委托' },
+             sub:'替香菱采摘 3 枚绝云间带露绝云椒椒并送回万民堂后厨', metaHtml:'<img src="../assets/icons/mora.png" alt="" />6,500 摩拉 · 协会委任', pinLbl:'绯云坡 · 每日委托' },
   world:   { ico:'../assets/icons/q_world.png',   mapIco:'../assets/icons/map_mark_world.png',    txt:'#ade6ff', bdr:'#54c6ff', glow:'rgba(84,198,255,0.85)',
              wm:'../assets/icons/chap_zhongli.png', tag:'世界任务 · 璃月地志', title:'归离古碑与岩脉遗铭',
              sub:'拓印归离原石碑残文并交由钟离客卿考据三千年前古岩掌故', metaHtml:'探索进度 · 2 / 4 碑文', pinLbl:'玉京台 · 世界任务' },
@@ -3982,42 +3947,24 @@ function renderGuildBoard(nationKey) {
   document.getElementById('guildBranchQuote').textContent = b.quote;
   const natZhMap = {mondstadt:'蒙德', liyue:'璃月', inazuma:'稻妻', sumeru:'须弥', fontaine:'枫丹', natlan:'纳塔', nodkrai:'挪德卡莱', snezhnaya:'至冬'};
   const natZh = natZhMap[curBoardNation] || '提瓦特';
-  document.getElementById('boardPanelMeta').textContent = `${natZh}分部 · ${b.cards.length} 项委托与风声 · ${b.gallery.length} 幅官方解包实景`;
+  document.getElementById('boardPanelMeta').textContent = `${natZh}分部 · ${b.cards.length} 项委托与风声`;
 
   const grid = document.getElementById('boardGrid');
   grid.innerHTML = b.cards.map((c, idx) => {
     const show = (curBoardFilter === 'all' || c.cat === curBoardFilter) ? 'flex' : 'none';
     const openAttr = idx < 2 ? ' open' : '';
     const repsHtml = c.replies.map(r => `<div class="pn-rep"><img src="${r.ava}" alt="${r.who}" /><span><b>${r.who}：</b>${r.txt}</span></div>`).join('');
+    const cleanReward = String(c.reward || '').replace(/\d+\s*原石\s*[·・]\s*/g, '');
+    const cleanIco = (c.rewardIco || '').includes('primogem') ? '../assets/icons/mora.png' : c.rewardIco;
     return `<details class="pin-note" data-cat="${c.cat}" style="display:${show}"${openAttr}>` +
       `<summary>` +
-        `<div class="pn-cover"><img src="${c.img}" alt="${c.title}" /><span class="pn-badge ${c.cat}">${c.badge}</span><span class="pn-reward"><img src="${c.rewardIco}" alt="" />${c.reward}</span></div>` +
+        `<div class="pn-cover"><img src="${c.img}" alt="${c.title}" /><span class="pn-badge ${c.cat}">${c.badge}</span><span class="pn-reward"><img src="${cleanIco}" alt="" />${cleanReward}</span></div>` +
         `<div class="pn-body"><h4>${c.title}</h4><p>${c.desc}</p><div class="pn-foot"><span>${c.poster}</span><span>▾ ${c.replies.length} 条角色留笔</span></div></div>` +
       `</summary>` +
       `<div class="pn-replies">${repsHtml}</div>` +
     `</details>`;
   }).join('');
-
-  document.getElementById('sceneryDrawerTitle').textContent = `🖼 ${natZh}地理志 · 官方解包风物实景图库（点击任意画作大图鉴赏 & 同步至主舆图实景窗）`;
-  document.getElementById('sceneryDrawerCount').textContent = `${b.gallery.length} 幅 ${natZh}官方原画`;
-  document.getElementById('sceneryGrid').innerHTML = b.gallery.map(g =>
-    `<div class="sc-card" onclick="previewNationScenery('${g.src.replace(/'/g, "\\'")}', '${g.title.replace(/'/g, "\\'")}')" title="点击鉴赏大图并设为当前实景留影">` +
-      `<img src="${g.src}" alt="${g.title}" loading="lazy" /><span>${g.title}</span>` +
-    `</div>`
-  ).join('');
 }
-
-window.previewNationScenery = function(src, title) {
-  const s = TURN_SCENES[curNation];
-  if (s) {
-    s.scene = src;
-    s.pipLbl = title.split(' · ')[0] + '实景';
-    renderTurnMap();
-  }
-  document.getElementById('amImg').src = src;
-  document.getElementById('amTitle').textContent = title + '（已同步至右上舆图实景窗）';
-  document.getElementById('artModal').classList.add('open');
-};
 
 function renderQuestHUD() {
   const s = TURN_SCENES[curNation], q = QUEST_PROFILES[curQuestType];
@@ -4419,7 +4366,7 @@ function applyPickedToPano() {
 })();
 
 const MAILS = {
-  hutao: { subject:'✉ 往生堂红梅邀约笺 · 胡桃', count:'3 / 5 往复', msgs:[{me:false, who:'胡桃 · 往生堂', time:'酉时初', ava:'../assets/avatars/hutao.png', text:'大丘丘病了，二丘丘瞧——旅行者！今天万民堂刚进了一批鲜活黑背鲈，我已订好二楼临街桌，快带小派蒙来蹭饭！'},{me:false, who:'胡桃 · 往生堂', time:'酉时初', ava:'../assets/avatars/hutao.png', sticker:'../assets/stickers/hutao_wink.png'},{me:true, who:'旅行者', time:'酉时一刻', ava:'../assets/avatars/lumine.png', text:'收到，正往绯云坡走。先说好不许偷偷往碗底塞碑券！'}], attach:[{ico:'../assets/icons/mora.png', lbl:'摩拉 ×20,000'},{ico:'../assets/icons/primogem.png', lbl:'红梅诗笺 ×1'}], replies:['“放心，我带了派蒙，一定替堂主把桌上的菜消灭干净！”','“刚在玉京台碰见甘雨下值，一起拉她拼桌吧？”'] },
+  hutao: { subject:'✉ 往生堂红梅邀约笺 · 胡桃', count:'3 / 5 往复', msgs:[{me:false, who:'胡桃 · 往生堂', time:'酉时初', ava:'../assets/avatars/hutao.png', text:'大丘丘病了，二丘丘瞧——旅行者！今天万民堂刚进了一批鲜活黑背鲈，我已订好二楼临街桌，快带小派蒙来蹭饭！'},{me:false, who:'胡桃 · 往生堂', time:'酉时初', ava:'../assets/avatars/hutao.png', sticker:'../assets/stickers/hutao_wink.png'},{me:true, who:'旅行者', time:'酉时一刻', ava:'../assets/avatars/lumine.png', text:'收到，正往绯云坡走。先说好不许偷偷往碗底塞碑券！'}], attach:[{ico:'../assets/icons/mora.png', lbl:'摩拉 ×20,000'},{ico:'../assets/icons/mail.png', lbl:'红梅诗笺 ×1'}], replies:['“放心，我带了派蒙，一定替堂主把桌上的菜消灭干净！”','“刚在玉京台碰见甘雨下值，一起拉她拼桌吧？”'] },
   ganyu: { subject:'✉ 月海亭素笺 · 甘雨', count:'2 / 5 往复', msgs:[{me:false, who:'甘雨 · 月海亭', time:'申时末', ava:'../assets/avatars/ganyu.png', text:'旅行者安好，玉京台今秋商贸账册刚整理完毕，若傍晚您在绯云坡一带，可否顺路替我捎一盏清心花茶？'},{me:false, who:'甘雨 · 月海亭', time:'申时末', ava:'../assets/avatars/ganyu.png', sticker:'../assets/stickers/ganyu_redenv.png'}], attach:[{ico:'../assets/icons/mora.png', lbl:'月海亭茶资 ×8,000'}], replies:['“正巧在万民堂落座，刚替你留了清炒青菜与热茶，快过来吧！”','“辛苦了甘雨，今天工作完就别再加班啦。”'] },
   group: { subject:'✉ 璃月港茶话飞鸽群（4 人）', count:'4 / 10 往复', msgs:[{me:false, who:'钟离 · 客卿', time:'申时三刻', ava:'../assets/avatars/zhongli.png', text:'三碗不过港今日新沏了一壶百年陈茶，配着评书倒是颇具雅意。只是方才出门匆忙，似未携摩拉……'},{me:false, who:'钟离 · 客卿', time:'申时三刻', ava:'../assets/avatars/zhongli.png', sticker:'../assets/stickers/zhongli_think.png'},{me:false, who:'胡桃 · 堂主', time:'酉时初', ava:'../assets/avatars/hutao.png', text:'客卿！！这已经是本月第七次记在往生堂账上了！快来万民堂喝免费的茶吧！'},{me:false, who:'派蒙', time:'酉时一刻', ava:'../assets/avatars/paimon.png', sticker:'../assets/stickers/paimon_yum.png'}], attach:[{ico:'../assets/icons/guild.png', lbl:'绯云坡夜宴集结令'}], replies:['“钟离先生直接来二楼吧，胡桃说今天她请客！”','“派蒙已经把筷子摆好了，就差你啦！”'] }
 };

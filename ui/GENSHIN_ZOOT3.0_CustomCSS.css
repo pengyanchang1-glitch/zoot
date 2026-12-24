@@ -1,4 +1,4 @@
-/* 提瓦特冒险之证 · 原神 ZOOT 3.0 终极定稿 SillyTavern CustomCSS（含方案1实机角色命之座展厅与错位对话框） */
+/* 提瓦特冒险之证 · 原神 ZOOT 3.0 终极定稿 SillyTavern CustomCSS（单行顶栏 + 380px舆图 + 通栏实况条 + 纯CSS三栏信匣 + 方案1实机命座展厅 + OC金徽） */
 
   :root {
     --paper-bg: #e4dccb;
@@ -497,33 +497,6 @@
   .gnb-btn img { width: 17px; height: 17px; object-fit: contain; }
   .gnb-btn:hover { background: rgba(235, 213, 166, 0.22); color: #fff; border-color: var(--gold-hi); }
   .gnb-btn.active { background: linear-gradient(135deg, #f3e2be, #c9aa6f); color: var(--slate-deep); border-color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28); }
-  .scenery-drawer {
-    background: var(--wm-pattern), #efe6d2; border-top: 1.5px solid #cab389;
-  }
-  .scenery-drawer > summary {
-    list-style: none; cursor: pointer; padding: 9px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 12px; font-weight: 900; color: var(--slate-deep);
-    background: rgba(200, 170, 112, 0.16);
-  }
-  .scenery-drawer > summary::-webkit-details-marker { display: none; }
-  .scenery-grid {
-    padding: 12px 14px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-  }
-  .sc-card {
-    cursor: pointer; border-radius: 7px; overflow: hidden; background: #262e3e;
-    border: 1.5px solid #c6ae82; box-shadow: 0 3px 10px rgba(52, 38, 18, 0.14);
-    transition: transform .16s ease, border-color .16s ease; display: flex; flex-direction: column;
-  }
-  .sc-card:hover { transform: translateY(-2px); border-color: var(--gold-deep); }
-  .sc-card img { width: 100%; height: 92px; object-fit: cover; display: block; }
-  .sc-card span {
-    padding: 5px 8px; font-size: 10.6px; font-weight: 800; color: var(--slate-deep);
-    background: #fcf8ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  @media (max-width: 780px) {
-    .scenery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
 
   /* ── 模块 05 // 角色名片顶栏 + 左右满高齐平大画幅展台（外貌+着装上移左栏填满零留白，武装/性格下沉档案！） ── */
   .char-namecard-hd {
@@ -901,7 +874,6 @@
   .mail-desk { grid-template-columns: 1fr !important; }
   .mail-list { border-right: none !important; border-bottom: 1.5px solid #bfa26e !important; }
   .board-wood { grid-template-columns: 1fr !important; padding: 14px 11px !important; }
-  .scenery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .char-split { grid-template-columns: 1fr !important; padding: 13px 12px !important; }
   .pedestal-stage { min-height: 360px !important; max-height: 440px !important; }
   .arc-grid, .priv-grid { grid-template-columns: 1fr !important; }
@@ -1579,7 +1551,7 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
   .gis-stories { padding: 6px 10px 9px; }
 }
 
-/* ── SillyTavern Regex 精工 UI 适配层（防重叠锚点 + 方案1定稿状态栏适配） ── */
+/* ── SillyTavern Regex 精工 UI 适配层（纯CSS三栏信匣 + OC金徽兜底 + 防重叠锚点 + 方案1定稿状态栏） ── */
 .gi-folio { font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Serif SC", sans-serif; font-size: 14.2px; line-height: 1.72; color: var(--ink); margin: 8px auto 18px; }
 .pano-canvas .map-img.regex-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .map-pin-npc.slot-0 { transform: translate(-50%, -50%); }
@@ -1594,3 +1566,51 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
 .map-pin-npc.slot-2::after { left: -20px; bottom: -8px; transform: rotate(-26deg); }
 .map-pin-npc.slot-3::after { right: -20px; top: -8px; transform: rotate(-26deg); }
 .map-pin-npc.slot-4::after { left: -20px; top: -8px; transform: rotate(26deg); }
+
+/* 纯 CSS HTML5 details[name="gimail"] 免 input 交互式三栏信匣（100% SillyTavern DOMPurify 兼容） */
+.mail-tabs-st details.mail-env { display: block; padding: 0; }
+.mail-tabs-st details.mail-env > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px; width: 100%; user-select: none;
+}
+.mail-tabs-st details.mail-env > summary::-webkit-details-marker { display: none; }
+.mail-tabs-st details.mail-env[open] {
+  background: var(--slate); color: #fff8e8; border-color: var(--gold);
+  box-shadow: 0 4px 12px rgba(45, 52, 68, 0.25);
+}
+.mail-tabs-st details.mail-env[open] small { color: var(--gold-hi); }
+.mail-tabs-st .mail-pane { display: none; flex-direction: column; gap: 10px; }
+.mail-tabs-st:has(.mail-d1[open]) .mail-p1,
+.mail-tabs-st:has(.mail-d2[open]) .mail-p2,
+.mail-tabs-st:has(.mail-d3[open]) .mail-p3 { display: flex; }
+.mail-tabs-st:not(:has(details.mail-env[open])) .mail-p1 { display: flex; }
+
+/* 原神金纹字徽（自设 OC 与未收录路人 NPC 头像优雅兜底，绝不强塞派蒙/荧头像） */
+.gi-mono {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4a556d 0%, #272e3e 100%);
+  color: #f3e2be; font-family: "Noto Serif SC", "STZhongsong", Georgia, serif;
+  font-weight: 900; font-size: 16px; letter-spacing: 0; line-height: 1;
+  text-align: center; overflow: hidden; white-space: nowrap; padding: 0 4px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+.gi-dlg-ava .gi-mono { font-size: 24px; }
+.gis-ava .gi-mono { font-size: 18px; }
+.mail-ava .gi-mono, .mail-mava .gi-mono { font-size: 13px; }
+.pn-rep .gi-mono { width: 26px; height: 26px; flex: 0 0 26px; font-size: 10px; border: 1.5px solid var(--gold); }
+.map-pin-npc .gi-mono { width: 22px; height: 22px; flex: 0 0 22px; font-size: 9px; border: 1.5px solid var(--gold-hi); }
+
+/* 自设 OC 舞台专属罗盘星徽（未绑定自机角色时优雅展示，绝不强塞旅行者立绘） */
+.gis-oc-emblem {
+  position: relative; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 26px 32px; margin: auto; border-radius: 14px;
+  background: radial-gradient(circle at 50% 42%, rgba(211, 188, 142, 0.16), rgba(14, 16, 24, 0.56));
+  border: 1.4px solid rgba(211, 188, 142, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  text-align: center;
+}
+.gis-oc-emblem img { width: 68px; height: 68px; object-fit: contain; filter: drop-shadow(0 0 14px var(--nebula-a)); opacity: 0.92; }
+.gis-oc-emblem b { font-family: "Noto Serif SC", Georgia, serif; font-size: 16px; color: #fff8ea; letter-spacing: 0.08em; }
+.gis-oc-emblem small { font-size: 10.4px; color: var(--gis-gold-hi); letter-spacing: 0.14em; }

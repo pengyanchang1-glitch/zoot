@@ -400,51 +400,15 @@
     100% { transform: scale(2.2); opacity: 0; }
   }
 
-  /* ── 原神四角星细线装饰分隔符 ── */
-  .gi-star-div { display: flex; align-items: center; gap: 12px; padding: 0 22px; margin: 2px 0; }
-  .gi-star-div::before, .gi-star-div::after {
-    content: ""; flex: 1; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(211, 188, 142, 0.45), transparent);
-  }
-  .gi-star-div span {
-    font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.16em;
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-
-  /* ── 中段：当下见闻 ── */
-  .gi-live-band {
-    padding: 14px 22px 16px;
-    display: grid; grid-template-columns: 1.16fr 1fr; gap: 22px;
-    background: linear-gradient(180deg, rgba(14, 15, 22, 0.30), rgba(14, 15, 22, 0.46));
-  }
-  .gi-live-col { display: flex; flex-direction: column; gap: 11px; }
-  .gi-note-item { display: flex; flex-direction: column; gap: 4px; }
-  .gi-note-lbl {
-    font-size: 11.5px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.06em;
-    display: inline-flex; align-items: center; gap: 6px;
-  }
-  .gi-note-lbl::before { content: "✦"; font-size: 10px; color: var(--accent-bright); }
-  .gi-note-txt { font-size: 13px; line-height: 1.72; color: rgba(244, 238, 226, 0.92); }
-  .gi-live-mood {
-    position: relative;
-    padding: 12px 16px; border-radius: 10px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(14, 16, 24, 0.52));
-    border: 1px solid rgba(211, 188, 142, 0.26);
-    display: flex; flex-direction: column; justify-content: center; gap: 5px;
-  }
-  .gi-live-mood::before {
-    content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2.5px; border-radius: 2px;
-    background: linear-gradient(180deg, var(--accent-bright), var(--gold));
-  }
-
-  /* ── 底部 3 条：原神实机「资料 · 角色故事」折叠卷 ── */
+  /* ── 底部 3 条：原神实机「资料 · 角色故事」紧凑折叠卷 ── */
   .gi-profile-wrap {
-    padding: 12px 22px 20px;
-    display: flex; flex-direction: column; gap: 8px;
+    padding: 8px 18px 11px;
+    display: flex; flex-direction: column; gap: 5px;
+    border-top: 1px solid rgba(211, 188, 142, 0.22);
     background: rgba(12, 14, 20, 0.48);
   }
   details.gi-story {
-    border-radius: 10px;
+    border-radius: 7px;
     border: 1px solid rgba(211, 188, 142, 0.26);
     background: rgba(24, 26, 36, 0.66);
     overflow: hidden;
@@ -459,8 +423,8 @@
   details.gi-story.bond-story[open] { border-color: rgba(238, 174, 186, 0.58); }
   details.gi-story > summary {
     list-style: none; cursor: pointer; user-select: none;
-    padding: 10px 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 5px 12px; min-height: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   details.gi-story > summary::-webkit-details-marker { display: none; }
   details.gi-story[open] > summary {
@@ -471,60 +435,60 @@
     border-bottom-color: rgba(224, 154, 168, 0.26);
     background: linear-gradient(90deg, rgba(224, 142, 160, 0.16), transparent 64%);
   }
-  .gs-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .gs-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .gs-ico {
-    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
     background: rgba(14, 16, 24, 0.74);
     border: 1px solid rgba(211, 188, 142, 0.44);
     display: flex; align-items: center; justify-content: center;
   }
-  .gs-ico img { width: 16px; height: 16px; object-fit: contain; opacity: 0.92; }
+  .gs-ico img { width: 12px; height: 12px; object-fit: contain; opacity: 0.92; }
   details.gi-story.bond-story .gs-ico { border-color: rgba(238, 170, 184, 0.56); background: rgba(74, 34, 48, 0.74); }
-  .gs-title { font-family: var(--font-serif); font-size: 13.6px; font-weight: 800; color: #f6efe0; letter-spacing: 0.04em; }
+  .gs-title { font-family: var(--font-serif); font-size: 12.2px; font-weight: 800; line-height: 1.25; color: #f6efe0; letter-spacing: 0.03em; }
   details.gi-story.bond-story .gs-title { color: #fce4ea; }
-  .gs-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .gs-meta { font-size: 11px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
+  .gs-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .gs-meta { font-size: 10.2px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
   .gs-bond-seal {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 2px 9px; border-radius: 999px;
-    font-size: 10.6px; font-weight: 800; color: #ffd9e2;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 7px; border-radius: 999px;
+    font-size: 9.8px; font-weight: 800; color: #ffd9e2;
     background: rgba(218, 126, 148, 0.18); border: 1px solid rgba(236, 162, 180, 0.44);
   }
-  .gs-bond-seal img { width: 12px; height: 11px; object-fit: contain; }
+  .gs-bond-seal img { width: 10px; height: 9.5px; object-fit: contain; }
   .gs-diamond {
-    width: 22px; height: 22px; flex-shrink: 0;
-    border: 1.2px solid rgba(211, 188, 142, 0.52);
+    width: 15px; height: 15px; flex-shrink: 0;
+    border: 1.1px solid rgba(211, 188, 142, 0.52);
     background: rgba(14, 16, 24, 0.55);
     transform: rotate(45deg);
     display: inline-flex; align-items: center; justify-content: center;
     transition: all .2s ease;
   }
   .gs-diamond::after {
-    content: ""; width: 6px; height: 6px;
-    border-right: 1.6px solid var(--gold-bright); border-bottom: 1.6px solid var(--gold-bright);
-    transform: translate(-1px, -1px); transition: transform .2s ease, border-color .2s ease;
+    content: ""; width: 4.5px; height: 4.5px;
+    border-right: 1.4px solid var(--gold-bright); border-bottom: 1.4px solid var(--gold-bright);
+    transform: translate(-0.8px, -0.8px); transition: transform .2s ease, border-color .2s ease;
   }
   details.gi-story[open] > summary .gs-diamond {
     background: var(--ivory); border-color: var(--gold-bright);
-    box-shadow: 0 0 10px rgba(242, 226, 190, 0.4);
+    box-shadow: 0 0 8px rgba(242, 226, 190, 0.36);
   }
-  details.gi-story[open] > summary .gs-diamond::after { border-color: var(--slate); transform: rotate(180deg) translate(-1px, -1px); }
+  details.gi-story[open] > summary .gs-diamond::after { border-color: var(--slate); transform: rotate(180deg) translate(-0.8px, -0.8px); }
   details.gi-story.bond-story[open] > summary .gs-diamond { background: #f5cbd5; border-color: #ffe3ea; }
 
-  .gs-body { padding: 6px 18px 14px; display: flex; flex-direction: column; }
+  .gs-body { padding: 4px 14px 10px; display: flex; flex-direction: column; }
   .gs-row {
-    padding: 9px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22);
-    display: flex; flex-direction: column; gap: 3px;
+    padding: 6.5px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22);
+    display: flex; flex-direction: column; gap: 2px;
   }
   .gs-row:last-child { border-bottom: none; padding-bottom: 2px; }
   .gs-row b {
-    font-size: 11.6px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.04em;
-    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.2px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; gap: 5px;
   }
-  .gs-row b::before { content: "✦"; font-size: 9px; color: var(--accent-bright); }
+  .gs-row b::before { content: "✦"; font-size: 8.6px; color: var(--accent-bright); }
   details.gi-story.bond-story .gs-row b { color: #f6b8c6; }
   details.gi-story.bond-story .gs-row b::before { color: #f49eb3; }
-  .gs-row span { font-size: 12.9px; line-height: 1.72; color: rgba(244, 238, 226, 0.90); }
+  .gs-row span { font-size: 12.5px; line-height: 1.66; color: rgba(244, 238, 226, 0.90); }
 
   /* 全屏大图鉴赏 */
   .gi-lightbox {
@@ -543,8 +507,7 @@
     .gi-const-canvas { left: 45%; width: 350px; height: 350px; }
     .gi-splash-wrap { padding-right: 78px; }
     .gi-splash-img { max-height: 375px; }
-    .gi-live-band { grid-template-columns: 1fr; gap: 14px; padding: 12px 16px 14px; }
-    .gi-profile-wrap { padding: 10px 16px 16px; }
+    .gi-profile-wrap { padding: 7px 14px 10px; }
   }
   @media (max-width: 520px) {
     body { padding: 10px 8px 28px; }
@@ -569,7 +532,7 @@
     .gi-meter-head { flex-wrap: wrap; row-gap: 2px; }
     .gi-equip-pair { grid-template-columns: 1fr; }
     .gs-meta { display: none; }
-    .gi-profile-wrap { padding: 8px 10px 14px; }
+    .gi-profile-wrap { padding: 6px 10px 9px; }
   }
 </style>
 </head>
@@ -683,31 +646,12 @@
       </div>
     </div>
 
-    <div class="gi-star-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
-
-    <div class="gi-live-band">
-      <div class="gi-live-col">
-        <div class="gi-note-item">
-          <span class="gi-note-lbl">外貌特征</span>
-          <p class="gi-note-txt" id="cLook"></p>
-        </div>
-        <div class="gi-note-item">
-          <span class="gi-note-lbl">当前着装 · <span id="cOutfitTag"></span></span>
-          <p class="gi-note-txt" id="cOutfit"></p>
-        </div>
-      </div>
-      <div class="gi-live-mood">
-        <span class="gi-note-lbl">当下心绪与姿态</span>
-        <p class="gi-note-txt" id="cMood"></p>
-      </div>
-    </div>
-
     <div class="gi-profile-wrap">
       <details class="gi-story">
         <summary>
           <span class="gs-left">
             <span class="gs-ico"><img src="../assets/ui/icon_story.png" alt="角色故事" /></span>
-            <span class="gs-title">角色详录 · 武装、性格与核心细目</span>
+            <span class="gs-title">角色详录 · 外貌、着装与核心细目</span>
           </span>
           <span class="gs-right">
             <span class="gs-meta" id="sec1Cnt"></span>
@@ -721,7 +665,7 @@
         <summary>
           <span class="gs-left">
             <span class="gs-ico"><img src="../assets/ui/icon_bag.png" alt="行囊手记" /></span>
-            <span class="gs-title">行囊手记 · 喜好、秘密与随身备忘</span>
+            <span class="gs-title">行囊手记 · 心绪、喜好与随身备忘</span>
           </span>
           <span class="gs-right">
             <span class="gs-meta" id="sec2Cnt"></span>
@@ -1232,21 +1176,25 @@ function renderChar() {
   document.getElementById('cSplash').src = sk.art;
   renderConstellation(c, liveConLv[c.key], -1);
 
-  document.getElementById('cLook').textContent = c.look;
-  document.getElementById('cOutfitTag').textContent = sk.tag;
-  document.getElementById('cOutfit').textContent = sk.outfit;
-  document.getElementById('cMood').textContent = c.mood;
-
+  const sec1All = [
+    ['外貌特征', c.look],
+    [`当前着装 · ${sk.tag}`, sk.outfit],
+    ...c.sec1
+  ];
+  const sec2All = [
+    ['当下心绪与姿态', c.mood],
+    ...c.sec2
+  ];
   const fillRows = (id, rows) => {
     document.getElementById(id).innerHTML = rows.map(([k, v]) =>
       `<div class="gs-row"><b>${k}</b><span>${v.replace('__PRIV_COAT__', sk.privCoat)}</span></div>`
     ).join('');
   };
-  document.getElementById('sec1Cnt').textContent = `角色故事 · ${c.sec1.length} 篇`;
-  document.getElementById('sec2Cnt').textContent = `行囊随记 · ${c.sec2.length} 篇`;
+  document.getElementById('sec1Cnt').textContent = `角色故事 · ${sec1All.length} 篇`;
+  document.getElementById('sec2Cnt').textContent = `行囊随记 · ${sec2All.length} 篇`;
   document.getElementById('sec3Seal').textContent = `好感 Lv.${c.bondLv} 已启封`;
-  fillRows('sec1Body', c.sec1);
-  fillRows('sec2Body', c.sec2);
+  fillRows('sec1Body', sec1All);
+  fillRows('sec2Body', sec2All);
   fillRows('sec3Body', c.sec3);
 }
 

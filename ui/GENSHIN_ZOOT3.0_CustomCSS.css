@@ -1173,6 +1173,8 @@ details.arc-fold.priv .arc-row b::before { color: #b84a68; }
 }
 
 
+
+
 /* ═══════════════════════════════════════════════════════════════════════════
    方案 1 终极定稿 · 原神实机「角色与动态命之座」状态栏（8元素全支持 · 并入 01A & 酒馆 CustomCSS）
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -1472,36 +1474,14 @@ details.arc-fold.priv .arc-row b::before { color: #b84a68; }
 @keyframes gisBeamDraw { to { stroke-dashoffset: 0; } }
 @keyframes gisShock { 0% { transform: scale(0.18); opacity: 0.95; } 100% { transform: scale(2.2); opacity: 0; } }
 
-/* 中段无缝分隔与当下见闻 */
-.gis-div { display: flex; align-items: center; gap: 12px; padding: 0 20px; margin: 2px 0; }
-.gis-div::before, .gis-div::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(211, 188, 142, 0.44), transparent); }
-.gis-div span { font-size: 10.8px; font-weight: 800; color: var(--gis-gold); letter-spacing: 0.14em; }
-
-.gis-live {
-  padding: 13px 20px 15px;
-  display: grid; grid-template-columns: 1.16fr 1fr; gap: 20px;
-  background: linear-gradient(180deg, rgba(14, 15, 22, 0.28), rgba(14, 15, 22, 0.44));
-}
-.gis-live-col { display: flex; flex-direction: column; gap: 10px; }
-.gis-note { display: flex; flex-direction: column; gap: 3px; }
-.gis-nlbl { font-size: 11.4px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 5px; }
-.gis-nlbl::before { content: "✦"; font-size: 9.5px; color: var(--accent-bright); }
-.gis-ntxt { font-size: 12.8px; line-height: 1.72; color: rgba(244, 238, 226, 0.92); margin: 0; }
-.gis-mood {
-  position: relative; padding: 11px 15px; border-radius: 9px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(14, 16, 24, 0.50));
-  border: 1px solid rgba(211, 188, 142, 0.26);
-  display: flex; flex-direction: column; justify-content: center; gap: 4px;
-}
-.gis-mood::before { content: ""; position: absolute; left: 0; top: 13px; bottom: 13px; width: 2.5px; border-radius: 2px; background: linear-gradient(180deg, var(--accent-bright), var(--gis-gold)); }
-
-/* 底部 3 条纯原神实机「资料 · 角色故事」折叠卷 */
+/* 底部 3 条纯原神实机「资料 · 角色故事」紧凑折叠卷 */
 .gis-stories {
-  padding: 11px 20px 18px; display: flex; flex-direction: column; gap: 8px;
+  padding: 8px 18px 11px; display: flex; flex-direction: column; gap: 5px;
+  border-top: 1px solid rgba(211, 188, 142, 0.22);
   background: rgba(12, 14, 20, 0.46);
 }
 details.gis-story {
-  border-radius: 9px; border: 1px solid rgba(211, 188, 142, 0.26);
+  border-radius: 7px; border: 1px solid rgba(211, 188, 142, 0.26);
   background: rgba(24, 26, 36, 0.66); overflow: hidden;
   transition: border-color .16s ease, background .16s ease;
 }
@@ -1510,52 +1490,53 @@ details.gis-story[open] { border-color: rgba(226, 202, 152, 0.56); background: r
 details.gis-story.bond { border-color: rgba(224, 154, 168, 0.34); background: linear-gradient(90deg, rgba(58, 32, 42, 0.52), rgba(24, 26, 36, 0.66) 68%); }
 details.gis-story.bond[open] { border-color: rgba(238, 174, 186, 0.58); }
 details.gis-story > summary {
-  list-style: none; cursor: pointer; user-select: none; padding: 9.5px 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  list-style: none; cursor: pointer; user-select: none; padding: 5px 12px; min-height: 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 details.gis-story > summary::-webkit-details-marker { display: none; }
 details.gis-story[open] > summary { border-bottom: 1px solid rgba(211, 188, 142, 0.22); background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 64%); }
 details.gis-story.bond[open] > summary { border-bottom-color: rgba(224, 154, 168, 0.26); background: linear-gradient(90deg, rgba(224, 142, 160, 0.16), transparent 64%); }
-.gis-sl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.gis-sl { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .gis-sico {
-  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
   background: rgba(14, 16, 24, 0.74); border: 1px solid rgba(211, 188, 142, 0.44);
   display: flex; align-items: center; justify-content: center;
 }
-.gis-sico img { width: 15px; height: 15px; object-fit: contain; opacity: 0.92; }
+.gis-sico img { width: 12px; height: 12px; object-fit: contain; opacity: 0.92; }
 details.gis-story.bond .gis-sico { border-color: rgba(238, 170, 184, 0.56); background: rgba(74, 34, 48, 0.74); }
-.gis-stitle { font-family: "Noto Serif SC", "STZhongsong", Georgia, serif; font-size: 13.2px; font-weight: 800; color: #f6efe0; letter-spacing: 0.03em; }
+.gis-stitle { font-family: "Noto Serif SC", "STZhongsong", Georgia, serif; font-size: 12.2px; font-weight: 800; line-height: 1.25; color: #f6efe0; letter-spacing: 0.03em; }
 details.gis-story.bond .gis-stitle { color: #fce4ea; }
-.gis-sr { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.gis-smeta { font-size: 10.8px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
+.gis-sr { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.gis-smeta { font-size: 10.2px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
 .gis-bseal {
-  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
-  font-size: 10.4px; font-weight: 800; color: #ffd9e2;
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px;
+  font-size: 9.8px; font-weight: 800; color: #ffd9e2;
   background: rgba(218, 126, 148, 0.18); border: 1px solid rgba(236, 162, 180, 0.44);
 }
-.gis-bseal img { width: 11px; height: 10px; object-fit: contain; }
+.gis-bseal img { width: 10px; height: 9.5px; object-fit: contain; }
 .gis-dm {
-  width: 20px; height: 20px; flex-shrink: 0; border: 1.2px solid rgba(211, 188, 142, 0.52);
+  width: 15px; height: 15px; flex-shrink: 0; border: 1.1px solid rgba(211, 188, 142, 0.52);
   background: rgba(14, 16, 24, 0.55); transform: rotate(45deg);
   display: inline-flex; align-items: center; justify-content: center; transition: all .2s ease;
 }
 .gis-dm::after {
-  content: ""; width: 5.5px; height: 5.5px;
-  border-right: 1.5px solid var(--gis-gold-hi); border-bottom: 1.5px solid var(--gis-gold-hi);
-  transform: translate(-1px, -1px); transition: transform .2s ease, border-color .2s ease;
+  content: ""; width: 4.5px; height: 4.5px;
+  border-right: 1.4px solid var(--gis-gold-hi); border-bottom: 1.4px solid var(--gis-gold-hi);
+  transform: translate(-0.8px, -0.8px); transition: transform .2s ease, border-color .2s ease;
 }
 details.gis-story[open] > summary .gis-dm { background: var(--gis-ivory); border-color: var(--gis-gold-hi); }
-details.gis-story[open] > summary .gis-dm::after { border-color: var(--gis-slate); transform: rotate(180deg) translate(-1px, -1px); }
+details.gis-story[open] > summary .gis-dm::after { border-color: var(--gis-slate); transform: rotate(180deg) translate(-0.8px, -0.8px); }
 details.gis-story.bond[open] > summary .gis-dm { background: #f5cbd5; border-color: #ffe3ea; }
 
-.gis-sbody { padding: 5px 16px 13px; display: flex; flex-direction: column; }
-.gis-srow { padding: 8px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22); display: flex; flex-direction: column; gap: 3px; }
+.gis-sbody { padding: 4px 14px 10px; display: flex; flex-direction: column; }
+.gis-srow { padding: 6.5px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22); display: flex; flex-direction: column; gap: 2px; }
 .gis-srow:last-child { border-bottom: none; padding-bottom: 2px; }
-.gis-srow b { font-size: 11.4px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 5px; }
-.gis-srow b::before { content: "✦"; font-size: 8.8px; color: var(--accent-bright); }
+.gis-srow b { font-size: 11.2px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 5px; }
+.gis-srow b::before { content: "✦"; font-size: 8.6px; color: var(--accent-bright); }
 details.gis-story.bond .gis-srow b { color: #f6b8c6; }
 details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
-.gis-srow span { font-size: 12.6px; line-height: 1.72; color: rgba(244, 238, 226, 0.90); }
+.gis-srow span { font-size: 12.4px; line-height: 1.66; color: rgba(244, 238, 226, 0.90); }
+.gis-srow b > span { font-size: inherit; line-height: inherit; color: inherit; }
 .gis-srow span b { display: inline; font-size: inherit; color: #fff8ea; }
 .gis-srow span b::before { content: none; }
 
@@ -1566,8 +1547,7 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
   .gis-con-canvas { left: 45%; width: 326px; height: 326px; }
   .gis-splash-wrap { padding-right: 74px; }
   .gis-splash { max-height: 348px; }
-  .gis-live { grid-template-columns: 1fr; gap: 13px; padding: 12px 15px 14px; }
-  .gis-stories { padding: 10px 15px 15px; }
+  .gis-stories { padding: 7px 14px 10px; }
 }
 @media (max-width: 520px) {
   .gis-inner { margin: 5px; }
@@ -1584,9 +1564,8 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
   .gis-mhead { flex-wrap: wrap; row-gap: 2px; }
   .gis-equip-pair { grid-template-columns: 1fr; }
   .gis-smeta { display: none; }
-  .gis-stories { padding: 8px 10px 13px; }
+  .gis-stories { padding: 6px 10px 9px; }
 }
-
 
 /* ── SillyTavern Regex 精工 UI 适配层（防重叠锚点 + 方案1定稿状态栏适配） ── */
 .gi-folio { font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Serif SC", sans-serif; font-size: 14.2px; line-height: 1.72; color: var(--ink); margin: 8px auto 18px; }

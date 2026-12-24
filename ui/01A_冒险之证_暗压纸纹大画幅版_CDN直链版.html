@@ -1189,6 +1189,8 @@ details.arc-fold.priv .arc-row b::before { color: #b84a68; }
 }
 
 
+
+
 /* ═══════════════════════════════════════════════════════════════════════════
    方案 1 终极定稿 · 原神实机「角色与动态命之座」状态栏（8元素全支持 · 并入 01A & 酒馆 CustomCSS）
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -1488,36 +1490,14 @@ details.arc-fold.priv .arc-row b::before { color: #b84a68; }
 @keyframes gisBeamDraw { to { stroke-dashoffset: 0; } }
 @keyframes gisShock { 0% { transform: scale(0.18); opacity: 0.95; } 100% { transform: scale(2.2); opacity: 0; } }
 
-/* 中段无缝分隔与当下见闻 */
-.gis-div { display: flex; align-items: center; gap: 12px; padding: 0 20px; margin: 2px 0; }
-.gis-div::before, .gis-div::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(211, 188, 142, 0.44), transparent); }
-.gis-div span { font-size: 10.8px; font-weight: 800; color: var(--gis-gold); letter-spacing: 0.14em; }
-
-.gis-live {
-  padding: 13px 20px 15px;
-  display: grid; grid-template-columns: 1.16fr 1fr; gap: 20px;
-  background: linear-gradient(180deg, rgba(14, 15, 22, 0.28), rgba(14, 15, 22, 0.44));
-}
-.gis-live-col { display: flex; flex-direction: column; gap: 10px; }
-.gis-note { display: flex; flex-direction: column; gap: 3px; }
-.gis-nlbl { font-size: 11.4px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 5px; }
-.gis-nlbl::before { content: "✦"; font-size: 9.5px; color: var(--accent-bright); }
-.gis-ntxt { font-size: 12.8px; line-height: 1.72; color: rgba(244, 238, 226, 0.92); margin: 0; }
-.gis-mood {
-  position: relative; padding: 11px 15px; border-radius: 9px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(14, 16, 24, 0.50));
-  border: 1px solid rgba(211, 188, 142, 0.26);
-  display: flex; flex-direction: column; justify-content: center; gap: 4px;
-}
-.gis-mood::before { content: ""; position: absolute; left: 0; top: 13px; bottom: 13px; width: 2.5px; border-radius: 2px; background: linear-gradient(180deg, var(--accent-bright), var(--gis-gold)); }
-
-/* 底部 3 条纯原神实机「资料 · 角色故事」折叠卷 */
+/* 底部 3 条纯原神实机「资料 · 角色故事」紧凑折叠卷 */
 .gis-stories {
-  padding: 11px 20px 18px; display: flex; flex-direction: column; gap: 8px;
+  padding: 8px 18px 11px; display: flex; flex-direction: column; gap: 5px;
+  border-top: 1px solid rgba(211, 188, 142, 0.22);
   background: rgba(12, 14, 20, 0.46);
 }
 details.gis-story {
-  border-radius: 9px; border: 1px solid rgba(211, 188, 142, 0.26);
+  border-radius: 7px; border: 1px solid rgba(211, 188, 142, 0.26);
   background: rgba(24, 26, 36, 0.66); overflow: hidden;
   transition: border-color .16s ease, background .16s ease;
 }
@@ -1526,52 +1506,53 @@ details.gis-story[open] { border-color: rgba(226, 202, 152, 0.56); background: r
 details.gis-story.bond { border-color: rgba(224, 154, 168, 0.34); background: linear-gradient(90deg, rgba(58, 32, 42, 0.52), rgba(24, 26, 36, 0.66) 68%); }
 details.gis-story.bond[open] { border-color: rgba(238, 174, 186, 0.58); }
 details.gis-story > summary {
-  list-style: none; cursor: pointer; user-select: none; padding: 9.5px 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  list-style: none; cursor: pointer; user-select: none; padding: 5px 12px; min-height: 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 details.gis-story > summary::-webkit-details-marker { display: none; }
 details.gis-story[open] > summary { border-bottom: 1px solid rgba(211, 188, 142, 0.22); background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent 64%); }
 details.gis-story.bond[open] > summary { border-bottom-color: rgba(224, 154, 168, 0.26); background: linear-gradient(90deg, rgba(224, 142, 160, 0.16), transparent 64%); }
-.gis-sl { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.gis-sl { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .gis-sico {
-  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
   background: rgba(14, 16, 24, 0.74); border: 1px solid rgba(211, 188, 142, 0.44);
   display: flex; align-items: center; justify-content: center;
 }
-.gis-sico img { width: 15px; height: 15px; object-fit: contain; opacity: 0.92; }
+.gis-sico img { width: 12px; height: 12px; object-fit: contain; opacity: 0.92; }
 details.gis-story.bond .gis-sico { border-color: rgba(238, 170, 184, 0.56); background: rgba(74, 34, 48, 0.74); }
-.gis-stitle { font-family: "Noto Serif SC", "STZhongsong", Georgia, serif; font-size: 13.2px; font-weight: 800; color: #f6efe0; letter-spacing: 0.03em; }
+.gis-stitle { font-family: "Noto Serif SC", "STZhongsong", Georgia, serif; font-size: 12.2px; font-weight: 800; line-height: 1.25; color: #f6efe0; letter-spacing: 0.03em; }
 details.gis-story.bond .gis-stitle { color: #fce4ea; }
-.gis-sr { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.gis-smeta { font-size: 10.8px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
+.gis-sr { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.gis-smeta { font-size: 10.2px; font-weight: 700; color: rgba(211, 188, 142, 0.80); }
 .gis-bseal {
-  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
-  font-size: 10.4px; font-weight: 800; color: #ffd9e2;
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px;
+  font-size: 9.8px; font-weight: 800; color: #ffd9e2;
   background: rgba(218, 126, 148, 0.18); border: 1px solid rgba(236, 162, 180, 0.44);
 }
-.gis-bseal img { width: 11px; height: 10px; object-fit: contain; }
+.gis-bseal img { width: 10px; height: 9.5px; object-fit: contain; }
 .gis-dm {
-  width: 20px; height: 20px; flex-shrink: 0; border: 1.2px solid rgba(211, 188, 142, 0.52);
+  width: 15px; height: 15px; flex-shrink: 0; border: 1.1px solid rgba(211, 188, 142, 0.52);
   background: rgba(14, 16, 24, 0.55); transform: rotate(45deg);
   display: inline-flex; align-items: center; justify-content: center; transition: all .2s ease;
 }
 .gis-dm::after {
-  content: ""; width: 5.5px; height: 5.5px;
-  border-right: 1.5px solid var(--gis-gold-hi); border-bottom: 1.5px solid var(--gis-gold-hi);
-  transform: translate(-1px, -1px); transition: transform .2s ease, border-color .2s ease;
+  content: ""; width: 4.5px; height: 4.5px;
+  border-right: 1.4px solid var(--gis-gold-hi); border-bottom: 1.4px solid var(--gis-gold-hi);
+  transform: translate(-0.8px, -0.8px); transition: transform .2s ease, border-color .2s ease;
 }
 details.gis-story[open] > summary .gis-dm { background: var(--gis-ivory); border-color: var(--gis-gold-hi); }
-details.gis-story[open] > summary .gis-dm::after { border-color: var(--gis-slate); transform: rotate(180deg) translate(-1px, -1px); }
+details.gis-story[open] > summary .gis-dm::after { border-color: var(--gis-slate); transform: rotate(180deg) translate(-0.8px, -0.8px); }
 details.gis-story.bond[open] > summary .gis-dm { background: #f5cbd5; border-color: #ffe3ea; }
 
-.gis-sbody { padding: 5px 16px 13px; display: flex; flex-direction: column; }
-.gis-srow { padding: 8px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22); display: flex; flex-direction: column; gap: 3px; }
+.gis-sbody { padding: 4px 14px 10px; display: flex; flex-direction: column; }
+.gis-srow { padding: 6.5px 0; border-bottom: 1px dashed rgba(211, 188, 142, 0.22); display: flex; flex-direction: column; gap: 2px; }
 .gis-srow:last-child { border-bottom: none; padding-bottom: 2px; }
-.gis-srow b { font-size: 11.4px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 5px; }
-.gis-srow b::before { content: "✦"; font-size: 8.8px; color: var(--accent-bright); }
+.gis-srow b { font-size: 11.2px; font-weight: 800; color: var(--gis-gold-hi); letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 5px; }
+.gis-srow b::before { content: "✦"; font-size: 8.6px; color: var(--accent-bright); }
 details.gis-story.bond .gis-srow b { color: #f6b8c6; }
 details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
-.gis-srow span { font-size: 12.6px; line-height: 1.72; color: rgba(244, 238, 226, 0.90); }
+.gis-srow span { font-size: 12.4px; line-height: 1.66; color: rgba(244, 238, 226, 0.90); }
+.gis-srow b > span { font-size: inherit; line-height: inherit; color: inherit; }
 .gis-srow span b { display: inline; font-size: inherit; color: #fff8ea; }
 .gis-srow span b::before { content: none; }
 
@@ -1582,8 +1563,7 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
   .gis-con-canvas { left: 45%; width: 326px; height: 326px; }
   .gis-splash-wrap { padding-right: 74px; }
   .gis-splash { max-height: 348px; }
-  .gis-live { grid-template-columns: 1fr; gap: 13px; padding: 12px 15px 14px; }
-  .gis-stories { padding: 10px 15px 15px; }
+  .gis-stories { padding: 7px 14px 10px; }
 }
 @media (max-width: 520px) {
   .gis-inner { margin: 5px; }
@@ -1600,9 +1580,8 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
   .gis-mhead { flex-wrap: wrap; row-gap: 2px; }
   .gis-equip-pair { grid-template-columns: 1fr; }
   .gis-smeta { display: none; }
-  .gis-stories { padding: 8px 10px 13px; }
+  .gis-stories { padding: 6px 10px 9px; }
 }
-
 </style>
 </head>
 <body>
@@ -2014,35 +1993,34 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </div>
         </div>
 
-        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
-        <div class="gis-live">
-          <div class="gis-live-col">
-            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt" id="travLookText">浅金色齐肩短发配发间两朵洁白因提瓦特花，澄澈金瞳温润坚定，眉宇间沉淀着远行星海的清朗英气。</p></div>
-            <div class="gis-note"><span class="gis-nlbl">当前着装 · <span id="travStageCostume">初始旅装</span></span><p class="gis-ntxt" id="travOutfitText">白金镶边异乡旅人长裙、浅蓝流苏丝巾与鎏金护腕，脚踏白金饰扣短靴。</p></div>
-          </div>
-          <div class="gis-mood">
-            <span class="gis-nlbl">精神与当下姿态</span>
-            <p class="gis-ntxt">清爽松弛、傍晚逛街兴致正高，正靠坐万民堂二楼临窗木桌边替派蒙倒茶，体力充沛无元素淤积。<span class="stress-extra">脚尖自然微收保持着常年冒险的警觉本能，听着故人谈笑眉眼温和舒展。</span></p>
-          </div>
-        </div>
-
         <div class="gis-stories">
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色故事" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色故事" /></span><span class="gis-stitle">角色详录 · 外貌、着装与核心细目</span></span>
               <span class="gis-sr"><span class="gis-smeta">旅人记录 · 5 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>外貌特征</b><span id="travLookText">浅金色齐肩短发配发间两朵洁白因提瓦特花，澄澈金瞳温润坚定，眉宇间沉淀着远行星海的清朗英气。</span></div>
+              <div class="gis-srow"><b>当前着装 · <span id="travStageCostume">初始旅装</span></b><span id="travOutfitText">白金镶边异乡旅人长裙、浅蓝流苏丝巾与鎏金护腕，脚踏白金饰扣短靴。</span></div>
               <div class="gis-srow"><b>武装与元素特性</b><span id="travElemDesc"><b>天空之刃 + 岩元素共鸣</b> — 无需神之眼即可引动七天神像之力，唤出荒星构筑地形与共鸣冲击，重岩护体稳健克敌。</span></div>
               <div class="gis-srow"><b>性格特点</b><span>沉稳善良、偶带冷面吐槽幽默感，重诺守信，面对绝境与魔神威压亦绝不轻言退缩。</span></div>
               <div class="gis-srow"><b>核心驱动力</b><span>跨越七国风物寻找失散至亲的足迹，铭记提瓦特每一段不该被世界树抹去的相逢与契约，成为真正的「见证者」。</span></div>
+            </div>
+          </details>
+          <details class="gis-story">
+            <summary>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 心绪、目标与随身行囊</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 3 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+            </summary>
+            <div class="gis-sbody">
+              <div class="gis-srow"><b>精神与当下姿态</b><span>清爽松弛、傍晚逛街兴致正高，正靠坐万民堂二楼临窗木桌边替派蒙倒茶，体力充沛无元素淤积。<span class="stress-extra">脚尖自然微收保持着常年冒险的警觉本能，听着故人谈笑眉眼温和舒展。</span></span></div>
               <div class="gis-srow"><b>当前目标与内心活动</b><span>在吃虎岩万民堂与胡桃、甘雨、钟离共进晚膳小憩，筹备两日后的群玉阁登阁仪典（防抢话开启时严禁代写主角内心台词）。</span></div>
               <div class="gis-srow"><b>随身行囊与过往经历</b><span>冒险之证×1、尘歌壶×1、苍天清风之翼、岩之寻宝罗盘、甜甜花酿鸡×4、杏仁豆腐×2、248,600 摩拉。自星落湖苏醒以来，先后平息蒙德风魔龙之乱、与璃月七星仙众共抗漩涡之魔神奥赛尔，足迹已遍及尘世诸国。</span></div>
             </div>
           </details>
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="游历声望" /></span><span class="gis-stitle">游历声望 · 七国声望与尘世评价</span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_fetter.png" alt="游历声望" /></span><span class="gis-stitle">游历声望 · 七国声望与尘世评价</span></span>
               <span class="gis-sr"><span class="gis-smeta">七国声望 · 2 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
@@ -2142,25 +2120,15 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </div>
         </div>
 
-        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
-        <div class="gis-live">
-          <div class="gis-live-col">
-            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">深棕及腰双马尾配齐刘海，绯红眸中映着独一无二的梅花状瞳孔，肤白纤巧、神采灵动。<span class="stress-extra">笑起来眼尾微扬，指尖常绕着一缕轻盈绯红蝶影。</span></p></div>
-            <div class="gis-note"><span class="gis-nlbl">当前着装 · <span id="htOutfitLbl">梅霁春行</span></span><p class="gis-ntxt" id="htOutfitText">深褐鎏金长襟唐装外套配暗红内衬、缀梅乾坤泰卦帽、红色盘扣短裤与白色长袜黑布鞋。</p></div>
-          </div>
-          <div class="gis-mood">
-            <span class="gis-nlbl">当下心绪与姿态</span>
-            <p class="gis-ntxt">兴致勃勃、眉眼弯弯，托着腮边晃脚尖边琢磨打油诗；豪爽请客吃水煮黑背鲈，顺便准备向钟离讨一段古岩掌故抵夜泊石账单。</p>
-          </div>
-        </div>
-
         <div class="gis-stories">
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
-              <span class="gis-sr"><span class="gis-smeta">角色故事 · 4 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 外貌、着装与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>外貌特征</b><span>深棕及腰双马尾配齐刘海，绯红眸中映着独一无二的梅花状瞳孔，肤白纤巧、神采灵动。<span class="stress-extra">笑起来眼尾微扬，指尖常绕着一缕轻盈绯红蝶影。</span></span></div>
+              <div class="gis-srow"><b>当前着装 · <span id="htOutfitLbl">梅霁春行</span></b><span id="htOutfitText">深褐鎏金长襟唐装外套配暗红内衬、缀梅乾坤泰卦帽、红色盘扣短裤与白色长袜黑布鞋。</span></div>
               <div class="gis-srow"><b>武装与元素力</b><span>赤红「护摩之杖」｜ 火元素神之眼，精擅往生秘传「蝶引来生」枪法与「安神秘法」彼岸蝶舞烈焰。</span></div>
               <div class="gis-srow"><b>性格特点</b><span>古灵精怪、妙语连珠、不拘世俗礼法；看似爱编顺口溜吓人，实则极其通透温柔，对生死仪轨一丝不苟。</span></div>
               <div class="gis-srow"><b>核心驱动力</b><span>守望阴阳边界之平衡，以豁达笑意化解世人对生死的畏惧，让每一位行至终途的灵魂都能体面安然地告别尘世。</span></div>
@@ -2169,10 +2137,11 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </details>
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、秘密与随身备忘</span></span>
-              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 心绪、喜好与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 7 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>当下心绪与姿态</b><span>兴致勃勃、眉眼弯弯，托着腮边晃脚尖边琢磨打油诗；豪爽请客吃水煮黑背鲈，顺便准备向钟离讨一段古岩掌故抵夜泊石账单。</span></div>
               <div class="gis-srow"><b>喜欢</b><span>水煮鱼、清蒸烤鱼、月亮高悬时写打油诗、和香菱行秋重云一起闹腾。</span></div>
               <div class="gis-srow"><b>讨厌</b><span>把生死当作儿戏的不敬之徒、过于清汤寡水的苦药、刻板冷清的规矩。</span></div>
               <div class="gis-srow"><b>秘密与人际</b><span>虽常把钟离当成不谙账目的古董客卿打趣，实则隐约察觉其深不可测的底蕴却默契不破；与香菱情同姐妹，常在万民堂蹭试新菜，对七七从早年追着想「超度」化作如今小心照拂。</span></div>
@@ -2288,25 +2257,15 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </div>
         </div>
 
-        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
-        <div class="gis-live">
-          <div class="gis-live-col">
-            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">冰蓝长发柔顺垂落，头顶生有一对黑红纹路的精致麒麟角，紫金渐变瞳仁温润柔和，气质宛如月下雪莲。</p></div>
-            <div class="gis-note"><span class="gis-nlbl">当前着装 · <span id="gyOutfitLbl">霜麟聚露</span></span><p class="gis-ntxt" id="gyOutfitText">「霜麟聚露」常服：玄黑修身底衣配白蓝金绣云纹礼裙、冰蓝鎏金铃铛与白手套，仪态端庄清雅。</p></div>
-          </div>
-          <div class="gis-mood">
-            <span class="gis-nlbl">当下心绪与姿态</span>
-            <p class="gis-ntxt">刚审完玉京台数十卷商贸呈文，端着热清心茶轻抿一口，柔和眉眼间带着一丝难得下值后的松弛与浅浅倦意。</p>
-          </div>
-        </div>
-
         <div class="gis-stories">
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
-              <span class="gis-sr"><span class="gis-smeta">角色故事 · 4 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 外貌、着装与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>外貌特征</b><span>冰蓝长发柔顺垂落，头顶生有一对黑红纹路的精致麒麟角，紫金渐变瞳仁温润柔和，气质宛如月下雪莲。</span></div>
+              <div class="gis-srow"><b>当前着装 · <span id="gyOutfitLbl">霜麟聚露</span></b><span id="gyOutfitText">「霜麟聚露」常服：玄黑修身底衣配白蓝金绣云纹礼裙、冰蓝鎏金铃铛与白手套，仪态端庄清雅。</span></div>
               <div class="gis-srow"><b>武装与元素力</b><span>阿莫斯之弓 ｜ 冰元素神之眼，凝霜化矢「霜华矢」千里贯敌，「降众天华」冰灵珠降雪护阵。</span></div>
               <div class="gis-srow"><b>性格特点</b><span>温柔敬业、克己奉公、细心周到；总把璃月苍生置于己先，午间极易犯困打盹。</span></div>
               <div class="gis-srow"><b>核心驱动力</b><span>恪守三千年前与岩王帝君定下的契约，守护璃月万家灯火；也在与人世和旅人的相处中找回独属自己的归属感。</span></div>
@@ -2315,10 +2274,11 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </details>
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、秘密与随身备忘</span></span>
-              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 心绪、喜好与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 7 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>当下心绪与姿态</b><span>刚审完玉京台数十卷商贸呈文，端着热清心茶轻抿一口，柔和眉眼间带着一丝难得下值后的松弛与浅浅倦意。</span></div>
               <div class="gis-srow"><b>喜欢</b><span>清心花瓣、素炒山珍、午后在安静草坪小憩半刻、看到账册完美无错。</span></div>
               <div class="gis-srow"><b>讨厌</b><span>油腻荤腥、有人偷摸自己的麒麟角、被留云借风真君当众翻出幼年圆滚滚的糗事。</span></div>
               <div class="gis-srow"><b>秘密与人际</b><span>因严格素食且在意腰身曲线，对幼年「滚下山坡卡住魔兽」的往事极度害羞；师承留云借风真君，与凝光、刻晴共事默契，对旅行者满怀安心感。</span></div>
@@ -2433,25 +2393,15 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </div>
         </div>
 
-        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
-        <div class="gis-live">
-          <div class="gis-live-col">
-            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">深棕渐变琥珀发尾长束于脑后，锐利深邃的鎏金琥珀瞳孔如古玉生光，身姿挺拔儒雅、气度沉厚如山。</p></div>
-            <div class="gis-note"><span class="gis-nlbl">当前着装 · 尘世闲游</span><p class="gis-ntxt">玄黑褐金织锦长摆燕尾礼服配暗金龙鳞纹衣襟、琉璃领针与玄色手套，端方雅致。</p></div>
-          </div>
-          <div class="gis-mood">
-            <span class="gis-nlbl">当下心绪与姿态</span>
-            <p class="gis-ntxt">端坐木椅品啜轻策嫩芽，面容从容含笑，正准备娓娓道来一段三千年前夜泊石与归离原的古岩旧闻。</p>
-          </div>
-        </div>
-
         <div class="gis-stories">
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 武装、性格与核心细目</span></span>
-              <span class="gis-sr"><span class="gis-smeta">角色故事 · 4 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 外貌、着装与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>外貌特征</b><span>深棕渐变琥珀发尾长束于脑后，锐利深邃的鎏金琥珀瞳孔如古玉生光，身姿挺拔儒雅、气度沉厚如山。</span></div>
+              <div class="gis-srow"><b>当前着装 · 尘世闲游</b><span>玄黑褐金织锦长摆燕尾礼服配暗金龙鳞纹衣襟、琉璃领针与玄色手套，端方雅致。</span></div>
               <div class="gis-srow"><b>武装与元素力</b><span>贯虹之槊 ｜ 玉璋护盾坚不可摧，地心岩脊共鸣震荡，「天星」召陨石定乾坤，博通六千年岩之法则。</span></div>
               <div class="gis-srow"><b>性格特点</b><span>渊博沉稳、礼数周全、重诺守约；对市井器物与古玉茶道极有讲究，唯独对「随身携带摩拉」一事始终缺乏概念。</span></div>
               <div class="gis-srow"><b>核心驱动力</b><span>卸下神明重担后以凡人客卿之身步入人间烟火，见证璃月七星与民众自立前行，同时将不该被磨损遗忘的契约与历史托付给「见证者」。</span></div>
@@ -2460,10 +2410,11 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </details>
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、秘密与随身备忘</span></span>
-              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 心绪、喜好与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 7 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>当下心绪与姿态</b><span>端坐木椅品啜轻策嫩芽，面容从容含笑，正准备娓娓道来一段三千年前夜泊石与归离原的古岩旧闻。</span></div>
               <div class="gis-srow"><b>喜欢</b><span>品茗（尤爱轻策嫩芽）、听云堇与田铁嘴说书唱戏、赏鉴夜泊石、文火慢炖的腌笃鲜。</span></div>
               <div class="gis-srow"><b>讨厌</b><span>海鲜（尤其忌惮触须黏滑的软体海产，源于魔神战争旧事）、背弃契约之人。</span></div>
               <div class="gis-srow"><b>秘密与人际</b><span>真实身份为退位隐世的尘世岩神摩拉克斯，旅行者与仙众心照不宣而默契守秘；对胡桃这位思维跳脱的年轻堂主颇感无奈却由衷欣赏其通透。</span></div>
@@ -2578,25 +2529,15 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </div>
         </div>
 
-        <div class="gis-div"><span>✦ 当下见闻与实景观察 ✦</span></div>
-        <div class="gis-live">
-          <div class="gis-live-col">
-            <div class="gis-note"><span class="gis-nlbl">外貌特征</span><p class="gis-ntxt">雪白齐耳短发配一枚悬浮鎏金王冠与深蓝星芒发夹，深邃星空紫黑大眼睛水灵灵的，娇小身躯能自如漂浮在旅行者肩头左右。</p></div>
-            <div class="gis-note"><span class="gis-nlbl">当前着装 · 璀璨星河披风</span><p class="gis-ntxt">白金镶边泡泡袖连体旅装、深蓝璀璨星河披风（尾端洒满细碎星尘微光）与带金扣的白金小短靴。</p></div>
-          </div>
-          <div class="gis-mood">
-            <span class="gis-nlbl">当下心绪与姿态</span>
-            <p class="gis-ntxt">闻到水煮黑背鲈与金火椒香锅的香气瞬间双眼放光，在餐桌上方兴奋地原地转了半圈，一边替你盘点今晚菜单一边警惕地盯着胡桃有没有偷塞往生堂优惠券。</p>
-          </div>
-        </div>
-
         <div class="gis-stories">
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 法宝、性格与核心细目</span></span>
-              <span class="gis-sr"><span class="gis-smeta">角色故事 · 3 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_story.png" alt="角色详录" /></span><span class="gis-stitle">角色详录 · 外貌、着装与核心细目</span></span>
+              <span class="gis-sr"><span class="gis-smeta">角色故事 · 5 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>外貌特征</b><span>雪白齐耳短发配一枚悬浮鎏金王冠与深蓝星芒发夹，深邃星空紫黑大眼睛水灵灵的，娇小身躯能自如漂浮在旅行者肩头左右。</span></div>
+              <div class="gis-srow"><b>当前着装 · 璀璨星河披风</b><span>白金镶边泡泡袖连体旅装、深蓝璀璨星河披风（尾端洒满细碎星尘微光）与带金扣的白金小短靴。</span></div>
               <div class="gis-srow"><b>随身法宝与特性</b><span>自由悬浮飞行、七国美食方位嗅觉、精准起外号天赋、绝境不离不弃的陪伴。</span></div>
               <div class="gis-srow"><b>性格特点</b><span>直率话痨、贪吃爱财、反应夸张却心地极其柔软；嘴上爱斗嘴吐槽，关键时刻永远第一个飞到旅行者身边打气。</span></div>
               <div class="gis-srow"><b>核心驱动力</b><span>陪着旅行者走遍提瓦特七国，寻找失散的至亲，也品尝世间每一道热腾腾的美味佳肴。</span></div>
@@ -2604,10 +2545,11 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
           </details>
           <details class="gis-story">
             <summary>
-              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 喜好、特写与随身备忘</span></span>
-              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 5 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
+              <span class="gis-sl"><span class="gis-sico"><img src="https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/icon_bag.png" alt="行囊手记" /></span><span class="gis-stitle">行囊手记 · 心绪、喜好与随身备忘</span></span>
+              <span class="gis-sr"><span class="gis-smeta">行囊随记 · 6 篇</span><span class="gis-dm" aria-hidden="true"></span></span>
             </summary>
             <div class="gis-sbody">
+              <div class="gis-srow"><b>当下心绪与姿态</b><span>闻到水煮黑背鲈与金火椒香锅的香气瞬间双眼放光，在餐桌上方兴奋地原地转了半圈，一边替你盘点今晚菜单一边警惕地盯着胡桃有没有偷塞往生堂优惠券。</span></div>
               <div class="gis-srow"><b>喜欢</b><span>蜜酱胡萝卜煎肉、水煮黑背鲈、亮晶晶的摩拉与宝箱、和旅行者一起看遍七国风景。</span></div>
               <div class="gis-srow"><b>讨厌</b><span>被人叫「应急食品」、饿肚子、和旅行者分开太久。</span></div>
               <div class="gis-srow"><b>画面特写</b><span>双手捧着比脸还大的瓷碗，嘴角沾着一点红油鲜汁，星河披风随着晃动的小靴子洒下点点金芒。</span></div>
@@ -4489,6 +4431,7 @@ function sendQuickReply(btn) { MAILS[curMail].msgs.push({me:true, who:curTravWho
 document.querySelectorAll('#mailList .mail-env').forEach(b => { b.onclick = () => { document.querySelectorAll('#mailList .mail-env').forEach(x=>x.classList.remove('active')); b.classList.add('active'); const d=b.querySelector('.wax-dot'); if(d)d.remove(); curMail=b.dataset.m; renderMail(); }; });
 renderMail();
 document.querySelectorAll('#boardFilters .gb-tab').forEach(b => { b.onclick = () => { document.querySelectorAll('#boardFilters .gb-tab').forEach(x=>x.classList.remove('active')); b.classList.add('active'); curBoardFilter=b.dataset.f; renderGuildBoard(); }; });
+
 
 
 /* ── 方案 1 终极定稿 · 多角色动态命之座联动引擎（点击右侧静态 C1-C6 图标同步点亮星图与金线） ── */

@@ -1,0 +1,2702 @@
+{
+  "version": "1.0",
+  "coordinateSystem": {
+    "world": "Unified Teyvat Overworld pixel coordinates [0..5376, 0..4608] + percentage [0..100, 0..100] on assets/maps/world/teyvat_world.jpg",
+    "regions": "Native 1024px/tile HD cutouts (1540x700) with exact invertible worldRect=[wx0, wy0, wx1, wy1] mapping onto teyvat_world.jpg",
+    "submaps": "Independent tightly-cropped sub-map pixel coordinates [0..w, 0..h] + percentage [0..100, 0..100]"
+  },
+  "world": {
+    "file": "assets/maps/world/teyvat_world.jpg",
+    "w": 5376,
+    "h": 4608,
+    "tilePx": 256,
+    "minX": -7,
+    "maxX": 10,
+    "minY": -6,
+    "maxY": 14
+  },
+  "worldLandmarks": [
+    {
+      "id": "ly_chihu_wanmin",
+      "name": "吃虎岩 · 万民堂",
+      "type": "spot",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        56.0,
+        66.0
+      ],
+      "worldPx": [
+        3784.8,
+        2976.5
+      ]
+    },
+    {
+      "id": "ly_sanwan",
+      "name": "吃虎岩 · 三碗不过港",
+      "type": "spot",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        52.5,
+        60.5
+      ],
+      "worldPx": [
+        3775.9,
+        2970.2
+      ]
+    },
+    {
+      "id": "ly_wangsheng",
+      "name": "绯云坡 · 往生堂",
+      "type": "landmark",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        49.2,
+        54.5
+      ],
+      "worldPx": [
+        3767.6,
+        2963.3
+      ]
+    },
+    {
+      "id": "ly_feiyun",
+      "name": "绯云坡 · 琉璃亭与新月轩",
+      "type": "spot",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        44.5,
+        47.0
+      ],
+      "worldPx": [
+        3755.7,
+        2954.6
+      ]
+    },
+    {
+      "id": "ly_yujing_plaza",
+      "name": "玉京台广场",
+      "type": "landmark",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        38.5,
+        61.5
+      ],
+      "worldPx": [
+        3740.5,
+        2971.3
+      ]
+    },
+    {
+      "id": "ly_yuehai",
+      "name": "玉京台 · 月海亭",
+      "type": "landmark",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        31.0,
+        53.0
+      ],
+      "worldPx": [
+        3721.5,
+        2961.6
+      ]
+    },
+    {
+      "id": "ly_bubu",
+      "name": "不卜庐",
+      "type": "spot",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        34.5,
+        20.5
+      ],
+      "worldPx": [
+        3730.3,
+        2924.1
+      ]
+    },
+    {
+      "id": "ly_north_dock",
+      "name": "璃月港北码头",
+      "type": "dock",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        47.5,
+        34.0
+      ],
+      "worldPx": [
+        3763.3,
+        2939.7
+      ]
+    },
+    {
+      "id": "ly_south_dock",
+      "name": "璃月港南码头",
+      "type": "dock",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        68.5,
+        77.5
+      ],
+      "worldPx": [
+        3816.5,
+        2989.8
+      ]
+    },
+    {
+      "id": "ly_tianheng",
+      "name": "天衡山山口",
+      "type": "waypoint",
+      "nation": "璃月",
+      "regionId": "liyue_harbor",
+      "regionPct": [
+        17.0,
+        34.0
+      ],
+      "worldPx": [
+        3686.0,
+        2939.7
+      ]
+    },
+    {
+      "id": "md_cathedral",
+      "name": "西风大教堂",
+      "type": "landmark",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        34.8,
+        23.5
+      ],
+      "worldPx": [
+        4003.6,
+        2222.4
+      ]
+    },
+    {
+      "id": "md_plaza",
+      "name": "风神像广场",
+      "type": "statue",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        38.8,
+        28.2
+      ],
+      "worldPx": [
+        4023.9,
+        2233.3
+      ]
+    },
+    {
+      "id": "md_hq",
+      "name": "西风骑士团总部",
+      "type": "landmark",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        40.2,
+        36.8
+      ],
+      "worldPx": [
+        4031.0,
+        2253.1
+      ]
+    },
+    {
+      "id": "md_fountain",
+      "name": "蒙德城 · 喷泉广场与猫尾酒馆",
+      "type": "spot",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        45.8,
+        34.2
+      ],
+      "worldPx": [
+        4059.4,
+        2247.1
+      ]
+    },
+    {
+      "id": "md_bridge",
+      "name": "蒙德城正门石桥",
+      "type": "waypoint",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        50.2,
+        38.8
+      ],
+      "worldPx": [
+        4081.7,
+        2257.7
+      ]
+    },
+    {
+      "id": "md_whispering",
+      "name": "低语森林",
+      "type": "waypoint",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        50.5,
+        16.5
+      ],
+      "worldPx": [
+        4083.2,
+        2206.3
+      ]
+    },
+    {
+      "id": "md_windrise",
+      "name": "风起地 · 七天神像与巨橡",
+      "type": "statue",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        65.5,
+        69.5
+      ],
+      "worldPx": [
+        4159.2,
+        2328.4
+      ]
+    },
+    {
+      "id": "md_springvale",
+      "name": "清泉镇",
+      "type": "spot",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        46.5,
+        71.0
+      ],
+      "worldPx": [
+        4062.9,
+        2331.9
+      ]
+    },
+    {
+      "id": "md_wolvendom",
+      "name": "奔狼领 · 北风狼试炼场",
+      "type": "waypoint",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        15.4,
+        63.0
+      ],
+      "worldPx": [
+        3905.3,
+        2313.5
+      ]
+    },
+    {
+      "id": "md_winery",
+      "name": "晨曦酒庄",
+      "type": "landmark",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        22.3,
+        87.8
+      ],
+      "worldPx": [
+        3940.2,
+        2370.6
+      ]
+    },
+    {
+      "id": "md_thousand_winds",
+      "name": "千风神殿",
+      "type": "landmark",
+      "nation": "蒙德",
+      "regionId": "mondstadt",
+      "regionPct": [
+        88.0,
+        24.2
+      ],
+      "worldPx": [
+        4273.3,
+        2224.1
+      ]
+    },
+    {
+      "id": "iz_shrine",
+      "name": "鸣神大社 · 神樱树",
+      "type": "landmark",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        58.8,
+        11.2
+      ],
+      "worldPx": [
+        4939.2,
+        3436.1
+      ]
+    },
+    {
+      "id": "iz_aroumi",
+      "name": "荒海古遗迹",
+      "type": "waypoint",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        51.5,
+        5.8
+      ],
+      "worldPx": [
+        4898.0,
+        3422.2
+      ]
+    },
+    {
+      "id": "iz_ritou",
+      "name": "离岛 · 勘定奉行码头",
+      "type": "dock",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        33.0,
+        19.5
+      ],
+      "worldPx": [
+        4793.9,
+        3457.3
+      ]
+    },
+    {
+      "id": "iz_kamisato",
+      "name": "神里屋敷 · 社奉行",
+      "type": "landmark",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        68.4,
+        18.2
+      ],
+      "worldPx": [
+        4993.2,
+        3454.0
+      ]
+    },
+    {
+      "id": "iz_chinju",
+      "name": "镇守之森",
+      "type": "waypoint",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        55.5,
+        29.5
+      ],
+      "worldPx": [
+        4920.6,
+        3482.9
+      ]
+    },
+    {
+      "id": "iz_konda",
+      "name": "绀田村",
+      "type": "spot",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        46.8,
+        39.5
+      ],
+      "worldPx": [
+        4871.6,
+        3508.5
+      ]
+    },
+    {
+      "id": "iz_byakko",
+      "name": "白狐之野",
+      "type": "waypoint",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        53.2,
+        56.0
+      ],
+      "worldPx": [
+        4907.6,
+        3550.8
+      ]
+    },
+    {
+      "id": "iz_hanamizaka",
+      "name": "稻妻城 · 花见坂与木漏茶室",
+      "type": "spot",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        60.0,
+        71.0
+      ],
+      "worldPx": [
+        4945.9,
+        3589.2
+      ]
+    },
+    {
+      "id": "iz_tenshukaku",
+      "name": "天守阁",
+      "type": "landmark",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        66.2,
+        92.5
+      ],
+      "worldPx": [
+        4980.8,
+        3644.2
+      ]
+    },
+    {
+      "id": "iz_kujou",
+      "name": "九条阵屋",
+      "type": "landmark",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        23.5,
+        79.5
+      ],
+      "worldPx": [
+        4740.4,
+        3610.9
+      ]
+    },
+    {
+      "id": "iz_tatarasuna",
+      "name": "踏鞴砂 · 御影炉心",
+      "type": "waypoint",
+      "nation": "稻妻",
+      "regionId": "inazuma",
+      "regionPct": [
+        18.2,
+        88.5
+      ],
+      "worldPx": [
+        4710.5,
+        3634.0
+      ]
+    },
+    {
+      "id": "sm_akademiya",
+      "name": "须弥城 · 净善宫与教令院",
+      "type": "landmark",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        53.5,
+        39.0
+      ],
+      "worldPx": [
+        3130.1,
+        2910.7
+      ]
+    },
+    {
+      "id": "sm_bazaar",
+      "name": "须弥城 · 大巴扎与祖拜尔剧场",
+      "type": "spot",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        57.2,
+        44.5
+      ],
+      "worldPx": [
+        3151.0,
+        2924.8
+      ]
+    },
+    {
+      "id": "sm_dock",
+      "name": "须弥城 · 宝商街南码头",
+      "type": "dock",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        54.5,
+        52.5
+      ],
+      "worldPx": [
+        3135.7,
+        2945.3
+      ]
+    },
+    {
+      "id": "sm_yazadaha",
+      "name": "天臂池",
+      "type": "waypoint",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        45.2,
+        34.0
+      ],
+      "worldPx": [
+        3083.4,
+        2897.9
+      ]
+    },
+    {
+      "id": "sm_pardis",
+      "name": "禅那园 · 温室穹顶",
+      "type": "landmark",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        30.8,
+        53.5
+      ],
+      "worldPx": [
+        3002.3,
+        2947.9
+      ]
+    },
+    {
+      "id": "sm_vimara",
+      "name": "维摩庄",
+      "type": "spot",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        60.5,
+        86.5
+      ],
+      "worldPx": [
+        3169.5,
+        3032.3
+      ]
+    },
+    {
+      "id": "sm_gandharva",
+      "name": "化城郭 · 巡林官总部",
+      "type": "spot",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        71.2,
+        79.8
+      ],
+      "worldPx": [
+        3229.8,
+        3015.2
+      ]
+    },
+    {
+      "id": "sm_chasm_gate",
+      "name": "层岩巨渊西口绿道",
+      "type": "waypoint",
+      "nation": "须弥",
+      "regionId": "sumeru",
+      "regionPct": [
+        95.5,
+        71.0
+      ],
+      "worldPx": [
+        3366.7,
+        2992.7
+      ]
+    },
+    {
+      "id": "ft_palais",
+      "name": "沫芒宫 · 最高审判官府",
+      "type": "landmark",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        20.5,
+        31.5
+      ],
+      "worldPx": [
+        2675.5,
+        1903.3
+      ]
+    },
+    {
+      "id": "ft_vasari",
+      "name": "枫丹廷 · 瓦萨里回廊与德波大饭店",
+      "type": "spot",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        26.5,
+        43.0
+      ],
+      "worldPx": [
+        2709.2,
+        1932.8
+      ]
+    },
+    {
+      "id": "ft_fleuve",
+      "name": "灰河（下层暗渠入口）",
+      "type": "waypoint",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        29.5,
+        53.0
+      ],
+      "worldPx": [
+        2726.1,
+        1958.4
+      ]
+    },
+    {
+      "id": "ft_aquabus",
+      "name": "枫丹廷巡轨船总站",
+      "type": "dock",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        36.5,
+        67.0
+      ],
+      "worldPx": [
+        2765.6,
+        1994.2
+      ]
+    },
+    {
+      "id": "ft_marcotte",
+      "name": "茉洁站",
+      "type": "waypoint",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        50.2,
+        44.5
+      ],
+      "worldPx": [
+        2842.7,
+        1936.6
+      ]
+    },
+    {
+      "id": "ft_lucine",
+      "name": "露景泉广场",
+      "type": "spot",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        55.8,
+        56.5
+      ],
+      "worldPx": [
+        2874.3,
+        1967.3
+      ]
+    },
+    {
+      "id": "ft_opera",
+      "name": "欧庇克莱歌剧院",
+      "type": "landmark",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        60.0,
+        59.0
+      ],
+      "worldPx": [
+        2897.9,
+        1973.7
+      ]
+    },
+    {
+      "id": "ft_erinnyes",
+      "name": "伊黎耶林区 · 幽林雾道",
+      "type": "waypoint",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        85.5,
+        16.5
+      ],
+      "worldPx": [
+        3041.5,
+        1864.9
+      ]
+    },
+    {
+      "id": "ft_weeping",
+      "name": "湖中垂柳",
+      "type": "spot",
+      "nation": "枫丹",
+      "regionId": "fontaine",
+      "regionPct": [
+        88.5,
+        51.5
+      ],
+      "worldPx": [
+        3058.4,
+        1954.5
+      ]
+    },
+    {
+      "id": "nt_stadium",
+      "name": "圣火竞技场 · 楚汶市集与倦意之屋",
+      "type": "landmark",
+      "nation": "纳塔",
+      "regionId": "natlan",
+      "regionPct": [
+        49.8,
+        58.8
+      ],
+      "worldPx": [
+        1573.3,
+        3286.5
+      ]
+    },
+    {
+      "id": "nt_masters",
+      "name": "烟谜主部族",
+      "type": "landmark",
+      "nation": "纳塔",
+      "regionId": "natlan",
+      "regionPct": [
+        21.4,
+        28.5
+      ],
+      "worldPx": [
+        1413.3,
+        3209.0
+      ]
+    },
+    {
+      "id": "nt_hill",
+      "name": "柴薪之丘北麓",
+      "type": "waypoint",
+      "nation": "纳塔",
+      "regionId": "natlan",
+      "regionPct": [
+        53.5,
+        19.5
+      ],
+      "worldPx": [
+        1594.1,
+        3185.9
+      ]
+    },
+    {
+      "id": "nt_canopy",
+      "name": "悬木人部族",
+      "type": "landmark",
+      "nation": "纳塔",
+      "regionId": "natlan",
+      "regionPct": [
+        77.5,
+        80.5
+      ],
+      "worldPx": [
+        1729.3,
+        3342.1
+      ]
+    },
+    {
+      "id": "nt_echoes",
+      "name": "坚岩隘谷 · 回声之子西驿",
+      "type": "waypoint",
+      "nation": "纳塔",
+      "regionId": "natlan",
+      "regionPct": [
+        94.8,
+        88.5
+      ],
+      "worldPx": [
+        1826.7,
+        3362.6
+      ]
+    },
+    {
+      "id": "nk_ringcity",
+      "name": "那夏镇 · 月环要塞与冒险家协会",
+      "type": "landmark",
+      "nation": "挪德卡莱",
+      "regionId": "nodkrai",
+      "regionPct": [
+        48.5,
+        36.5
+      ],
+      "worldPx": [
+        1364.6,
+        1998.8
+      ]
+    },
+    {
+      "id": "nk_southdock",
+      "name": "那夏镇 · 南港蒸汽船坞",
+      "type": "dock",
+      "nation": "挪德卡莱",
+      "regionId": "nodkrai",
+      "regionPct": [
+        48.5,
+        63.5
+      ],
+      "worldPx": [
+        1364.6,
+        2081.8
+      ]
+    },
+    {
+      "id": "nk_lempo",
+      "name": "伦波岛 · 叮铃哐啷蛋卷工坊",
+      "type": "spot",
+      "nation": "挪德卡莱",
+      "regionId": "nodkrai",
+      "regionPct": [
+        31.5,
+        48.0
+      ],
+      "worldPx": [
+        1249.7,
+        2034.2
+      ]
+    },
+    {
+      "id": "nk_emerald",
+      "name": "希汐岛 · 霜月之子圣所",
+      "type": "landmark",
+      "nation": "挪德卡莱",
+      "regionId": "nodkrai",
+      "regionPct": [
+        73.0,
+        86.0
+      ],
+      "worldPx": [
+        1530.1,
+        2150.9
+      ]
+    },
+    {
+      "id": "nk_scarletbay",
+      "name": "帕哈岛 · 愚人众月矩力实验局",
+      "type": "waypoint",
+      "nation": "挪德卡莱",
+      "regionId": "nodkrai",
+      "regionPct": [
+        68.5,
+        23.0
+      ],
+      "worldPx": [
+        1499.7,
+        1957.4
+      ]
+    },
+    {
+      "id": "sz_capital",
+      "name": "至冬堡 · 至冬宫主殿",
+      "type": "landmark",
+      "nation": "至冬",
+      "regionId": "snezhnaya",
+      "regionPct": [
+        36.0,
+        22.0
+      ],
+      "worldPx": [
+        2176.2,
+        404.0
+      ]
+    },
+    {
+      "id": "sz_palace",
+      "name": "冬宫冰晶广场与至冬歌剧院",
+      "type": "spot",
+      "nation": "至冬",
+      "regionId": "snezhnaya",
+      "regionPct": [
+        32.0,
+        34.0
+      ],
+      "worldPx": [
+        2122.1,
+        477.7
+      ]
+    },
+    {
+      "id": "sz_hotspring",
+      "name": "西境红叶暖泉镇",
+      "type": "waypoint",
+      "nation": "至冬",
+      "regionId": "snezhnaya",
+      "regionPct": [
+        6.5,
+        48.0
+      ],
+      "worldPx": [
+        1777.5,
+        563.7
+      ]
+    },
+    {
+      "id": "sz_sanctum",
+      "name": "南境白沙皇陵寝与极冰圣殿",
+      "type": "landmark",
+      "nation": "至冬",
+      "regionId": "snezhnaya",
+      "regionPct": [
+        46.5,
+        78.0
+      ],
+      "worldPx": [
+        2318.1,
+        748.0
+      ]
+    },
+    {
+      "id": "sz_rail",
+      "name": "至冬堡 · 东线雪原列车总站",
+      "type": "dock",
+      "nation": "至冬",
+      "regionId": "snezhnaya",
+      "regionPct": [
+        79.5,
+        28.0
+      ],
+      "worldPx": [
+        2764.2,
+        440.8
+      ]
+    }
+  ],
+  "regions": {
+    "liyue_harbor": {
+      "id": "liyue_harbor",
+      "name": "璃月港城区",
+      "en": "LIYUE HARBOR",
+      "nation": "璃月",
+      "file": "assets/maps/regions/region_liyue_harbor.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        3642.9,
+        2900.5,
+        3896.3,
+        3015.7
+      ],
+      "defaultFocus": [
+        45.0,
+        56.0
+      ],
+      "defaultZoom": 1.24,
+      "landmarks": [
+        {
+          "id": "ly_chihu_wanmin",
+          "name": "吃虎岩 · 万民堂",
+          "type": "spot",
+          "pct": [
+            56.0,
+            66.0
+          ],
+          "worldPx": [
+            3784.8,
+            2976.5
+          ]
+        },
+        {
+          "id": "ly_sanwan",
+          "name": "吃虎岩 · 三碗不过港",
+          "type": "spot",
+          "pct": [
+            52.5,
+            60.5
+          ],
+          "worldPx": [
+            3775.9,
+            2970.2
+          ]
+        },
+        {
+          "id": "ly_wangsheng",
+          "name": "绯云坡 · 往生堂",
+          "type": "landmark",
+          "pct": [
+            49.2,
+            54.5
+          ],
+          "worldPx": [
+            3767.6,
+            2963.3
+          ]
+        },
+        {
+          "id": "ly_feiyun",
+          "name": "绯云坡 · 琉璃亭与新月轩",
+          "type": "spot",
+          "pct": [
+            44.5,
+            47.0
+          ],
+          "worldPx": [
+            3755.7,
+            2954.6
+          ]
+        },
+        {
+          "id": "ly_yujing_plaza",
+          "name": "玉京台广场",
+          "type": "landmark",
+          "pct": [
+            38.5,
+            61.5
+          ],
+          "worldPx": [
+            3740.5,
+            2971.3
+          ]
+        },
+        {
+          "id": "ly_yuehai",
+          "name": "玉京台 · 月海亭",
+          "type": "landmark",
+          "pct": [
+            31.0,
+            53.0
+          ],
+          "worldPx": [
+            3721.5,
+            2961.6
+          ]
+        },
+        {
+          "id": "ly_bubu",
+          "name": "不卜庐",
+          "type": "spot",
+          "pct": [
+            34.5,
+            20.5
+          ],
+          "worldPx": [
+            3730.3,
+            2924.1
+          ]
+        },
+        {
+          "id": "ly_north_dock",
+          "name": "璃月港北码头",
+          "type": "dock",
+          "pct": [
+            47.5,
+            34.0
+          ],
+          "worldPx": [
+            3763.3,
+            2939.7
+          ]
+        },
+        {
+          "id": "ly_south_dock",
+          "name": "璃月港南码头",
+          "type": "dock",
+          "pct": [
+            68.5,
+            77.5
+          ],
+          "worldPx": [
+            3816.5,
+            2989.8
+          ]
+        },
+        {
+          "id": "ly_tianheng",
+          "name": "天衡山山口",
+          "type": "waypoint",
+          "pct": [
+            17.0,
+            34.0
+          ],
+          "worldPx": [
+            3686.0,
+            2939.7
+          ]
+        }
+      ]
+    },
+    "mondstadt": {
+      "id": "mondstadt",
+      "name": "蒙德城与果酒湖",
+      "en": "MONDSTADT",
+      "nation": "蒙德",
+      "file": "assets/maps/regions/region_mondstadt.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        3827.2,
+        2168.3,
+        4334.1,
+        2398.7
+      ],
+      "defaultFocus": [
+        48.0,
+        42.0
+      ],
+      "defaultZoom": 1.08,
+      "landmarks": [
+        {
+          "id": "md_cathedral",
+          "name": "西风大教堂",
+          "type": "landmark",
+          "pct": [
+            34.8,
+            23.5
+          ],
+          "worldPx": [
+            4003.6,
+            2222.4
+          ]
+        },
+        {
+          "id": "md_plaza",
+          "name": "风神像广场",
+          "type": "statue",
+          "pct": [
+            38.8,
+            28.2
+          ],
+          "worldPx": [
+            4023.9,
+            2233.3
+          ]
+        },
+        {
+          "id": "md_hq",
+          "name": "西风骑士团总部",
+          "type": "landmark",
+          "pct": [
+            40.2,
+            36.8
+          ],
+          "worldPx": [
+            4031.0,
+            2253.1
+          ]
+        },
+        {
+          "id": "md_fountain",
+          "name": "蒙德城 · 喷泉广场与猫尾酒馆",
+          "type": "spot",
+          "pct": [
+            45.8,
+            34.2
+          ],
+          "worldPx": [
+            4059.4,
+            2247.1
+          ]
+        },
+        {
+          "id": "md_bridge",
+          "name": "蒙德城正门石桥",
+          "type": "waypoint",
+          "pct": [
+            50.2,
+            38.8
+          ],
+          "worldPx": [
+            4081.7,
+            2257.7
+          ]
+        },
+        {
+          "id": "md_whispering",
+          "name": "低语森林",
+          "type": "waypoint",
+          "pct": [
+            50.5,
+            16.5
+          ],
+          "worldPx": [
+            4083.2,
+            2206.3
+          ]
+        },
+        {
+          "id": "md_windrise",
+          "name": "风起地 · 七天神像与巨橡",
+          "type": "statue",
+          "pct": [
+            65.5,
+            69.5
+          ],
+          "worldPx": [
+            4159.2,
+            2328.4
+          ]
+        },
+        {
+          "id": "md_springvale",
+          "name": "清泉镇",
+          "type": "spot",
+          "pct": [
+            46.5,
+            71.0
+          ],
+          "worldPx": [
+            4062.9,
+            2331.9
+          ]
+        },
+        {
+          "id": "md_wolvendom",
+          "name": "奔狼领 · 北风狼试炼场",
+          "type": "waypoint",
+          "pct": [
+            15.4,
+            63.0
+          ],
+          "worldPx": [
+            3905.3,
+            2313.5
+          ]
+        },
+        {
+          "id": "md_winery",
+          "name": "晨曦酒庄",
+          "type": "landmark",
+          "pct": [
+            22.3,
+            87.8
+          ],
+          "worldPx": [
+            3940.2,
+            2370.6
+          ]
+        },
+        {
+          "id": "md_thousand_winds",
+          "name": "千风神殿",
+          "type": "landmark",
+          "pct": [
+            88.0,
+            24.2
+          ],
+          "worldPx": [
+            4273.3,
+            2224.1
+          ]
+        }
+      ]
+    },
+    "inazuma": {
+      "id": "inazuma",
+      "name": "稻妻 · 鸣神岛",
+      "en": "INAZUMA · NARUKAMI",
+      "nation": "稻妻",
+      "file": "assets/maps/regions/region_inazuma.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        4608.0,
+        3407.4,
+        5171.2,
+        3663.4
+      ],
+      "defaultFocus": [
+        56.0,
+        56.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "iz_shrine",
+          "name": "鸣神大社 · 神樱树",
+          "type": "landmark",
+          "pct": [
+            58.8,
+            11.2
+          ],
+          "worldPx": [
+            4939.2,
+            3436.1
+          ]
+        },
+        {
+          "id": "iz_aroumi",
+          "name": "荒海古遗迹",
+          "type": "waypoint",
+          "pct": [
+            51.5,
+            5.8
+          ],
+          "worldPx": [
+            4898.0,
+            3422.2
+          ]
+        },
+        {
+          "id": "iz_ritou",
+          "name": "离岛 · 勘定奉行码头",
+          "type": "dock",
+          "pct": [
+            33.0,
+            19.5
+          ],
+          "worldPx": [
+            4793.9,
+            3457.3
+          ]
+        },
+        {
+          "id": "iz_kamisato",
+          "name": "神里屋敷 · 社奉行",
+          "type": "landmark",
+          "pct": [
+            68.4,
+            18.2
+          ],
+          "worldPx": [
+            4993.2,
+            3454.0
+          ]
+        },
+        {
+          "id": "iz_chinju",
+          "name": "镇守之森",
+          "type": "waypoint",
+          "pct": [
+            55.5,
+            29.5
+          ],
+          "worldPx": [
+            4920.6,
+            3482.9
+          ]
+        },
+        {
+          "id": "iz_konda",
+          "name": "绀田村",
+          "type": "spot",
+          "pct": [
+            46.8,
+            39.5
+          ],
+          "worldPx": [
+            4871.6,
+            3508.5
+          ]
+        },
+        {
+          "id": "iz_byakko",
+          "name": "白狐之野",
+          "type": "waypoint",
+          "pct": [
+            53.2,
+            56.0
+          ],
+          "worldPx": [
+            4907.6,
+            3550.8
+          ]
+        },
+        {
+          "id": "iz_hanamizaka",
+          "name": "稻妻城 · 花见坂与木漏茶室",
+          "type": "spot",
+          "pct": [
+            60.0,
+            71.0
+          ],
+          "worldPx": [
+            4945.9,
+            3589.2
+          ]
+        },
+        {
+          "id": "iz_tenshukaku",
+          "name": "天守阁",
+          "type": "landmark",
+          "pct": [
+            66.2,
+            92.5
+          ],
+          "worldPx": [
+            4980.8,
+            3644.2
+          ]
+        },
+        {
+          "id": "iz_kujou",
+          "name": "九条阵屋",
+          "type": "landmark",
+          "pct": [
+            23.5,
+            79.5
+          ],
+          "worldPx": [
+            4740.4,
+            3610.9
+          ]
+        },
+        {
+          "id": "iz_tatarasuna",
+          "name": "踏鞴砂 · 御影炉心",
+          "type": "waypoint",
+          "pct": [
+            18.2,
+            88.5
+          ],
+          "worldPx": [
+            4710.5,
+            3634.0
+          ]
+        }
+      ]
+    },
+    "sumeru": {
+      "id": "sumeru",
+      "name": "须弥城与道成林",
+      "en": "SUMERU CITY",
+      "nation": "须弥",
+      "file": "assets/maps/regions/region_sumeru.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        2828.8,
+        2810.9,
+        3392.0,
+        3066.9
+      ],
+      "defaultFocus": [
+        52.0,
+        52.0
+      ],
+      "defaultZoom": 1.08,
+      "landmarks": [
+        {
+          "id": "sm_akademiya",
+          "name": "须弥城 · 净善宫与教令院",
+          "type": "landmark",
+          "pct": [
+            53.5,
+            39.0
+          ],
+          "worldPx": [
+            3130.1,
+            2910.7
+          ]
+        },
+        {
+          "id": "sm_bazaar",
+          "name": "须弥城 · 大巴扎与祖拜尔剧场",
+          "type": "spot",
+          "pct": [
+            57.2,
+            44.5
+          ],
+          "worldPx": [
+            3151.0,
+            2924.8
+          ]
+        },
+        {
+          "id": "sm_dock",
+          "name": "须弥城 · 宝商街南码头",
+          "type": "dock",
+          "pct": [
+            54.5,
+            52.5
+          ],
+          "worldPx": [
+            3135.7,
+            2945.3
+          ]
+        },
+        {
+          "id": "sm_yazadaha",
+          "name": "天臂池",
+          "type": "waypoint",
+          "pct": [
+            45.2,
+            34.0
+          ],
+          "worldPx": [
+            3083.4,
+            2897.9
+          ]
+        },
+        {
+          "id": "sm_pardis",
+          "name": "禅那园 · 温室穹顶",
+          "type": "landmark",
+          "pct": [
+            30.8,
+            53.5
+          ],
+          "worldPx": [
+            3002.3,
+            2947.9
+          ]
+        },
+        {
+          "id": "sm_vimara",
+          "name": "维摩庄",
+          "type": "spot",
+          "pct": [
+            60.5,
+            86.5
+          ],
+          "worldPx": [
+            3169.5,
+            3032.3
+          ]
+        },
+        {
+          "id": "sm_gandharva",
+          "name": "化城郭 · 巡林官总部",
+          "type": "spot",
+          "pct": [
+            71.2,
+            79.8
+          ],
+          "worldPx": [
+            3229.8,
+            3015.2
+          ]
+        },
+        {
+          "id": "sm_chasm_gate",
+          "name": "层岩巨渊西口绿道",
+          "type": "waypoint",
+          "pct": [
+            95.5,
+            71.0
+          ],
+          "worldPx": [
+            3366.7,
+            2992.7
+          ]
+        }
+      ]
+    },
+    "fontaine": {
+      "id": "fontaine",
+      "name": "枫丹廷与伊黎耶",
+      "en": "COURT OF FONTAINE",
+      "nation": "枫丹",
+      "file": "assets/maps/regions/region_fontaine.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        2560.0,
+        1822.7,
+        3123.2,
+        2078.7
+      ],
+      "defaultFocus": [
+        44.0,
+        48.0
+      ],
+      "defaultZoom": 1.05,
+      "landmarks": [
+        {
+          "id": "ft_palais",
+          "name": "沫芒宫 · 最高审判官府",
+          "type": "landmark",
+          "pct": [
+            20.5,
+            31.5
+          ],
+          "worldPx": [
+            2675.5,
+            1903.3
+          ]
+        },
+        {
+          "id": "ft_vasari",
+          "name": "枫丹廷 · 瓦萨里回廊与德波大饭店",
+          "type": "spot",
+          "pct": [
+            26.5,
+            43.0
+          ],
+          "worldPx": [
+            2709.2,
+            1932.8
+          ]
+        },
+        {
+          "id": "ft_fleuve",
+          "name": "灰河（下层暗渠入口）",
+          "type": "waypoint",
+          "pct": [
+            29.5,
+            53.0
+          ],
+          "worldPx": [
+            2726.1,
+            1958.4
+          ]
+        },
+        {
+          "id": "ft_aquabus",
+          "name": "枫丹廷巡轨船总站",
+          "type": "dock",
+          "pct": [
+            36.5,
+            67.0
+          ],
+          "worldPx": [
+            2765.6,
+            1994.2
+          ]
+        },
+        {
+          "id": "ft_marcotte",
+          "name": "茉洁站",
+          "type": "waypoint",
+          "pct": [
+            50.2,
+            44.5
+          ],
+          "worldPx": [
+            2842.7,
+            1936.6
+          ]
+        },
+        {
+          "id": "ft_lucine",
+          "name": "露景泉广场",
+          "type": "spot",
+          "pct": [
+            55.8,
+            56.5
+          ],
+          "worldPx": [
+            2874.3,
+            1967.3
+          ]
+        },
+        {
+          "id": "ft_opera",
+          "name": "欧庇克莱歌剧院",
+          "type": "landmark",
+          "pct": [
+            60.0,
+            59.0
+          ],
+          "worldPx": [
+            2897.9,
+            1973.7
+          ]
+        },
+        {
+          "id": "ft_erinnyes",
+          "name": "伊黎耶林区 · 幽林雾道",
+          "type": "waypoint",
+          "pct": [
+            85.5,
+            16.5
+          ],
+          "worldPx": [
+            3041.5,
+            1864.9
+          ]
+        },
+        {
+          "id": "ft_weeping",
+          "name": "湖中垂柳",
+          "type": "spot",
+          "pct": [
+            88.5,
+            51.5
+          ],
+          "worldPx": [
+            3058.4,
+            1954.5
+          ]
+        }
+      ]
+    },
+    "natlan": {
+      "id": "natlan",
+      "name": "纳塔 · 圣火竞技场",
+      "en": "NATLAN · STADIUM",
+      "nation": "纳塔",
+      "file": "assets/maps/regions/region_natlan.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        1292.8,
+        3136.0,
+        1856.0,
+        3392.0
+      ],
+      "defaultFocus": [
+        52.0,
+        52.0
+      ],
+      "defaultZoom": 1.02,
+      "landmarks": [
+        {
+          "id": "nt_stadium",
+          "name": "圣火竞技场 · 楚汶市集与倦意之屋",
+          "type": "landmark",
+          "pct": [
+            49.8,
+            58.8
+          ],
+          "worldPx": [
+            1573.3,
+            3286.5
+          ]
+        },
+        {
+          "id": "nt_masters",
+          "name": "烟谜主部族",
+          "type": "landmark",
+          "pct": [
+            21.4,
+            28.5
+          ],
+          "worldPx": [
+            1413.3,
+            3209.0
+          ]
+        },
+        {
+          "id": "nt_hill",
+          "name": "柴薪之丘北麓",
+          "type": "waypoint",
+          "pct": [
+            53.5,
+            19.5
+          ],
+          "worldPx": [
+            1594.1,
+            3185.9
+          ]
+        },
+        {
+          "id": "nt_canopy",
+          "name": "悬木人部族",
+          "type": "landmark",
+          "pct": [
+            77.5,
+            80.5
+          ],
+          "worldPx": [
+            1729.3,
+            3342.1
+          ]
+        },
+        {
+          "id": "nt_echoes",
+          "name": "坚岩隘谷 · 回声之子西驿",
+          "type": "waypoint",
+          "pct": [
+            94.8,
+            88.5
+          ],
+          "worldPx": [
+            1826.7,
+            3362.6
+          ]
+        }
+      ]
+    },
+    "nodkrai": {
+      "id": "nodkrai",
+      "name": "挪德卡莱",
+      "en": "NOD-KRAI",
+      "nation": "挪德卡莱",
+      "file": "assets/maps/regions/region_nodkrai.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        1036.8,
+        1886.7,
+        1712.6,
+        2193.9
+      ],
+      "defaultFocus": [
+        52.0,
+        48.0
+      ],
+      "defaultZoom": 1.02,
+      "landmarks": [
+        {
+          "id": "nk_ringcity",
+          "name": "那夏镇 · 月环要塞与冒险家协会",
+          "type": "landmark",
+          "pct": [
+            48.5,
+            36.5
+          ],
+          "worldPx": [
+            1364.6,
+            1998.8
+          ]
+        },
+        {
+          "id": "nk_southdock",
+          "name": "那夏镇 · 南港蒸汽船坞",
+          "type": "dock",
+          "pct": [
+            48.5,
+            63.5
+          ],
+          "worldPx": [
+            1364.6,
+            2081.8
+          ]
+        },
+        {
+          "id": "nk_lempo",
+          "name": "伦波岛 · 叮铃哐啷蛋卷工坊",
+          "type": "spot",
+          "pct": [
+            31.5,
+            48.0
+          ],
+          "worldPx": [
+            1249.7,
+            2034.2
+          ]
+        },
+        {
+          "id": "nk_emerald",
+          "name": "希汐岛 · 霜月之子圣所",
+          "type": "landmark",
+          "pct": [
+            73.0,
+            86.0
+          ],
+          "worldPx": [
+            1530.1,
+            2150.9
+          ]
+        },
+        {
+          "id": "nk_scarletbay",
+          "name": "帕哈岛 · 愚人众月矩力实验局",
+          "type": "waypoint",
+          "pct": [
+            68.5,
+            23.0
+          ],
+          "worldPx": [
+            1499.7,
+            1957.4
+          ]
+        }
+      ]
+    },
+    "snezhnaya": {
+      "id": "snezhnaya",
+      "name": "至冬雪国",
+      "en": "SNEZHNAYA",
+      "nation": "至冬",
+      "file": "assets/maps/regions/region_snezhnaya.jpg",
+      "w": 1540,
+      "h": 700,
+      "worldRect": [
+        1689.6,
+        268.8,
+        3041.3,
+        883.2
+      ],
+      "defaultFocus": [
+        42.0,
+        46.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "sz_capital",
+          "name": "至冬堡 · 至冬宫主殿",
+          "type": "landmark",
+          "pct": [
+            36.0,
+            22.0
+          ],
+          "worldPx": [
+            2176.2,
+            404.0
+          ]
+        },
+        {
+          "id": "sz_palace",
+          "name": "冬宫冰晶广场与至冬歌剧院",
+          "type": "spot",
+          "pct": [
+            32.0,
+            34.0
+          ],
+          "worldPx": [
+            2122.1,
+            477.7
+          ]
+        },
+        {
+          "id": "sz_hotspring",
+          "name": "西境红叶暖泉镇",
+          "type": "waypoint",
+          "pct": [
+            6.5,
+            48.0
+          ],
+          "worldPx": [
+            1777.5,
+            563.7
+          ]
+        },
+        {
+          "id": "sz_sanctum",
+          "name": "南境白沙皇陵寝与极冰圣殿",
+          "type": "landmark",
+          "pct": [
+            46.5,
+            78.0
+          ],
+          "worldPx": [
+            2318.1,
+            748.0
+          ]
+        },
+        {
+          "id": "sz_rail",
+          "name": "至冬堡 · 东线雪原列车总站",
+          "type": "dock",
+          "pct": [
+            79.5,
+            28.0
+          ],
+          "worldPx": [
+            2764.2,
+            440.8
+          ]
+        }
+      ]
+    }
+  },
+  "submaps": {
+    "chasm": {
+      "id": "chasm",
+      "name": "层岩巨渊 · 地下矿区",
+      "en": "THE CHASM: UNDERGROUND MINES",
+      "parent": "璃月",
+      "file": "assets/maps/submaps/sub_chasm.jpg",
+      "w": 944,
+      "h": 784,
+      "defaultFocus": [
+        52.0,
+        46.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "ch_main_tunnel",
+          "name": "临时主矿道",
+          "type": "spot",
+          "submap": "chasm",
+          "pct": [
+            58.5,
+            28.0
+          ],
+          "px": [
+            552.2,
+            219.5
+          ]
+        },
+        {
+          "id": "ch_main_mine",
+          "name": "巨渊主矿区",
+          "type": "landmark",
+          "submap": "chasm",
+          "pct": [
+            73.0,
+            35.0
+          ],
+          "px": [
+            689.1,
+            274.4
+          ]
+        },
+        {
+          "id": "ch_stony_hall",
+          "name": "崎岖石厅",
+          "type": "waypoint",
+          "submap": "chasm",
+          "pct": [
+            41.0,
+            28.0
+          ],
+          "px": [
+            387.0,
+            219.5
+          ]
+        },
+        {
+          "id": "ch_waterway",
+          "name": "地下水泽",
+          "type": "waypoint",
+          "submap": "chasm",
+          "pct": [
+            54.5,
+            41.5
+          ],
+          "px": [
+            514.5,
+            325.4
+          ]
+        },
+        {
+          "id": "ch_nameless",
+          "name": "无名遗迹（倒立古城）",
+          "type": "landmark",
+          "submap": "chasm",
+          "pct": [
+            36.0,
+            44.0
+          ],
+          "px": [
+            339.8,
+            345.0
+          ]
+        },
+        {
+          "id": "ch_glowing",
+          "name": "荧光狭道",
+          "type": "spot",
+          "submap": "chasm",
+          "pct": [
+            62.5,
+            63.5
+          ],
+          "px": [
+            590.0,
+            497.8
+          ]
+        },
+        {
+          "id": "ch_nail",
+          "name": "寒天之钉深渊大洞",
+          "type": "landmark",
+          "submap": "chasm",
+          "pct": [
+            16.5,
+            69.0
+          ],
+          "px": [
+            155.8,
+            541.0
+          ]
+        },
+        {
+          "id": "ch_xamaran",
+          "name": "大蘑菇 · 赞玛兰",
+          "type": "spot",
+          "submap": "chasm",
+          "pct": [
+            50.5,
+            83.5
+          ],
+          "px": [
+            476.7,
+            654.6
+          ]
+        }
+      ]
+    },
+    "enkanomiya": {
+      "id": "enkanomiya",
+      "name": "渊下宫",
+      "en": "ENKANOMIYA",
+      "parent": "稻妻",
+      "file": "assets/maps/submaps/sub_enkanomiya.jpg",
+      "w": 1600,
+      "h": 1146,
+      "defaultFocus": [
+        56.0,
+        48.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "ek_dainichi",
+          "name": "大日御舆",
+          "type": "landmark",
+          "submap": "enkanomiya",
+          "pct": [
+            63.5,
+            43.0
+          ],
+          "px": [
+            1016.0,
+            492.8
+          ]
+        },
+        {
+          "id": "ek_serpent",
+          "name": "蛇肠之路",
+          "type": "waypoint",
+          "submap": "enkanomiya",
+          "pct": [
+            21.0,
+            64.5
+          ],
+          "px": [
+            336.0,
+            739.2
+          ]
+        },
+        {
+          "id": "ek_narrows",
+          "name": "狭间之街",
+          "type": "spot",
+          "submap": "enkanomiya",
+          "pct": [
+            48.5,
+            28.5
+          ],
+          "px": [
+            776.0,
+            326.6
+          ]
+        },
+        {
+          "id": "ek_evernight",
+          "name": "常夜灵庙",
+          "type": "landmark",
+          "submap": "enkanomiya",
+          "pct": [
+            83.5,
+            37.0
+          ],
+          "px": [
+            1336.0,
+            424.0
+          ]
+        },
+        {
+          "id": "ek_heart",
+          "name": "蛇心之地",
+          "type": "landmark",
+          "submap": "enkanomiya",
+          "pct": [
+            57.0,
+            66.0
+          ],
+          "px": [
+            912.0,
+            756.4
+          ]
+        },
+        {
+          "id": "ek_vishap",
+          "name": "岐之地",
+          "type": "waypoint",
+          "submap": "enkanomiya",
+          "pct": [
+            87.5,
+            29.0
+          ],
+          "px": [
+            1400.0,
+            332.3
+          ]
+        }
+      ]
+    },
+    "remuria": {
+      "id": "remuria",
+      "name": "旧日之海 · 雷穆利亚",
+      "en": "SEA OF BYGONE ERAS",
+      "parent": "枫丹",
+      "file": "assets/maps/submaps/sub_remuria.jpg",
+      "w": 1136,
+      "h": 623,
+      "defaultFocus": [
+        54.0,
+        50.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "rm_janus",
+          "name": "雅努斯之门 · 金色大厅",
+          "type": "landmark",
+          "submap": "remuria",
+          "pct": [
+            24.5,
+            39.0
+          ],
+          "px": [
+            278.3,
+            243.0
+          ]
+        },
+        {
+          "id": "rm_alta",
+          "name": "崇高大道",
+          "type": "spot",
+          "submap": "remuria",
+          "pct": [
+            58.0,
+            49.0
+          ],
+          "px": [
+            658.9,
+            305.3
+          ]
+        },
+        {
+          "id": "rm_capitolium",
+          "name": "卡皮托林山 · 黄金宫殿",
+          "type": "landmark",
+          "submap": "remuria",
+          "pct": [
+            79.5,
+            49.5
+          ],
+          "px": [
+            903.1,
+            308.4
+          ]
+        },
+        {
+          "id": "rm_harmonia",
+          "name": "谐律院",
+          "type": "waypoint",
+          "submap": "remuria",
+          "pct": [
+            55.5,
+            77.5
+          ],
+          "px": [
+            630.5,
+            482.8
+          ]
+        }
+      ]
+    },
+    "volcano": {
+      "id": "volcano",
+      "name": "远古圣山（纳塔火山地底）",
+      "en": "ANCIENT SACRED MOUNTAIN",
+      "parent": "纳塔",
+      "file": "assets/maps/submaps/sub_volcano.jpg",
+      "w": 960,
+      "h": 1110,
+      "defaultFocus": [
+        52.0,
+        50.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "vl_core",
+          "name": "圣山核心圆环",
+          "type": "landmark",
+          "submap": "volcano",
+          "pct": [
+            53.5,
+            47.0
+          ],
+          "px": [
+            513.6,
+            521.7
+          ]
+        },
+        {
+          "id": "vl_lava_west",
+          "name": "赤炎熔岩岛",
+          "type": "spot",
+          "submap": "volcano",
+          "pct": [
+            24.0,
+            57.5
+          ],
+          "px": [
+            230.4,
+            638.2
+          ]
+        },
+        {
+          "id": "vl_north_peak",
+          "name": "北岩高台",
+          "type": "waypoint",
+          "submap": "volcano",
+          "pct": [
+            41.5,
+            17.5
+          ],
+          "px": [
+            398.4,
+            194.2
+          ]
+        },
+        {
+          "id": "vl_east_isle",
+          "name": "东境碧林浮岛",
+          "type": "waypoint",
+          "submap": "volcano",
+          "pct": [
+            84.5,
+            56.5
+          ],
+          "px": [
+            811.2,
+            627.1
+          ]
+        },
+        {
+          "id": "vl_south_ring",
+          "name": "南端圣火巨环遗迹",
+          "type": "landmark",
+          "submap": "volcano",
+          "pct": [
+            59.5,
+            83.0
+          ],
+          "px": [
+            571.2,
+            921.3
+          ]
+        }
+      ]
+    },
+    "golden_apple": {
+      "id": "golden_apple",
+      "name": "金苹果群岛",
+      "en": "GOLDEN APPLE ARCHIPELAGO",
+      "parent": "限时海岛",
+      "file": "assets/maps/submaps/sub_golden_apple.jpg",
+      "w": 869,
+      "h": 1536,
+      "defaultFocus": [
+        48.0,
+        46.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "ga_twining",
+          "name": "双双岛",
+          "type": "spot",
+          "pct": [
+            45.2,
+            20.2
+          ],
+          "px": [
+            392.8,
+            310.3
+          ]
+        },
+        {
+          "id": "ga_central",
+          "name": "中心岛 · 留声机台",
+          "type": "waypoint",
+          "pct": [
+            38.5,
+            27.5
+          ],
+          "px": [
+            334.6,
+            422.4
+          ]
+        },
+        {
+          "id": "ga_minacious",
+          "name": "危危岛 · 星象圆台",
+          "type": "landmark",
+          "pct": [
+            14.5,
+            43.0
+          ],
+          "px": [
+            126.0,
+            660.5
+          ]
+        },
+        {
+          "id": "ga_broken",
+          "name": "破破岛 · 音律山洞",
+          "type": "spot",
+          "pct": [
+            67.5,
+            46.5
+          ],
+          "px": [
+            586.6,
+            714.2
+          ]
+        },
+        {
+          "id": "ga_pudding",
+          "name": "布丁岛 · 元素盆景",
+          "type": "landmark",
+          "pct": [
+            54.5,
+            67.5
+          ],
+          "px": [
+            473.6,
+            1036.8
+          ]
+        },
+        {
+          "id": "ga_sw_isle",
+          "name": "西南礁岛",
+          "type": "waypoint",
+          "pct": [
+            11.5,
+            84.5
+          ],
+          "px": [
+            99.9,
+            1297.9
+          ]
+        }
+      ]
+    },
+    "penumbra": {
+      "id": "penumbra",
+      "name": "琉形蜃境",
+      "en": "VELURIYAM MIRAGE",
+      "parent": "限时秘境",
+      "file": "assets/maps/submaps/sub_penumbra.jpg",
+      "w": 1600,
+      "h": 1600,
+      "defaultFocus": [
+        52.0,
+        50.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "pn_courtyard",
+          "name": "银瓶庭院",
+          "type": "spot",
+          "submap": "penumbra",
+          "pct": [
+            52.5,
+            52.5
+          ],
+          "px": [
+            840.0,
+            840.0
+          ]
+        },
+        {
+          "id": "pn_overgrown",
+          "name": "蔓生溪谷",
+          "type": "waypoint",
+          "submap": "penumbra",
+          "pct": [
+            35.5,
+            51.0
+          ],
+          "px": [
+            568.0,
+            816.0
+          ]
+        },
+        {
+          "id": "pn_pavilion",
+          "name": "隐众游园",
+          "type": "landmark",
+          "submap": "penumbra",
+          "pct": [
+            57.5,
+            38.5
+          ],
+          "px": [
+            920.0,
+            616.0
+          ]
+        },
+        {
+          "id": "pn_theater",
+          "name": "奇思剧场",
+          "type": "landmark",
+          "submap": "penumbra",
+          "pct": [
+            72.0,
+            53.0
+          ],
+          "px": [
+            1152.0,
+            848.0
+          ]
+        },
+        {
+          "id": "pn_lotus",
+          "name": "莲花秘境",
+          "type": "waypoint",
+          "submap": "penumbra",
+          "pct": [
+            35.5,
+            62.5
+          ],
+          "px": [
+            568.0,
+            1000.0
+          ]
+        }
+      ]
+    },
+    "simulanka": {
+      "id": "simulanka",
+      "name": "希穆兰卡",
+      "en": "SIMULANKA",
+      "parent": "限时童话世界",
+      "file": "assets/maps/submaps/sub_simulanka.jpg",
+      "w": 1600,
+      "h": 1600,
+      "defaultFocus": [
+        48.0,
+        44.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "sl_metropole",
+          "name": "星轨王城",
+          "type": "landmark",
+          "submap": "simulanka",
+          "pct": [
+            45.5,
+            42.5
+          ],
+          "px": [
+            728.0,
+            680.0
+          ]
+        },
+        {
+          "id": "sl_forest",
+          "name": "赐福森林",
+          "type": "spot",
+          "submap": "simulanka",
+          "pct": [
+            66.5,
+            52.0
+          ],
+          "px": [
+            1064.0,
+            832.0
+          ]
+        },
+        {
+          "id": "sl_blocks",
+          "name": "积木矿场",
+          "type": "waypoint",
+          "submap": "simulanka",
+          "pct": [
+            28.0,
+            33.5
+          ],
+          "px": [
+            448.0,
+            536.0
+          ]
+        },
+        {
+          "id": "sl_broken_sea",
+          "name": "破碎之海",
+          "type": "landmark",
+          "submap": "simulanka",
+          "pct": [
+            31.5,
+            22.5
+          ],
+          "px": [
+            504.0,
+            360.0
+          ]
+        }
+      ]
+    },
+    "moon_canon": {
+      "id": "moon_canon",
+      "name": "穹月双界",
+      "en": "MOON CANON DUAL REALM",
+      "parent": "特殊星域",
+      "file": "assets/maps/submaps/sub_moon_canon.jpg",
+      "w": 1600,
+      "h": 831,
+      "defaultFocus": [
+        50.0,
+        52.0
+      ],
+      "defaultZoom": 1.0,
+      "landmarks": [
+        {
+          "id": "mc_left_core",
+          "name": "左界 · 机械月环核心",
+          "type": "landmark",
+          "submap": "moon_canon",
+          "pct": [
+            24.8,
+            50.0
+          ],
+          "px": [
+            396.8,
+            415.5
+          ]
+        },
+        {
+          "id": "mc_right_core",
+          "name": "右界 · 霜月赤核遗迹",
+          "type": "landmark",
+          "submap": "moon_canon",
+          "pct": [
+            73.8,
+            50.5
+          ],
+          "px": [
+            1180.8,
+            419.7
+          ]
+        },
+        {
+          "id": "mc_right_pool",
+          "name": "右界 · 紫晶月潭",
+          "type": "spot",
+          "submap": "moon_canon",
+          "pct": [
+            73.0,
+            75.5
+          ],
+          "px": [
+            1168.0,
+            627.4
+          ]
+        },
+        {
+          "id": "mc_east_crater",
+          "name": "右界 · 东环陨坑",
+          "type": "waypoint",
+          "submap": "moon_canon",
+          "pct": [
+            86.5,
+            47.0
+          ],
+          "px": [
+            1384.0,
+            390.6
+          ]
+        }
+      ]
+    }
+  }
+}

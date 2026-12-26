@@ -2052,4 +2052,136 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   display: none !important;
 }
 /* === GENSHIN ANTI-LEAK SHIELD & COMPACT MAP PINS PATCH END === */
+/* === GENSHIN COMBAT STATUS BAR (BOSS_BAR / ENEMY_BAR) START === */
+.custom-gi-folio .custom-gi-cbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 0 11px !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(100deg, #272d3d 0%, #343c50 62%, #2c3345 100%) !important;
+  border: 1.5px solid #c9ab70 !important;
+  box-shadow: 0 6px 18px rgba(24, 18, 10, 0.22), inset 0 1px 0 rgba(255, 244, 214, 0.22) !important;
+  color: #f5edd9 !important;
+}
+.custom-gi-folio .custom-gi-cbar.custom-boss {
+  border-color: #df9f57 !important;
+  background: linear-gradient(100deg, #321d24 0%, #3d2834 55%, #282436 100%) !important;
+}
+.custom-gi-folio .custom-gi-cbar-ava {
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 50% !important;
+  border: 2px solid #e6c98e !important;
+  background: rgba(18, 22, 32, 0.88) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.custom-gi-folio .custom-gi-cbar.custom-squad .custom-gi-cbar-ava {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+}
+.custom-gi-folio .custom-gi-cbar-ava img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.custom-gi-folio .custom-gi-cbar-main {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+.custom-gi-folio .custom-gi-cbar-top {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 9px !important;
+}
+.custom-gi-folio .custom-gi-cbar-tag {
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  background: rgba(212, 174, 102, 0.22) !important;
+  border: 1px solid rgba(235, 204, 140, 0.65) !important;
+  color: #fce8b8 !important;
+}
+.custom-gi-folio .custom-gi-cbar.custom-boss .custom-gi-cbar-tag {
+  background: rgba(214, 72, 62, 0.34) !important;
+  border-color: rgba(255, 168, 128, 0.72) !important;
+  color: #ffd8c2 !important;
+}
+.custom-gi-folio .custom-gi-cbar-name {
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  color: #fff6e0 !important;
+}
+.custom-gi-folio .custom-gi-cbar-tier {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #e6d1a4 !important;
+}
+.custom-gi-folio .custom-gi-cbar-weak {
+  margin-left: auto !important;
+  font-size: 10.6px !important;
+  font-weight: 800 !important;
+  padding: 1px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 20, 30, 0.56) !important;
+  border: 1px solid rgba(214, 186, 130, 0.42) !important;
+  color: #f3dfae !important;
+}
+.custom-gi-folio .custom-gi-cbar-bars {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+}
+.custom-gi-folio .custom-gi-bar-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 10.5px !important;
+  color: #ddd2bc !important;
+}
+.custom-gi-folio .custom-gi-bar-row span { flex: 0 0 auto !important; font-weight: 700 !important; }
+.custom-gi-folio .custom-gi-bar-row em { flex: 0 0 32px !important; text-align: right !important; font-style: normal !important; font-weight: 800 !important; color: #f6e7c4 !important; }
+.custom-gi-folio .custom-gi-bar-track {
+  flex: 1 1 auto !important;
+  height: 7px !important;
+  border-radius: 999px !important;
+  background: rgba(12, 15, 22, 0.72) !important;
+  border: 1px solid rgba(211, 188, 142, 0.28) !important;
+  overflow: hidden !important;
+}
+.custom-gi-folio .custom-gi-bar-hp {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #c9463c, #f07b54) !important;
+}
+.custom-gi-folio .custom-gi-bar-sh {
+  display: block !important;
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #b88f3d, #f5da8c) !important;
+}
+.custom-gi-folio .custom-gi-cbar-intent {
+  font-size: 11.4px !important;
+  line-height: 1.45 !important;
+  color: #e9dfc9 !important;
+}
+.custom-gi-folio .custom-gi-cbar-intent b { color: #f4d38b !important; }
+@media (max-width: 600px) {
+  .custom-gi-folio .custom-gi-cbar-bars { grid-template-columns: 1fr !important; gap: 4px !important; }
+  .custom-gi-folio .custom-gi-cbar-weak { margin-left: 0 !important; }
+}
+/* === GENSHIN COMBAT STATUS BAR (BOSS_BAR / ENEMY_BAR) END === */
 /* === GENSHIN TEYVAT ZOOT 3.0 // SillyTavern Custom CSS END === */

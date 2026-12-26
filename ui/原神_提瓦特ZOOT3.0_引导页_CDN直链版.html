@@ -993,6 +993,26 @@ svg#jnSvg { position: absolute; inset: 0; pointer-events: none; z-index: 1; over
 .scroll-right { display: flex; flex-direction: column; min-height: 0; padding: 14px; gap: 9px; }
 .proto-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 8px 9px; border-radius: 10px; background: #f2ead8; border: 1px solid #cbb384; }
 .proto-item { display: flex; flex-direction: column; gap: 3px; }
+.style-bar { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 10px; background: #f2ead8; border: 1px solid #cbb384; }
+.style-bar-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.style-bar-hd label { font-size: 10.6px; font-weight: 900; color: var(--slate-deep); letter-spacing: 0.02em; }
+.style-bar-hd small { font-size: 10.2px; font-weight: 800; color: var(--gold-deep); }
+.style-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.style-pill {
+  cursor: pointer; border: 1.2px solid #cbb384; border-radius: 8px; padding: 6px 6px;
+  background: #fcf9f2; color: var(--slate-deep); text-align: center; transition: 0.16s;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.style-pill:hover { border-color: var(--gold-deep); background: #fffdf8; transform: translateY(-1px); }
+.style-pill.on {
+  background: linear-gradient(135deg, #343d50, #252c3b); color: #f6e7c4;
+  border-color: #d6b676; box-shadow: 0 4px 12px rgba(34, 42, 58, 0.24);
+}
+.style-pill b { font-family: var(--serif); font-size: 11.8px; font-weight: 900; white-space: nowrap; }
+.style-pill span { font-size: 9.4px; opacity: 0.82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.style-desc { font-size: 10.8px; line-height: 1.48; color: #544736; padding: 4px 8px; border-radius: 6px; background: rgba(255, 253, 248, 0.78); border: 1px dashed rgba(188, 156, 98, 0.55); }
+@media (max-width: 720px) { .style-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .proto-item label { font-size: 10px; color: var(--gold-deep); font-weight: 900; }
 .proto-item select { background: #fffdf8; color: var(--ink); border: 1px solid #cbb384; border-radius: 6px; padding: 4px 6px; font-size: 11.2px; font-weight: 700; outline: none; }
 .spoiler-banner { padding: 7px 11px; border-radius: 8px; font-size: 11.4px; line-height: 1.5; background: rgba(168, 54, 54, 0.08); border: 1px solid rgba(168, 54, 54, 0.32); border-left: 3.5px solid var(--crimson); color: #542323; }
@@ -2012,6 +2032,19 @@ section.sec { padding-bottom: 36px; }
                 </select>
               </div>
             </div>
+            <div class="style-bar" id="styleBar">
+              <div class="style-bar-hd">
+                <label>✦ 原子段落与文学渲染文风 (WRITING_STYLE)</label>
+                <small id="styleCadence">14~20 原子段 · 70~140字/段</small>
+              </div>
+              <div class="style-pills" id="stylePills">
+                <button type="button" class="style-pill on" data-st="default" onclick="giSetStyle('default')"><b>✦ 默认平衡</b><span>五感白描</span></button>
+                <button type="button" class="style-pill" data-st="lightnovel" onclick="giSetStyle('lightnovel')"><b>✧ 轻小说</b><span>短段灵动</span></button>
+                <button type="button" class="style-pill" data-st="cinematic" onclick="giSetStyle('cinematic')"><b>◈ 电影分镜</b><span>镜头特写</span></button>
+                <button type="button" class="style-pill" data-st="classical" onclick="giSetStyle('classical')"><b>❖ 古典文学</b><span>厚重志怪</span></button>
+              </div>
+              <div class="style-desc" id="styleDesc">默认 · 提瓦特平衡白描：14~20 个原子段 × 70~140 字，均衡融合五感精工白描、角色日常质感与八国活态风物（全程禁 AI 套话）。</div>
+            </div>
             <div class="spoiler-banner" id="spoilerBanner"></div>
             <div class="gi-term-hd">
               <span><i class="gi-led"></i><b>GUILD DISPATCH // 开局建档协议实时编译</b></span>
@@ -2128,6 +2161,10 @@ section.sec { padding-bottom: 36px; }
           <button type="button" class="fx-cmd-card gold" onclick="copyText('【格式纠偏】')"><div class="fx-cmd-top"><b>【格式纠偏】</b><span>面板修复</span></div><small>纠正 » 短标签 0 空格顶格闭合，禁止裸 HTML</small></button>
           <button type="button" class="fx-cmd-card anemo" onclick="copyText('【调整正文字数】标准版 1800~3000字')"><div class="fx-cmd-top"><b>【调整正文字数】</b><span>字数档位</span></div><small>即时切换轻量 / 标准 / 沉浸字数档位</small></button>
           <button type="button" class="fx-cmd-card crimson" onclick="copyText('【归档】将本轮关键剧情与好感变动写入 LTM 长期记忆')"><div class="fx-cmd-top"><b>【归档】</b><span>世界树记忆</span></div><small>手动写入长期记忆与人际好感变动</small></button>
+          <button type="button" class="fx-cmd-card" onclick="copyText('【切换文风：默认】切回默认提瓦特平衡白描（14~20原子段×70~140字）')"><div class="fx-cmd-top"><b>【文风·默认】</b><span>平衡白描</span></div><p>切回默认提瓦特平衡白描，均衡五感白描与八国活态风物。</p></button>
+          <button type="button" class="fx-cmd-card anemo" onclick="copyText('【切换文风：轻小说】启用轻小说灵动交互文风（18~26短原子段×45~100字+高频对白）')"><div class="fx-cmd-top"><b>【文风·轻小说】</b><span>灵动交互</span></div><p>短原子段快呼吸与高频角色吐槽反差，贴近轻小说与传说任务手感。</p></button>
+          <button type="button" class="fx-cmd-card gold" onclick="copyText('【切换文风：电影分镜】启用电影分镜特写文风（16~24镜位原子段×60~120字，一段一镜位）')"><div class="fx-cmd-top"><b>【文风·电影分镜】</b><span>镜头特写</span></div><p>全景→中景→特写→声画切镜与物理留白，纯靠光影与动作驱动张力。</p></button>
+          <button type="button" class="fx-cmd-card crimson" onclick="copyText('【切换文风：古典文学】启用古典文学厚重质感文风（12~18沉潜原子段×90~160字，八国古雅风物散文）')"><div class="fx-cmd-top"><b>【文风·古典文学】</b><span>厚重质感</span></div><p>典雅凝练的风物志怪与史诗散文笔法，随八国流转古雅韵律。</p></button>
         </div>
 
         <div class="fx-opts">
@@ -2351,7 +2388,7 @@ window.__GI_DATA__={"worldMap":{"hd":"https://cdn.jsdelivr.net/gh/pengyanchang1-
     lhPath: 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/characters/portraits/PlayerGirl.png', lhUrl: '', lhX: 0, lhY: 0, lhZ: 108, lhHide: false, lhFlt: '全部', lhQ: '',
     jnView: 'travel', jnNat: 'mondstadt', jnKind: '全部', jnQ: '', jnDetailOpen: true, colAnchorIdx: 0,
     arcId: (DATA.arcs[0] && DATA.arcs[0].id) || '', actIdx: 0,
-    customMode: false, theme: 'none'
+    customMode: false, style: 'default', theme: 'none'
   };
 
   let toastTimer = null;
@@ -3641,6 +3678,42 @@ window.__GI_DATA__={"worldMap":{"hd":"https://cdn.jsdelivr.net/gh/pengyanchang1-
     });
     syncProfile();
   }
+
+  const WRITING_STYLES = {
+    default: {
+      label: '默认 · 提瓦特平衡白描',
+      cadence: '14~20 原子段 · 70~140字/段',
+      desc: '默认 · 提瓦特平衡白描：14~20 个原子段 × 70~140 字，均衡融合五感精工白描、角色日常质感与八国活态风物（全程禁 AI 套话）。',
+      prompt: '默认 · 提瓦特平衡白描（严格分原子段落：14~20 个 »P| 每段 70~140 字 + 6~14 条独立 »D| 气泡；五感白描与八国活态环境均衡，严禁大肉墙与 AI 套话）'
+    },
+    lightnovel: {
+      label: '轻小说 · 灵动交互',
+      cadence: '18~26 短原子段 · 45~100字/段',
+      desc: '轻小说 · 灵动交互：18~26 个短原子段 × 45~100 字 + 8~16 条高频鲜活对白，聚焦微表情、神态反差与轻快交互呼吸，2 段精炼点睛环境风物。',
+      prompt: '轻小说 · 灵动交互（【切换文风：轻小说】严格短原子段落：18~26 个 »P| 每段 45~100 字、绝不拖长段 + 8~16 条高频鲜活 »D| 气泡；聚焦角色吐槽节拍与神态反差，环境 2 段点睛写活）'
+    },
+    cinematic: {
+      label: '电影分镜 · 镜头特写',
+      cadence: '16~24 镜位段 · 60~120字/段',
+      desc: '电影分镜 · 镜头特写：16~24 个镜位原子段 × 60~120 字，严格「一段一镜位」（全景建置→中景走位→器物/手部/眼神特写→声画切镜→物理留白定格）。',
+      prompt: '电影分镜 · 镜头特写（【切换文风：电影分镜】严格一段一镜位：16~24 个 »P| 每段 60~120 字 + 6~12 条克制精准 »D| 气泡；全景→中景→特写→声画切镜→留白定格，极度克制抽象心理说明，纯靠光影/景深/声效与肢体微动作撑张力）'
+    },
+    classical: {
+      label: '古典文学 · 厚重质感',
+      cadence: '12~18 沉潜段 · 90~160字/段',
+      desc: '古典文学 · 厚重质感：12~18 个沉潜原子段 × 90~160 字，随提瓦特八国流转金石茶烟/谣曲/物哀/史诗散文韵律，凝练厚重且禁空洞骈文。',
+      prompt: '古典文学 · 厚重质感（【切换文风：古典文学】12~18 个沉潜原子段 »P| 每段 90~160 字 + 6~10 条凝练 »D| 气泡；典雅厚重的风物志怪与史诗散文笔法，随八国自然流转古雅韵律，严禁空洞骈文排比与廉价 AI 形容词堆砌）'
+    }
+  };
+  window.giSetStyle = function (key) {
+    if (!WRITING_STYLES[key]) return;
+    S.style = key;
+    document.querySelectorAll('#stylePills .style-pill').forEach((b) => b.classList.toggle('on', b.dataset.st === key));
+    setTxt('styleCadence', WRITING_STYLES[key].cadence);
+    setTxt('styleDesc', WRITING_STYLES[key].desc);
+    compilePrompt();
+  };
+
   window.toggleCustomMode = function () {
     S.customMode = !S.customMode;
     $('chCustomBox').classList.toggle('show', S.customMode);
@@ -3729,12 +3802,15 @@ window.__GI_DATA__={"worldMap":{"hd":"https://cdn.jsdelivr.net/gh/pengyanchang1-
       if (act.s) lines.push(`- 场景摘要：${act.s}`);
       if (a.cast) lines.push(`- 本幕核心出场角色：${a.cast}`);
     }
-    lines.push('', '■ 运行规则与世界树协议开关',
-      `- 防抢话锁（ZOOT_GUARD）：${$('optGuard').value}`,
+    const stObj = WRITING_STYLES[S.style || 'default'] || WRITING_STYLES.default;
+    lines.push('', '■ 运行规则、文风渲染与世界树协议开关',
+      `- 文学渲染与文风（WRITING_STYLE · 跨回合持久继承）：${stObj.prompt}`,
+      '- 活态环境与慢演步速：新地点/跨时段必用 2~3 个独立原子段写活「光影气候 + 标志地标动静 + 背景路人生灵微生态」；单个 [剧情坐标] 驻留 3~8 回合慢演（每轮推进 1~15 分钟，单轮只演局部 1 段，4N 结尾纯陈述句绝不反问甩锅）。',
+      `- 防抢话锁（GI_GUARD · 跨回合持久继承）：${$('optGuard').value}`,
       `- 正文字数档位：${$('optLen').value}`,
       `- TEYVAT_ADULT_EXT：${$('optAdult').value}`,
-      '- 严格遵守 IRMSUL_LOCK 与 ZERO_CONTAMINATION：唯一货币「摩拉」，严禁出现源石/龙门币/干员/罗德岛/手机/微信等串台词，严禁出现 AR/世界等级/原石/树脂等手游数值（保留原神原生「博士」多托雷）。',
-      '- 请严格按新版《提瓦特冒险之证》0 空格顶格 » 紧凑短标签协议输出：»HEAD → »COT_OPEN~CLOSE（8阶段 PHASE 0~5）→ [GI_MAP/GI_QUEST_PIN/GI_CHAR_PIN] & »MAP_DOCK → »QUEST → »STORY_OPEN~CLOSE（全部角色台词拆为独立 »D| 与 »DU| 行）→ »MAIL_OPEN~CLOSE → »BOARD_OPEN~CLOSE → »PRO_OPEN~CLOSE 与 »CHAR_OPEN~CLOSE（方案1实机命座展厅与矮化三栏）→ »MEM_OPEN~CLOSE → »ACT_OPEN~CLOSE → »FOOT；严禁直接输出裸 HTML 标签。'
+      '- 严格遵守 IRMSUL_LOCK 与 ZERO_CONTAMINATION：唯一货币「摩拉」，严禁出现源石/龙门币/干员/罗德岛/手机/微信等串台词，严禁出现 AR/世界等级/原石/树脂等手游数值（保留原神原生「博士」多托雷）；临时路人用 `自然职业#地区档位` 隐形路由防撞脸（正文零露馅）。',
+      '- 请严格按新版《提瓦特冒险之证》0 空格顶格 » 紧凑短标签协议输出：»HEAD → »COT_OPEN~CLOSE（8阶段 PHASE 0~5 + 6项贴底终检）→ [GI_MAP/GI_QUEST_PIN/GI_CHAR_PIN] & »MAP_DOCK → »QUEST → （仅交战中输出 »BOSS_BAR / »ENEMY_BAR）→ »STORY_OPEN~CLOSE（全员拆行 »D|/»DU|）→ »MAIL_OPEN~CLOSE → »BOARD_OPEN~CLOSE → »PRO_OPEN~CLOSE 与 »CHAR_OPEN~CLOSE（方案1命座展厅 + 女性7行/男性1行私密栏）→ »MEM_OPEN~CLOSE → »ACT_OPEN~CLOSE（固定 A~F 六槽行动卡）→ »FOOT；严禁直接输出裸 HTML 标签。'
     );
     const outTxt = lines.filter((x) => x !== null && x !== undefined).join('\n');
     $('promptOut').value = outTxt;

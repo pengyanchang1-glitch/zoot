@@ -3122,3 +3122,131 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
 }
 /* === GENSHIN MAP V2: REFINED SOLUTION A + QUEST/BOSS PINS + LOCKED RATIO SCALING END === */
 /* === GENSHIN TEYVAT ZOOT 3.0 // Rili Native Inject Styles END === */
+/* === GENSHIN TYPOGRAPHY & LINE-HEIGHT REFINEMENT START === */
+/* 1. 屏蔽 Showdown/Markdown 在 flex/grid 容器间注入的幽灵 <br> 与空 <p>，消除面板/卡片/段间异常白条 */
+.gi-folio > br,
+.gi-folio > p:empty,
+.gi-folio .story-sheet > br,
+.gi-folio .story-sheet > p:empty,
+.gi-folio .board-wood > br,
+.gi-folio .board-wood > p:empty,
+.gi-folio .mail-sidebar > br,
+.gi-folio .mail-sidebar > p:empty,
+.gi-folio .mail-tabs-st > br,
+.gi-folio .mail-tabs-st > p:empty,
+.gi-folio .mem-body > br,
+.gi-folio .mem-body > p:empty,
+.gi-folio .gis-stories > br,
+.gi-folio .gis-stories > p:empty,
+.gi-folio .gis-sbody > br,
+.gi-folio .gis-sbody > p:empty,
+.gi-folio .pn-replies > br,
+.gi-folio .pn-replies > p:empty,
+.gi-folio .act-grid > br,
+.gi-folio .act-grid > p:empty {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.gi-folio .mail-rule br { display: inline !important; }
+
+/* 2. 全卷基础行距与段距精调（修复 p margin-bottom:11px 叠加 flex gap 造成 24px~36px 过宽断层） */
+.gi-folio,
+.gi-folio {
+  line-height: 1.56 !important;
+  gap: 7px !important;
+}
+.gi-folio p {
+  margin: 0 0 6px !important;
+}
+.gi-folio p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 3. 正文剧场阅读韵律：行距 1.92 -> 1.66，段距 24px -> 7px，对话气泡上下留白 36px -> 11px */
+.gi-folio .story-sheet {
+  padding: 18px 24px !important;
+  gap: 7px !important;
+}
+.gi-folio p.story-p,
+.gi-folio p.story-p {
+  margin: 0 !important;
+  font-size: 14.4px !important;
+  line-height: 1.66 !important;
+  letter-spacing: 0.012em !important;
+  color: #352f27 !important;
+}
+.gi-folio .gi-dlg {
+  margin: 4px 0 !important;
+}
+.gi-folio .gi-dlg-box {
+  padding: 10px 20px 11px 38px !important;
+  min-height: 76px !important;
+}
+.gi-folio .gi-dlg.player .gi-dlg-box {
+  padding: 10px 38px 11px 20px !important;
+}
+.gi-folio .gi-dlg-hd {
+  margin-bottom: 2px !important;
+  line-height: 1.3 !important;
+}
+.gi-folio .gi-dlg-txt {
+  line-height: 1.52 !important;
+}
+
+/* 4. 状态栏展厅、委托布告板、书信、舆图底栏与记忆仓统一收紧行距 */
+.gi-folio .gis-zrow {
+  padding: 4px 9px !important;
+  line-height: 1.42 !important;
+}
+.gi-folio .gis-sbody {
+  padding: 6px 12px 8px !important;
+}
+.gi-folio .gis-srow {
+  padding: 4.5px 0 !important;
+  gap: 1.5px !important;
+}
+.gi-folio .gis-srow span {
+  line-height: 1.52 !important;
+}
+.gi-folio .pn-body p {
+  margin: 0 !important;
+  line-height: 1.46 !important;
+}
+.gi-folio .pn-rep {
+  line-height: 1.42 !important;
+}
+.gi-folio .mail-bubble {
+  line-height: 1.48 !important;
+  padding: 7px 12px !important;
+}
+.gi-folio .sd-env {
+  line-height: 1.48 !important;
+}
+.gi-folio table.gi-tbl td {
+  padding: 5.5px 9px !important;
+  line-height: 1.46 !important;
+}
+.gi-folio .mem-pre {
+  line-height: 1.5 !important;
+}
+.gi-folio .arc-kv,
+.gi-folio .priv-item {
+  line-height: 1.48 !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+@media (max-width: 780px) {
+  .gi-folio .story-sheet { padding: 15px 15px 16px !important; gap: 6.5px !important; }
+  .gi-folio p.story-p,
+  .gi-folio p.story-p { font-size: 14px !important; line-height: 1.64 !important; }
+}
+@media (max-width: 480px) {
+  .gi-folio .story-sheet { padding: 12px 11px 13px !important; gap: 6px !important; }
+  .gi-folio p.story-p,
+  .gi-folio p.story-p { font-size: 13.6px !important; line-height: 1.6 !important; }
+  .gi-folio .gi-dlg { margin: 3px 0 !important; }
+  .gi-folio .gi-dlg-txt { line-height: 1.48 !important; }
+}
+/* === GENSHIN TYPOGRAPHY & LINE-HEIGHT REFINEMENT END === */

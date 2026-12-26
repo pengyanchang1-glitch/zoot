@@ -3122,3 +3122,131 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 }
 /* === GENSHIN MAP V2: REFINED SOLUTION A + QUEST/BOSS PINS + LOCKED RATIO SCALING END === */
 /* === GENSHIN TEYVAT ZOOT 3.0 // SillyTavern Custom CSS END === */
+/* === GENSHIN TYPOGRAPHY & LINE-HEIGHT REFINEMENT START === */
+/* 1. 屏蔽 Showdown/Markdown 在 flex/grid 容器间注入的幽灵 <br> 与空 <p>，消除面板/卡片/段间异常白条 */
+.custom-gi-folio > br,
+.custom-gi-folio > p:empty,
+.custom-gi-folio .custom-story-sheet > br,
+.custom-gi-folio .custom-story-sheet > p:empty,
+.custom-gi-folio .custom-board-wood > br,
+.custom-gi-folio .custom-board-wood > p:empty,
+.custom-gi-folio .custom-mail-sidebar > br,
+.custom-gi-folio .custom-mail-sidebar > p:empty,
+.custom-gi-folio .custom-mail-tabs-st > br,
+.custom-gi-folio .custom-mail-tabs-st > p:empty,
+.custom-gi-folio .custom-mem-body > br,
+.custom-gi-folio .custom-mem-body > p:empty,
+.custom-gi-folio .custom-gis-stories > br,
+.custom-gi-folio .custom-gis-stories > p:empty,
+.custom-gi-folio .custom-gis-sbody > br,
+.custom-gi-folio .custom-gis-sbody > p:empty,
+.custom-gi-folio .custom-pn-replies > br,
+.custom-gi-folio .custom-pn-replies > p:empty,
+.custom-gi-folio .custom-act-grid > br,
+.custom-gi-folio .custom-act-grid > p:empty {
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.mes_text .custom-gi-folio .custom-mail-rule br { display: inline !important; }
+
+/* 2. 全卷基础行距与段距精调（修复 .mes_text p margin-bottom:11px 叠加 flex gap 造成 24px~36px 过宽断层） */
+.mes_text .custom-gi-folio,
+.custom-gi-folio {
+  line-height: 1.56 !important;
+  gap: 7px !important;
+}
+.mes_text .custom-gi-folio p {
+  margin: 0 0 6px !important;
+}
+.mes_text .custom-gi-folio p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 3. 正文剧场阅读韵律：行距 1.92 -> 1.66，段距 24px -> 7px，对话气泡上下留白 36px -> 11px */
+.custom-gi-folio .custom-story-sheet {
+  padding: 18px 24px !important;
+  gap: 7px !important;
+}
+.mes_text .custom-gi-folio p.custom-story-p,
+.custom-gi-folio p.custom-story-p {
+  margin: 0 !important;
+  font-size: 14.4px !important;
+  line-height: 1.66 !important;
+  letter-spacing: 0.012em !important;
+  color: #352f27 !important;
+}
+.custom-gi-folio .custom-gi-dlg {
+  margin: 4px 0 !important;
+}
+.custom-gi-folio .custom-gi-dlg-box {
+  padding: 10px 20px 11px 38px !important;
+  min-height: 76px !important;
+}
+.custom-gi-folio .custom-gi-dlg.custom-player .custom-gi-dlg-box {
+  padding: 10px 38px 11px 20px !important;
+}
+.custom-gi-folio .custom-gi-dlg-hd {
+  margin-bottom: 2px !important;
+  line-height: 1.3 !important;
+}
+.custom-gi-folio .custom-gi-dlg-txt {
+  line-height: 1.52 !important;
+}
+
+/* 4. 状态栏展厅、委托布告板、书信、舆图底栏与记忆仓统一收紧行距 */
+.custom-gi-folio .custom-gis-zrow {
+  padding: 4px 9px !important;
+  line-height: 1.42 !important;
+}
+.custom-gi-folio .custom-gis-sbody {
+  padding: 6px 12px 8px !important;
+}
+.custom-gi-folio .custom-gis-srow {
+  padding: 4.5px 0 !important;
+  gap: 1.5px !important;
+}
+.custom-gi-folio .custom-gis-srow span {
+  line-height: 1.52 !important;
+}
+.custom-gi-folio .custom-pn-body p {
+  margin: 0 !important;
+  line-height: 1.46 !important;
+}
+.custom-gi-folio .custom-pn-rep {
+  line-height: 1.42 !important;
+}
+.custom-gi-folio .custom-mail-bubble {
+  line-height: 1.48 !important;
+  padding: 7px 12px !important;
+}
+.custom-gi-folio .custom-sd-env {
+  line-height: 1.48 !important;
+}
+.custom-gi-folio table.custom-gi-tbl td {
+  padding: 5.5px 9px !important;
+  line-height: 1.46 !important;
+}
+.custom-gi-folio .custom-mem-pre {
+  line-height: 1.5 !important;
+}
+.custom-gi-folio .custom-arc-kv,
+.custom-gi-folio .custom-priv-item {
+  line-height: 1.48 !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+@media (max-width: 780px) {
+  .custom-gi-folio .custom-story-sheet { padding: 15px 15px 16px !important; gap: 6.5px !important; }
+  .mes_text .custom-gi-folio p.custom-story-p,
+  .custom-gi-folio p.custom-story-p { font-size: 14px !important; line-height: 1.64 !important; }
+}
+@media (max-width: 480px) {
+  .custom-gi-folio .custom-story-sheet { padding: 12px 11px 13px !important; gap: 6px !important; }
+  .mes_text .custom-gi-folio p.custom-story-p,
+  .custom-gi-folio p.custom-story-p { font-size: 13.6px !important; line-height: 1.6 !important; }
+  .custom-gi-folio .custom-gi-dlg { margin: 3px 0 !important; }
+  .custom-gi-folio .custom-gi-dlg-txt { line-height: 1.48 !important; }
+}
+/* === GENSHIN TYPOGRAPHY & LINE-HEIGHT REFINEMENT END === */

@@ -2793,71 +2793,123 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   .custom-gi-folio .custom-map-pin-quest:hover .custom-mq-tag { max-width: 180px !important; }
 }
 
-/* ── B. 冒险家协会 · 每日委托 & 提瓦特坊间论坛面板 V3（彻底封杀 user.css 污染 + 容器查询手机必单列！）── */
+/* ── B. 冒险家协会 · 每日委托 & 提瓦特坊间论坛面板 V4（全套游戏解包素材精工升级 + 手机单列单图！）── */
 .custom-gi-folio #s-board,
 .custom-gi-folio .custom-gi-panel:has(.custom-board-wood) {
   container-type: inline-size !important;
 }
 .custom-gi-folio .custom-guild-banner {
+  position: relative !important;
+  overflow: hidden !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 10px 14px !important;
   flex-wrap: wrap !important;
-  padding: 11px 15px !important;
-  background: linear-gradient(100deg, rgba(46, 54, 72, 0.97), rgba(36, 48, 56, 0.95)) !important;
+  padding: 13px 16px !important;
+  background: #273042 !important;
   border-bottom: 2px solid var(--gold) !important;
   color: #f6efe0 !important;
+}
+.custom-gi-folio .custom-gb-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 42% !important;
+  opacity: 0.44 !important;
+  filter: saturate(1.06) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+.custom-gi-folio .custom-gb-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(96deg, rgba(24, 30, 44, 0.88) 0%, rgba(28, 36, 52, 0.72) 55%, rgba(22, 28, 42, 0.86) 100%) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+.custom-gi-folio .custom-gb-wm {
+  position: absolute !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 96px !important;
+  height: 96px !important;
+  object-fit: contain !important;
+  opacity: 0.14 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+.custom-gi-folio .custom-gb-left,
+.custom-gi-folio .custom-gb-right {
+  position: relative !important;
+  z-index: 2 !important;
 }
 .custom-gi-folio .custom-gb-left {
   display: flex !important; align-items: center !important; gap: 11px !important; min-width: 0 !important; flex: 1 1 280px !important;
 }
 .custom-gi-folio .custom-gb-ava {
-  width: 46px !important; height: 46px !important; border-radius: 50% !important; overflow: hidden !important;
-  border: 2px solid #ebd5a6 !important; background: #26313a !important; flex: 0 0 46px !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
+  width: 48px !important; height: 48px !important; border-radius: 50% !important; overflow: hidden !important;
+  border: 2px solid #f2dfb3 !important; background: #26313a !important; flex: 0 0 48px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(200, 170, 112, 0.28) !important;
 }
 .custom-gi-folio .custom-gb-ava img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }
 .custom-gi-folio .custom-gb-left b {
-  display: flex !important; align-items: center !important; gap: 5px !important;
-  font-size: 13.2px !important; color: #f6e2b3 !important; line-height: 1.25 !important;
+  display: flex !important; align-items: center !important; gap: 6px !important;
+  font-size: 13.5px !important; color: #f8e6be !important; line-height: 1.25 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55) !important;
 }
 .custom-gi-folio .custom-gb-ico {
-  width: 16px !important; height: 16px !important; object-fit: contain !important; flex-shrink: 0 !important;
+  width: 17px !important; height: 17px !important; object-fit: contain !important; flex-shrink: 0 !important;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)) !important;
 }
 .custom-gi-folio .custom-gb-left small {
-  display: block !important; margin-top: 2px !important; font-size: 11.2px !important; color: #e2dac9 !important; line-height: 1.42 !important;
+  display: block !important; margin-top: 3px !important; font-size: 11.3px !important; color: #eae2d2 !important;
+  line-height: 1.44 !important; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
 }
 .custom-gi-folio .custom-gb-right {
-  display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 5px !important; flex-shrink: 0 !important;
+  display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 6px !important; flex-shrink: 0 !important;
 }
 .custom-gi-folio .custom-gb-daily-bar {
-  display: inline-flex !important; align-items: center !important; gap: 5px !important;
-  padding: 3px 10px !important; border-radius: 999px !important;
-  background: rgba(20, 25, 36, 0.72) !important; border: 1px solid rgba(215, 166, 255, 0.55) !important;
-  font-size: 10.6px !important; font-weight: 800 !important; color: #f2dcff !important; white-space: nowrap !important;
+  display: inline-flex !important; align-items: center !important; gap: 6px !important;
+  padding: 3.5px 11px !important; border-radius: 999px !important;
+  background: rgba(20, 25, 38, 0.80) !important; backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(235, 213, 166, 0.52) !important;
+  font-size: 10.6px !important; font-weight: 800 !important; color: #f6e7c6 !important; white-space: nowrap !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
 }
-.custom-gi-folio .custom-gb-daily-bar img { width: 14px !important; height: 14px !important; object-fit: contain !important; }
-.custom-gi-folio .custom-gd-pip {
-  display: inline-block !important; width: 8px !important; height: 8px !important;
-  transform: rotate(45deg) !important; border: 1.2px solid #df9eff !important;
-  background: rgba(223, 158, 255, 0.18) !important; margin: 0 1px !important;
+.custom-gi-folio .custom-gb-hb {
+  width: 15px !important; height: 15px !important; object-fit: contain !important;
+  filter: brightness(1.08) sepia(0.35) saturate(1.4) !important;
 }
-.custom-gi-folio .custom-gd-pip.custom-on {
-  background: linear-gradient(135deg, #f3c4ff, #b366ff) !important;
-  box-shadow: 0 0 6px rgba(218, 138, 255, 0.85) !important;
+.custom-gi-folio .custom-gd-pips {
+  display: inline-flex !important; align-items: center !important; gap: 2px !important; margin-left: 2px !important;
+}
+.custom-gi-folio .custom-gd-q {
+  width: 14px !important; height: 14px !important; object-fit: contain !important; opacity: 0.34 !important;
+  filter: grayscale(0.45) !important;
+}
+.custom-gi-folio .custom-gd-q.custom-on {
+  opacity: 1 !important; filter: drop-shadow(0 0 5px rgba(214, 134, 255, 0.92)) !important;
 }
 .custom-gi-folio .custom-gb-cats {
-  display: flex !important; flex-wrap: wrap !important; gap: 4px !important; justify-content: flex-end !important;
+  display: flex !important; flex-wrap: wrap !important; gap: 4.5px !important; justify-content: flex-end !important;
 }
 .custom-gi-folio .custom-gb-cat {
-  padding: 1.5px 7px !important; border-radius: 999px !important; font-size: 9.8px !important;
-  font-weight: 800 !important; white-space: nowrap !important; border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  display: inline-flex !important; align-items: center !important; gap: 4px !important;
+  padding: 2px 8px 2px 6px !important; border-radius: 999px !important; font-size: 9.8px !important;
+  font-weight: 800 !important; white-space: nowrap !important;
+  backdrop-filter: blur(4px) !important; border: 1px solid rgba(255, 255, 255, 0.24) !important;
 }
-.custom-gi-folio .custom-gb-cat.custom-c-comm { background: rgba(126, 72, 206, 0.42) !important; color: #f0dfff !important; border-color: rgba(214, 174, 255, 0.55) !important; }
-.custom-gi-folio .custom-gb-cat.custom-c-bounty { background: rgba(176, 62, 50, 0.45) !important; color: #ffe0d6 !important; border-color: rgba(255, 174, 152, 0.55) !important; }
-.custom-gi-folio .custom-gb-cat.custom-c-request { background: rgba(45, 126, 102, 0.45) !important; color: #d6fff0 !important; border-color: rgba(140, 232, 202, 0.55) !important; }
-.custom-gi-folio .custom-gb-cat.custom-c-gossip { background: rgba(48, 92, 126, 0.48) !important; color: #dcf2ff !important; border-color: rgba(154, 212, 246, 0.55) !important; }
+.custom-gi-folio .custom-gb-cat img {
+  width: 12px !important; height: 12px !important; object-fit: contain !important; flex-shrink: 0 !important;
+}
+.custom-gi-folio .custom-gb-cat.custom-c-comm { background: rgba(114, 62, 194, 0.62) !important; color: #f3e4ff !important; border-color: rgba(218, 178, 255, 0.62) !important; }
+.custom-gi-folio .custom-gb-cat.custom-c-bounty { background: rgba(164, 52, 42, 0.68) !important; color: #ffe4da !important; border-color: rgba(255, 184, 156, 0.62) !important; }
+.custom-gi-folio .custom-gb-cat.custom-c-request { background: rgba(38, 114, 92, 0.66) !important; color: #dcfff3 !important; border-color: rgba(154, 236, 208, 0.60) !important; }
+.custom-gi-folio .custom-gb-cat.custom-c-gossip { background: rgba(42, 84, 118, 0.68) !important; color: #e2f5ff !important; border-color: rgba(164, 218, 250, 0.60) !important; }
 
 /* 布告板双列杂志栅格 */
 .custom-gi-folio .custom-board-wood {
@@ -2868,54 +2920,45 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   gap: 12px !important;
   align-items: start !important;
 }
-/* 彻底隔离 Arknights user.css 的 details summary 污染（消除 ZOOT // FILE 和横挤破版！）*/
 .custom-gi-folio .custom-pin-note {
   margin: 0 !important;
   padding: 0 !important;
   background: #fcf8ee !important;
   border: 1.5px solid #bfa678 !important;
-  border-radius: 9px !important;
-  box-shadow: 0 5px 14px rgba(58, 42, 20, 0.14) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 6px 16px rgba(52, 38, 18, 0.16) !important;
   overflow: hidden !important;
   display: flex !important;
   flex-direction: column !important;
   min-width: 0 !important;
 }
 .custom-gi-folio .custom-pin-note[data-cat="comm"],
-.custom-gi-folio .custom-pin-note[data-cat="daily"] { border-top: 3px solid #8a56d6 !important; }
-.custom-gi-folio .custom-pin-note[data-cat="bounty"] { border-top: 3px solid #b84236 !important; }
-.custom-gi-folio .custom-pin-note[data-cat="request"] { border-top: 3px solid #2e846a !important; }
+.custom-gi-folio .custom-pin-note[data-cat="daily"] { border-top: 3.5px solid #8652d4 !important; }
+.custom-gi-folio .custom-pin-note[data-cat="bounty"] {
+  border-top: 3.5px solid #a6342a !important;
+  border-color: #c48774 !important;
+}
+.custom-gi-folio .custom-pin-note[data-cat="request"] { border-top: 3.5px solid #2e846a !important; }
 .custom-gi-folio .custom-pin-note[data-cat="gossip"],
-.custom-gi-folio .custom-pin-note[data-cat="forum"] { border-top: 3px solid #35698a !important; }
-.custom-gi-folio .custom-pin-note[data-cat="event"] { border-top: 3px solid #c58e28 !important; }
+.custom-gi-folio .custom-pin-note[data-cat="forum"] { border-top: 3.5px solid #35698a !important; }
+.custom-gi-folio .custom-pin-note[data-cat="event"] { border-top: 3.5px solid #c58e28 !important; }
 
 .custom-gi-folio .custom-pin-note > summary {
-  display: block !important;
-  width: 100% !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  list-style: none !important;
-  cursor: pointer !important;
-  color: inherit !important;
+  display: block !important; width: 100% !important; padding: 0 !important; margin: 0 !important;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  list-style: none !important; cursor: pointer !important; color: inherit !important;
 }
 .custom-gi-folio .custom-pin-note > summary::-webkit-details-marker { display: none !important; }
 .custom-gi-folio .custom-pin-note > summary::before,
-.custom-gi-folio .custom-pin-note > summary::after {
-  content: none !important;
-  display: none !important;
-}
+.custom-gi-folio .custom-pin-note > summary::after { content: none !important; display: none !important; }
 
-/* 宽幅封面画卷 + 永不断行徽章/报酬药丸 */
+/* 宽幅封面画卷 + 解包图标分类章/道具报酬药丸 */
 .custom-gi-folio .custom-pn-cover {
-  position: relative !important;
-  width: 100% !important;
-  height: 124px !important;
-  overflow: hidden !important;
-  border-bottom: 1.5px solid #cfb88c !important;
-  background: #2c3546 !important;
+  position: relative !important; width: 100% !important; height: 128px !important;
+  overflow: hidden !important; border-bottom: 1.5px solid #cfb88c !important; background: #2c3546 !important;
+}
+.custom-gi-folio .custom-pin-note[data-cat="bounty"] .custom-pn-cover {
+  border-bottom: 2px solid #a83c30 !important;
 }
 .custom-gi-folio .custom-pn-cover > img {
   width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important;
@@ -2924,49 +2967,73 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 .custom-gi-folio .custom-pin-note:hover .custom-pn-cover > img { transform: scale(1.03) !important; }
 .custom-gi-folio .custom-pn-scrim {
   position: absolute !important; inset: 0 !important; pointer-events: none !important;
-  background: linear-gradient(180deg, rgba(16, 20, 30, 0.25) 0%, rgba(16, 20, 30, 0.04) 45%, rgba(16, 20, 30, 0.58) 100%) !important;
+  background: linear-gradient(180deg, rgba(16, 20, 30, 0.30) 0%, rgba(16, 20, 30, 0.04) 44%, rgba(16, 20, 30, 0.62) 100%) !important;
 }
+.custom-gi-folio .custom-pin-note[data-cat="bounty"] .custom-pn-scrim {
+  background: linear-gradient(180deg, rgba(96, 22, 18, 0.44) 0%, rgba(30, 14, 14, 0.08) 46%, rgba(58, 16, 14, 0.68) 100%) !important;
+}
+
 .custom-gi-folio .custom-pn-badge {
   position: absolute !important; top: 8px !important; left: 8px !important; z-index: 2 !important;
-  padding: 2.5px 10px !important; border-radius: 999px !important;
+  display: inline-flex !important; align-items: center !important; gap: 4.5px !important;
+  padding: 2.5px 9px 2.5px 6px !important; border-radius: 999px !important;
   font-size: 10.4px !important; font-weight: 900 !important; color: #fff !important;
   white-space: nowrap !important; line-height: 1.3 !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42) !important;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.48) !important;
+}
+.custom-gi-folio .custom-pn-badge > img {
+  width: 14px !important; height: 14px !important; object-fit: contain !important; flex-shrink: 0 !important;
+}
+.custom-gi-folio .custom-pn-stars {
+  display: inline-flex !important; align-items: center !important; gap: 1px !important; margin-left: 2px !important;
+}
+.custom-gi-folio .custom-pn-stars img {
+  width: 10px !important; height: 10px !important; object-fit: contain !important;
+  filter: sepia(1) saturate(3) hue-rotate(4deg) brightness(1.08) !important;
 }
 .custom-gi-folio .custom-pn-badge.custom-comm,
-.custom-gi-folio .custom-pn-badge.custom-daily { background: linear-gradient(90deg, #7440c2, #9059e0) !important; border: 1px solid #e4d1ff !important; }
-.custom-gi-folio .custom-pn-badge.custom-bounty { background: linear-gradient(90deg, #a8352c, #c9503b) !important; border: 1px solid #ffd4c4 !important; }
-.custom-gi-folio .custom-pn-badge.custom-request { background: linear-gradient(90deg, #27735d, #369277) !important; border: 1px solid #bdf5e2 !important; }
+.custom-gi-folio .custom-pn-badge.custom-daily { background: linear-gradient(90deg, #6d3ab8, #8c55dd) !important; border: 1px solid #e6d4ff !important; }
+.custom-gi-folio .custom-pn-badge.custom-bounty { background: linear-gradient(90deg, #982d24, #be4734) !important; border: 1px solid #ffcfb8 !important; }
+.custom-gi-folio .custom-pn-badge.custom-request { background: linear-gradient(90deg, #246c56, #338c71) !important; border: 1px solid #c2f7e4 !important; }
 .custom-gi-folio .custom-pn-badge.custom-gossip,
-.custom-gi-folio .custom-pn-badge.custom-forum { background: linear-gradient(90deg, #2b5470, #3f7296) !important; border: 1px solid #c6e8ff !important; }
-.custom-gi-folio .custom-pn-badge.custom-event { background: linear-gradient(90deg, #ab781d, #d19a34) !important; border: 1px solid #fff0be !important; }
+.custom-gi-folio .custom-pn-badge.custom-forum { background: linear-gradient(90deg, #274f6a, #3b6f92) !important; border: 1px solid #c8eaff !important; }
+.custom-gi-folio .custom-pn-badge.custom-event { background: linear-gradient(90deg, #a6741b, #cf9730) !important; border: 1px solid #fff0be !important; }
 
 .custom-gi-folio .custom-pn-reward {
   position: absolute !important; right: 8px !important; bottom: 8px !important; z-index: 2 !important;
   display: inline-flex !important; align-items: center !important; gap: 4px !important;
-  padding: 2.5px 9px !important; border-radius: 999px !important;
-  background: rgba(24, 30, 44, 0.90) !important; color: #f6e2b3 !important;
+  padding: 2.5px 9px 2.5px 7px !important; border-radius: 999px !important;
+  background: rgba(22, 28, 42, 0.92) !important; color: #f6e2b3 !important;
   font-size: 10.4px !important; font-weight: 800 !important;
   border: 1px solid #d4b678 !important; white-space: nowrap !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.48) !important;
 }
 .custom-gi-folio .custom-pn-reward img {
-  width: 13px !important; height: 13px !important; object-fit: contain !important; flex-shrink: 0 !important;
+  width: 14px !important; height: 14px !important; object-fit: contain !important; flex-shrink: 0 !important;
 }
-.custom-gi-folio .custom-pin-note[data-cat="gossip"] .custom-pn-reward img,
-.custom-gi-folio .custom-pin-note[data-cat="forum"] .custom-pn-reward img {
-  display: none !important;
+.custom-gi-folio .custom-pn-reward img.custom-ico-talk {
+  width: 12px !important; height: 12px !important; filter: sepia(0.6) saturate(2) brightness(1.1) !important;
 }
 
+/* 正文区融入官方解包羊皮纸回字暗纹 (UI_Frm_Reputation_Donation_Bg) */
 .custom-gi-folio .custom-pn-body {
-  padding: 10px 12px 9px !important; background: #fcf8ee !important;
+  padding: 11px 13px 10px !important;
+  background:
+    linear-gradient(180deg, rgba(253, 250, 242, 0.88), rgba(248, 241, 226, 0.92)),
+    url("https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/ui/board/tex_parchment.webp") center bottom / cover no-repeat,
+    #fcf8ee !important;
 }
 .custom-gi-folio .custom-pn-body h4 {
-  margin: 0 0 5px !important; font-size: 13.4px !important; color: #262e3e !important;
-  font-weight: 900 !important; line-height: 1.36 !important;
+  margin: 0 0 6px !important; padding-bottom: 5px !important;
+  border-bottom: 1px solid rgba(200, 170, 112, 0.30) !important;
+  font-size: 13.6px !important; color: #242c3c !important; font-weight: 900 !important; line-height: 1.36 !important;
+}
+.custom-gi-folio .custom-pin-note[data-cat="bounty"] .custom-pn-body h4 {
+  color: #5e1d18 !important;
+  border-bottom-color: rgba(168, 60, 48, 0.28) !important;
 }
 .custom-gi-folio .custom-pn-body p {
-  margin: 0 !important; font-size: 11.8px !important; color: #4e4538 !important; line-height: 1.56 !important;
+  margin: 0 !important; font-size: 11.8px !important; color: #4a4033 !important; line-height: 1.56 !important;
 }
 .custom-gi-folio .custom-pn-foot {
   margin-top: 8px !important; padding-top: 6px !important; border-top: 1px dashed #d6c3a0 !important;
@@ -2974,31 +3041,47 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   font-size: 10.6px !important; color: #8c6a32 !important; font-weight: 800 !important;
 }
 .custom-gi-folio .custom-pn-src { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
-.custom-gi-folio .custom-pn-toggle { white-space: nowrap !important; color: #56637c !important; font-weight: 800 !important; }
+.custom-gi-folio .custom-pn-toggle {
+  display: inline-flex !important; align-items: center !important; gap: 4px !important;
+  white-space: nowrap !important; color: #4c5a74 !important; font-weight: 800 !important;
+}
+.custom-gi-folio .custom-pn-toggle img {
+  width: 13px !important; height: 13px !important; object-fit: contain !important;
+  filter: brightness(0.45) sepia(0.35) !important;
+}
 
-/* 提瓦特论坛盖楼评论区 (CSS 自动楼层 1F / 2F / 3F!) */
+/* 提瓦特论坛盖楼评论区 (自动楼层 1F / 2F / 3F + 左侧鎏金竖线) */
 .custom-gi-folio .custom-pn-replies {
   counter-reset: gi-board-floor !important;
-  padding: 8px 11px 10px !important;
-  background: #f3ebda !important;
+  padding: 9px 11px 11px !important;
+  background: #f1e8d4 !important;
   border-top: 1px solid #d5c199 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 6px !important;
+  gap: 7px !important;
 }
 .custom-gi-folio .custom-pn-rep {
   counter-increment: gi-board-floor !important;
   display: flex !important;
   align-items: flex-start !important;
   gap: 8px !important;
-  padding: 6px 8px !important;
-  border-radius: 7px !important;
-  background: rgba(255, 252, 245, 0.85) !important;
-  border: 1px solid rgba(196, 170, 120, 0.42) !important;
+  padding: 6.5px 9px !important;
+  border-radius: 0 8px 8px 0 !important;
+  border: 1px solid rgba(196, 170, 120, 0.44) !important;
+  border-left: 3px solid #c8aa70 !important;
+  background: #fffdf8 !important;
+  box-shadow: 0 2px 6px rgba(48, 36, 16, 0.07) !important;
   font-size: 11.5px !important;
   color: #342c22 !important;
   line-height: 1.48 !important;
 }
+.custom-gi-folio .custom-pin-note[data-cat="bounty"] .custom-pn-rep { border-left-color: #b4473a !important; }
+.custom-gi-folio .custom-pin-note[data-cat="comm"] .custom-pn-rep,
+.custom-gi-folio .custom-pin-note[data-cat="daily"] .custom-pn-rep { border-left-color: #8454cf !important; }
+.custom-gi-folio .custom-pin-note[data-cat="request"] .custom-pn-rep { border-left-color: #31866b !important; }
+.custom-gi-folio .custom-pin-note[data-cat="gossip"] .custom-pn-rep,
+.custom-gi-folio .custom-pin-note[data-cat="forum"] .custom-pn-rep { border-left-color: #3b6d90 !important; }
+
 .custom-gi-folio .custom-pn-rep > img,
 .custom-gi-folio .custom-pn-rep > .custom-gi-mono {
   width: 28px !important; height: 28px !important; border-radius: 50% !important;
@@ -3013,15 +3096,9 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 }
 .custom-gi-folio .custom-pn-floor::before {
   content: counter(gi-board-floor) "F" !important;
-  display: inline-block !important;
-  padding: 0 5px !important;
-  border-radius: 4px !important;
-  background: #394254 !important;
-  color: #f6e2b3 !important;
-  font-size: 9.2px !important;
-  font-weight: 900 !important;
-  font-family: Consolas, monospace !important;
-  line-height: 1.45 !important;
+  display: inline-block !important; padding: 0 5px !important; border-radius: 4px !important;
+  background: #394254 !important; color: #f6e2b3 !important;
+  font-size: 9.2px !important; font-weight: 900 !important; font-family: Consolas, monospace !important; line-height: 1.45 !important;
 }
 .custom-gi-folio .custom-pn-rep-hd b { color: #262e3e !important; font-size: 11.4px !important; font-weight: 900 !important; }
 .custom-gi-folio .custom-gi-rep-id {
@@ -3032,25 +3109,11 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 .custom-gi-folio .custom-pn-rep-txt { color: #3d3428 !important; word-break: break-word !important; }
 
 @container (max-width: 620px) {
-  .custom-gi-folio .custom-board-wood {
-    grid-template-columns: 1fr !important;
-    padding: 10px !important;
-    gap: 10px !important;
-  }
-  .custom-gi-folio .custom-guild-banner {
-    padding: 10px 12px !important;
-    gap: 8px !important;
-  }
-  .custom-gi-folio .custom-gb-right {
-    align-items: flex-start !important;
-    width: 100% !important;
-  }
-  .custom-gi-folio .custom-gb-cats {
-    justify-content: flex-start !important;
-  }
-  .custom-gi-folio .custom-pn-cover {
-    height: 132px !important;
-  }
+  .custom-gi-folio .custom-board-wood { grid-template-columns: 1fr !important; padding: 10px !important; gap: 10px !important; }
+  .custom-gi-folio .custom-guild-banner { padding: 10px 12px !important; gap: 8px !important; }
+  .custom-gi-folio .custom-gb-right { align-items: flex-start !important; width: 100% !important; }
+  .custom-gi-folio .custom-gb-cats { justify-content: flex-start !important; }
+  .custom-gi-folio .custom-pn-cover { height: 132px !important; }
 }
 @media (max-width: 680px) {
   .custom-gi-folio .custom-board-wood { grid-template-columns: 1fr !important; padding: 10px !important; gap: 10px !important; }

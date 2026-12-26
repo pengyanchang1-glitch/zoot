@@ -2184,4 +2184,380 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   .custom-gi-folio .custom-gi-cbar-weak { margin-left: 0 !important; }
 }
 /* === GENSHIN COMBAT STATUS BAR (BOSS_BAR / ENEMY_BAR) END === */
+/* === GENSHIN STATUS BAR V2: LARGE PORTRAIT/AVATAR + COMPACT HEIGHT + INTERACTIVE CONSTELLATIONS START === */
+
+/* 1. 整体高度紧凑压缩 + 左侧头像放大(78px) + 右侧立绘大幅放大(scale 1.36) */
+.custom-gi-folio .custom-gis-topbar {
+  padding: 7px 14px !important;
+}
+.custom-gi-folio .custom-gis-stage {
+  grid-template-columns: 344px minmax(0, 1fr) !important;
+  min-height: 374px !important;
+  height: 374px !important;
+}
+.custom-gi-folio .custom-gis-attr {
+  padding: 10px 12px 10px 16px !important;
+  gap: 7px !important;
+}
+.custom-gi-folio .custom-gis-id-head {
+  gap: 12px !important;
+}
+.custom-gi-folio .custom-gis-ava {
+  width: 78px !important;
+  height: 78px !important;
+  border-width: 2.5px !important;
+  box-shadow: 0 0 0 2px rgba(24, 28, 40, 0.72), 0 0 20px var(--nebula-a) !important;
+}
+.custom-gi-folio .custom-gis-ava .custom-gi-mono {
+  font-size: 24px !important;
+}
+.custom-gi-folio .custom-gis-name {
+  font-size: 25px !important;
+}
+.custom-gi-folio .custom-gis-zrow {
+  padding: 4.5px 9px !important;
+  font-size: 11.4px !important;
+}
+.custom-gi-folio .custom-gis-eq-item {
+  padding: 5px 7px !important;
+}
+.custom-gi-folio .custom-gis-rtile {
+  width: 36px !important;
+  height: 36px !important;
+}
+.custom-gi-folio .custom-gis-meter {
+  gap: 3.5px !important;
+}
+.custom-gi-folio .custom-gis-hero {
+  min-height: 374px !important;
+  height: 374px !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.custom-gi-folio .custom-gis-con-canvas {
+  left: 46% !important;
+  top: 50% !important;
+  width: 346px !important;
+  height: 346px !important;
+}
+.custom-gi-folio .custom-gis-splash-wrap {
+  padding: 0 54px 0 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+.custom-gi-folio .custom-gis-splash {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center 54% !important;
+  transform: scale(1.36) !important;
+  transform-origin: 50% 56% !important;
+  mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%) !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 92%, transparent 100%) !important;
+}
+.custom-gi-folio .custom-gis-splash:hover {
+  transform: scale(1.40) !important;
+}
+.custom-gi-folio .custom-gis-stories {
+  padding: 6px 14px 8px !important;
+  gap: 4px !important;
+}
+.custom-gi-folio details.custom-gis-story > summary,
+.mes_text .custom-gi-folio details.custom-gis-story > summary {
+  min-height: 28px !important;
+  padding: 4px 11px !important;
+}
+
+/* 2. 右上角纯 CSS 实机「观览命之座 / 返回立绘」切换按钮 (<details class="gis-mode-toggle">) */
+.custom-gi-folio details.custom-gis-mode-toggle {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.custom-gi-folio details.custom-gis-mode-toggle > summary.custom-gis-ivory-btn {
+  list-style: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3.5px 12px 3.5px 4.5px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #f3ede0 0%, #e4dac5 100%) !important;
+  color: #3b4255 !important;
+  font-size: 11.4px !important;
+  font-weight: 800 !important;
+  border: 1.4px solid #cbb78e !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+.custom-gi-folio details.custom-gis-mode-toggle > summary.custom-gis-ivory-btn::-webkit-details-marker {
+  display: none !important;
+}
+.custom-gi-folio details.custom-gis-mode-toggle .custom-gis-ml-back { display: none !important; }
+.custom-gi-folio details.custom-gis-mode-toggle[open] .custom-gis-ml-view { display: none !important; }
+.custom-gi-folio details.custom-gis-mode-toggle[open] .custom-gis-ml-back { display: inline !important; }
+.custom-gi-folio details.custom-gis-mode-toggle[open] > summary.custom-gis-ivory-btn {
+  background: linear-gradient(180deg, #f7e6bd 0%, #dec07c 100%) !important;
+  border-color: #fff2cc !important;
+  color: #2b2318 !important;
+  box-shadow: 0 0 14px var(--nebula-a), 0 3px 8px rgba(0, 0, 0, 0.34) !important;
+}
+.custom-gi-folio details.custom-gis-mode-toggle[open] > summary .custom-coin {
+  background: #2b2318 !important;
+  color: #ffe7a6 !important;
+  border-color: #ffe7a6 !important;
+}
+
+/* 切换至「观览命之座」视图：淡出立绘，中央 1K 命座星图聚焦放大全亮！ */
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-mode-toggle[open]) .custom-gis-splash {
+  opacity: 0.06 !important;
+  filter: blur(2px) saturate(0.55) !important;
+  pointer-events: none !important;
+}
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-mode-toggle[open]) .custom-gis-con-canvas {
+  left: 46% !important;
+  transform: translate(-50%, -50%) scale(1.07) !important;
+}
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-mode-toggle[open]) .custom-gis-con-art {
+  opacity: 0.98 !important;
+}
+
+/* 3. 右侧可点击 6 枚角色命座图标弧（纯 HTML5 <details class="gis-cnode"> · 稳重静态无图标晃动） */
+.custom-gi-folio .custom-gis-arc {
+  right: 12px !important;
+  top: 12px !important;
+  bottom: 12px !important;
+  width: 60px !important;
+}
+.custom-gi-folio details.custom-gis-cnode {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1.4px solid rgba(211, 188, 142, 0.36) !important;
+  background: radial-gradient(circle at 35% 30%, rgba(44, 48, 64, 0.90), rgba(18, 20, 28, 0.92)) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36) !important;
+  overflow: visible !important;
+  display: block !important;
+}
+.custom-gi-folio details.custom-gis-cnode:hover {
+  border-color: var(--gis-gold-hi) !important;
+  z-index: 24 !important;
+}
+.custom-gi-folio details.custom-gis-cnode[open] {
+  z-index: 28 !important;
+}
+.custom-gi-folio details.custom-gis-cnode::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 3px !important;
+  border-radius: 50% !important;
+  border: 1px dashed rgba(211, 188, 142, 0.28) !important;
+  pointer-events: none !important;
+}
+.custom-gi-folio details.custom-gis-cnode > summary {
+  list-style: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+}
+.custom-gi-folio details.custom-gis-cnode > summary::-webkit-details-marker {
+  display: none !important;
+}
+.custom-gi-folio details.custom-gis-cnode img {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+  opacity: 0.42 !important;
+  display: block !important;
+}
+.custom-gi-folio details.custom-gis-cnode:hover img {
+  opacity: 0.88 !important;
+}
+.custom-gi-folio details.custom-gis-cnode .custom-clv {
+  position: absolute !important;
+  left: -9px !important;
+  bottom: -2px !important;
+  font-size: 8.4px !important;
+  font-weight: 900 !important;
+  padding: 0.5px 4px !important;
+  border-radius: 4px !important;
+  background: #1b1f2c !important;
+  color: rgba(211, 188, 142, 0.72) !important;
+  border: 1px solid rgba(211, 188, 142, 0.34) !important;
+  line-height: 1.3 !important;
+  pointer-events: none !important;
+}
+/* 点击命座节点后向左弹出的极简好感门槛浮标（绝无手游技能数值框） */
+.custom-gi-folio details.custom-gis-cnode .custom-gis-cpop {
+  position: absolute !important;
+  right: calc(100% + 10px) !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  white-space: nowrap !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(18, 22, 34, 0.94) !important;
+  border: 1.2px solid var(--accent-bright) !important;
+  color: #fff6e0 !important;
+  font-size: 10.6px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52) !important;
+  pointer-events: none !important;
+  z-index: 30 !important;
+}
+
+/* 4. 好感自动解锁 (data-clv="1..6") + 手动点击预览 ([open]) 统一驱动命座图标点亮！ */
+.custom-gi-folio .custom-gis-screen[data-clv="1"] details.custom-gis-cnode.custom-n1,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] details.custom-gis-cnode.custom-n1,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] details.custom-gis-cnode.custom-n2,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n1,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n2,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n3,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n1,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n2,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n3,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n4,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n1,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n2,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n3,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n4,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n5,
+.custom-gi-folio .custom-gis-screen[data-clv="6"] details.custom-gis-cnode,
+.custom-gi-folio details.custom-gis-cnode[open] {
+  border-color: var(--accent-bright) !important;
+  background: radial-gradient(circle at 35% 30%, var(--accent), var(--ring-core-bg)) !important;
+  box-shadow: 0 0 15px var(--nebula-a), 0 0 7px var(--accent), inset 0 0 7px rgba(255, 245, 224, 0.34) !important;
+}
+.custom-gi-folio .custom-gis-screen[data-clv="1"] details.custom-gis-cnode.custom-n1 img,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] details.custom-gis-cnode.custom-n1 img,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] details.custom-gis-cnode.custom-n2 img,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n1 img,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n2 img,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n3 img,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n1 img,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n2 img,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n3 img,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n4 img,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n1 img,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n2 img,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n3 img,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n4 img,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n5 img,
+.custom-gi-folio .custom-gis-screen[data-clv="6"] details.custom-gis-cnode img,
+.custom-gi-folio details.custom-gis-cnode[open] img {
+  opacity: 1 !important;
+  filter: brightness(1.12) drop-shadow(0 0 4px #fff4d8) !important;
+}
+.custom-gi-folio .custom-gis-screen[data-clv="1"] details.custom-gis-cnode.custom-n1 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] details.custom-gis-cnode.custom-n1 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] details.custom-gis-cnode.custom-n2 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n1 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n2 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] details.custom-gis-cnode.custom-n3 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n1 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n2 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n3 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] details.custom-gis-cnode.custom-n4 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n1 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n2 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n3 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n4 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] details.custom-gis-cnode.custom-n5 .custom-clv,
+.custom-gi-folio .custom-gis-screen[data-clv="6"] details.custom-gis-cnode .custom-clv,
+.custom-gi-folio details.custom-gis-cnode[open] .custom-clv {
+  background: var(--gis-ivory) !important;
+  color: var(--gis-slate) !important;
+  border-color: var(--gis-gold-hi) !important;
+}
+
+/* 5. 中央 1K 命座星图 SVG 星点(sl1..sl6)与星轨连线(gb2..gb6)双向联动（随好感 data-clv 自动点亮 + 点击右侧 C1~C6 实时点亮！） */
+.custom-gi-folio .custom-gis-con-svg .custom-gis-star-dim { opacity: 0.72; transition: opacity .25s ease; }
+.custom-gi-folio .custom-gis-con-svg .custom-gis-star-lit { display: none; }
+.custom-gi-folio .custom-gis-con-svg .custom-gis-beam-base { opacity: 0.34; }
+.custom-gi-folio .custom-gis-con-svg .custom-gis-beam { opacity: 0; stroke-dasharray: 900; stroke-dashoffset: 900; transition: opacity .25s ease; }
+
+/* 好感自动点亮对应星点 (sl1..sl6) */
+.custom-gi-folio .custom-gis-screen[data-clv="1"] .custom-gis-star-lit.custom-sl1,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] .custom-gis-star-lit.custom-sl1,
+.custom-gi-folio .custom-gis-screen[data-clv="2"] .custom-gis-star-lit.custom-sl2,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] .custom-gis-star-lit.custom-sl1,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] .custom-gis-star-lit.custom-sl2,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] .custom-gis-star-lit.custom-sl3,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] .custom-gis-star-lit.custom-sl1,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] .custom-gis-star-lit.custom-sl2,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] .custom-gis-star-lit.custom-sl3,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] .custom-gis-star-lit.custom-sl4,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-star-lit.custom-sl1,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-star-lit.custom-sl2,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-star-lit.custom-sl3,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-star-lit.custom-sl4,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-star-lit.custom-sl5,
+.custom-gi-folio .custom-gis-screen[data-clv="6"] .custom-gis-star-lit,
+/* 点击右侧任意 C1~C6 实时联动点亮星图对应星点！ */
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n1[open]) .custom-gis-star-lit.custom-sl1,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n2[open]) .custom-gis-star-lit.custom-sl2,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n3[open]) .custom-gis-star-lit.custom-sl3,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n4[open]) .custom-gis-star-lit.custom-sl4,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n5[open]) .custom-gis-star-lit.custom-sl5,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n6[open]) .custom-gis-star-lit.custom-sl6 {
+  display: inline !important;
+}
+
+/* 好感自动点亮对应星轨光束 + 点击节点实时流光连线！ */
+.custom-gi-folio .custom-gis-screen[data-clv="2"] .custom-gis-beam.custom-gb2,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] .custom-gis-beam.custom-gb2,
+.custom-gi-folio .custom-gis-screen[data-clv="3"] .custom-gis-beam.custom-gb3,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] .custom-gis-beam.custom-gb2,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] .custom-gis-beam.custom-gb3,
+.custom-gi-folio .custom-gis-screen[data-clv="4"] .custom-gis-beam.custom-gb4,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-beam.custom-gb2,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-beam.custom-gb3,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-beam.custom-gb4,
+.custom-gi-folio .custom-gis-screen[data-clv="5"] .custom-gis-beam.custom-gb5,
+.custom-gi-folio .custom-gis-screen[data-clv="6"] .custom-gis-beam,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n2[open]) .custom-gis-beam.custom-gb2,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n3[open]) .custom-gis-beam.custom-gb3,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n4[open]) .custom-gis-beam.custom-gb4,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n5[open]) .custom-gis-beam.custom-gb5,
+.custom-gi-folio .custom-gis-screen:has(.custom-gis-cnode.custom-n6[open]) .custom-gis-beam.custom-gb6 {
+  opacity: 0.92 !important;
+  stroke-dashoffset: 0 !important;
+  filter: drop-shadow(0 0 6px var(--accent)) !important;
+  animation: gisBeamDraw .55s cubic-bezier(.2,.85,.3,1) forwards !important;
+}
+
+@media (max-width: 840px) {
+  .custom-gi-folio .custom-gis-stage { grid-template-columns: 1fr !important; height: auto !important; min-height: 0 !important; }
+  .custom-gi-folio .custom-gis-hero { height: 320px !important; min-height: 320px !important; }
+  .custom-gi-folio .custom-gis-con-canvas { width: 296px !important; height: 296px !important; }
+  .custom-gi-folio .custom-gis-splash { transform: scale(1.28) !important; }
+  .custom-gi-folio .custom-gis-ava { width: 68px !important; height: 68px !important; }
+}
+@media (max-width: 520px) {
+  .custom-gi-folio .custom-gis-hero { height: auto !important; min-height: 0 !important; }
+  .custom-gi-folio .custom-gis-splash-wrap { padding: 0 !important; height: 256px !important; }
+  .custom-gi-folio .custom-gis-splash { transform: scale(1.22) !important; }
+  .custom-gi-folio .custom-gis-arc { position: static !important; width: 100% !important; height: auto !important; }
+  .custom-gi-folio details.custom-gis-cnode { width: 38px !important; height: 38px !important; transform: none !important; }
+  .custom-gi-folio details.custom-gis-cnode .custom-gis-cpop { right: auto !important; left: 50% !important; top: auto !important; bottom: calc(100% + 8px) !important; transform: translateX(-50%) !important; }
+}
+/* === GENSHIN STATUS BAR V2: LARGE PORTRAIT/AVATAR + COMPACT HEIGHT + INTERACTIVE CONSTELLATIONS END === */
 /* === GENSHIN TEYVAT ZOOT 3.0 // SillyTavern Custom CSS END === */

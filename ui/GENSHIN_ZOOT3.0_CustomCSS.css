@@ -1624,4 +1624,432 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 .mes_text .custom-gi-folio summary::marker { content: ""; display: none; }
 .mes_text .custom-gi-folio .custom-gis-screen summary { color: #f6eedc; }
 .mes_text .custom-gi-folio .custom-gi-mail-item[open] > summary ~ .custom-gi-mail-pane { display: flex; }
+/* === GENSHIN ANTI-LEAK SHIELD & COMPACT MAP PINS PATCH START === */
+/* 1. 彻底拦截 Arknights data/_css/user.css 对外层容器与 details / summary / table / p 的高权重跨卡污染 */
+:is(.styled-prose-container, .custom-styled-prose-container, .rili-markdown-renderer, .prose):has(.custom-gi-folio)::before,
+:is(.styled-prose-container, .custom-styled-prose-container, .rili-markdown-renderer, .prose):has(.custom-gi-folio)::after {
+  content: none !important;
+  display: none !important;
+}
+.custom-gi-folio details > summary::before,
+.custom-gi-folio details > summary::after,
+.mes_text .custom-gi-folio details > summary::before,
+.mes_text .custom-gi-folio details > summary::after {
+  content: none !important;
+  display: none !important;
+}
+.custom-gi-folio details,
+.mes_text .custom-gi-folio details {
+  color: var(--ink) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.custom-gi-folio details[open],
+.mes_text .custom-gi-folio details[open] {
+  border-bottom-color: initial;
+}
+.custom-gi-folio details > summary,
+.mes_text .custom-gi-folio details > summary {
+  letter-spacing: normal !important;
+  margin-bottom: 0 !important;
+  border-bottom: none !important;
+  list-style: none !important;
+}
+
+/* 1A. 主模块折叠板 (.custom-gi-panel) 锁定深蓝金顶栏样式 */
+.custom-gi-folio details.custom-gi-panel,
+.mes_text .custom-gi-folio details.custom-gi-panel {
+  background: var(--paper-card) !important;
+  border: 1.5px solid #cab68c !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 10px rgba(74, 58, 30, 0.08) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--ink) !important;
+}
+.custom-gi-folio details.custom-gi-panel > summary,
+.mes_text .custom-gi-folio details.custom-gi-panel > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 9px 14px !important;
+  background: linear-gradient(90deg, #354053 0%, #414d62 100%) !important;
+  color: #f7f0e0 !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  border-bottom: 1.5px solid var(--gold) !important;
+  margin: 0 !important;
+}
+
+/* 1B. 冒险家协会委托卡片 (.custom-pin-note) 锁定上下结构、大图顶置与深墨文案 */
+.custom-gi-folio details.custom-pin-note,
+.mes_text .custom-gi-folio details.custom-pin-note {
+  background: #fcf8ee !important;
+  border: 1.5px solid #bfa678 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 5px 14px rgba(58, 42, 20, 0.15) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--ink) !important;
+}
+.custom-gi-folio details.custom-pin-note > summary,
+.mes_text .custom-gi-folio details.custom-pin-note > summary {
+  display: block !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-size: inherit !important;
+  font-weight: normal !important;
+  gap: 0 !important;
+}
+.custom-gi-folio .custom-pn-cover {
+  position: relative !important;
+  width: 100% !important;
+  height: 126px !important;
+  overflow: hidden !important;
+}
+.custom-gi-folio .custom-pn-badge,
+.custom-gi-folio .custom-pn-reward {
+  white-space: nowrap !important;
+}
+.custom-gi-folio .custom-pn-body {
+  padding: 10px 12px 9px !important;
+  color: var(--ink) !important;
+}
+.custom-gi-folio .custom-pn-body h4 {
+  color: var(--slate-deep) !important;
+  margin: 0 0 5px !important;
+}
+.custom-gi-folio .custom-pn-body p {
+  color: #4f463a !important;
+  font-size: 12.2px !important;
+  line-height: 1.6 !important;
+  margin: 0 0 8px !important;
+}
+.custom-gi-folio .custom-pn-foot {
+  color: var(--ink-muted) !important;
+}
+
+/* 1C. 提瓦特书信左侧信封标签 (.custom-mail-env) 锁定双态字色与零污染 + 修复附赠白图标 */
+.custom-gi-folio details.custom-mail-env,
+.mes_text .custom-gi-folio details.custom-mail-env {
+  background: #fbf7ed !important;
+  border: 1px solid #d5c29d !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #362f26 !important;
+}
+.custom-gi-folio details.custom-mail-env[open],
+.mes_text .custom-gi-folio details.custom-mail-env[open] {
+  background: linear-gradient(90deg, #364154 0%, #445168 100%) !important;
+  border-color: var(--gold) !important;
+  color: #fbf3e2 !important;
+}
+.custom-gi-folio details.custom-mail-env > summary,
+.mes_text .custom-gi-folio details.custom-mail-env > summary {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 8px 9px !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 12.6px !important;
+  font-weight: 700 !important;
+}
+.custom-gi-folio details.custom-mail-env > summary b {
+  color: #2f2820 !important;
+  display: block;
+}
+.custom-gi-folio details.custom-mail-env > summary small {
+  color: #776a56 !important;
+  display: block;
+  font-weight: 500;
+}
+.custom-gi-folio details.custom-mail-env[open] > summary b {
+  color: #fff6e2 !important;
+}
+.custom-gi-folio details.custom-mail-env[open] > summary small {
+  color: #e4cfa0 !important;
+}
+.custom-gi-folio .custom-attach-chip {
+  color: #383026 !important;
+}
+.custom-gi-folio .custom-attach-chip img[src$="/mail.png"],
+.custom-gi-folio .custom-attach-chip img[src*="icons/mail.png"] {
+  filter: brightness(0.32) sepia(0.75) hue-rotate(8deg) saturate(2.2) !important;
+}
+
+/* 1D. 地脉记忆档案库 (.custom-mem-sec) & 思维链子折 (.custom-cot-sub) & 表格锁定深墨高对比 */
+.custom-gi-folio details.custom-mem-sec,
+.mes_text .custom-gi-folio details.custom-mem-sec {
+  background: #fcf9f2 !important;
+  border: 1px solid #d4c09b !important;
+  border-left: 3.5px solid var(--slate) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--ink) !important;
+}
+.custom-gi-folio details.custom-mem-sec > summary,
+.mes_text .custom-gi-folio details.custom-mem-sec > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 7px 12px !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  color: var(--slate-deep) !important;
+  background: #f4ecda !important;
+  border-bottom: 1px solid #e3d5b8 !important;
+}
+.custom-gi-folio details.custom-mem-sec:not([open]) > summary {
+  border-bottom: none !important;
+}
+.custom-gi-folio details.custom-cot-sub,
+.mes_text .custom-gi-folio details.custom-cot-sub {
+  background: #fcf9f2 !important;
+  border: 1px solid #d5c3a1 !important;
+  border-left: 3.5px solid var(--gold-deep) !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--ink) !important;
+}
+.custom-gi-folio details.custom-cot-sub > summary,
+.mes_text .custom-gi-folio details.custom-cot-sub > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 6px 12px !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: var(--slate-deep) !important;
+  background: #f5eedf !important;
+  border-bottom: none !important;
+}
+.custom-gi-folio .custom-mem-pre,
+.custom-gi-folio details.custom-cot-sub pre {
+  color: #3a3228 !important;
+  background: #fcf9f2 !important;
+}
+.custom-gi-folio table.custom-gi-tbl {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+  background: #fcf9f2 !important;
+}
+.custom-gi-folio table.custom-gi-tbl th {
+  background: #f5eedf !important;
+  color: #7d5f2c !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  border-bottom: 1px solid #dfd0b4 !important;
+  border-top: none !important;
+  padding: 7px 10px !important;
+}
+.custom-gi-folio table.custom-gi-tbl td {
+  color: #363028 !important;
+  border-top: 1px solid #e6dac2 !important;
+  border-bottom: none !important;
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+/* 1E. 方案1 实机命座展厅矮化三折叠栏 (.custom-gis-story) 防 Arknights 污染 */
+.custom-gi-folio details.custom-gis-story,
+.mes_text .custom-gi-folio details.custom-gis-story {
+  border: 1px solid rgba(211, 188, 142, 0.24) !important;
+  border-radius: 7px !important;
+  background: rgba(20, 22, 32, 0.72) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #e8e0cf !important;
+}
+.custom-gi-folio details.custom-gis-story > summary,
+.mes_text .custom-gi-folio details.custom-gis-story > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 5px 11px !important;
+  margin: 0 !important;
+  min-height: 32px !important;
+  color: #f6eedc !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+.custom-gi-folio details.custom-gis-story[open] > summary {
+  border-bottom: 1px solid rgba(211, 188, 142, 0.22) !important;
+}
+
+/* 2. 全景舆图锚点重构：原神实机紧凑圆形头像标 + 悬停展开完整动态 + 同地标水平居中排布（彻底根治叠加遮挡！） */
+.custom-gi-folio .custom-map-pins-layer {
+  overflow: visible !important;
+}
+.custom-gi-folio .custom-map-pin-player {
+  z-index: 18 !important;
+  gap: 2px !important;
+  pointer-events: auto !important;
+  transition: transform .18s ease;
+}
+.custom-gi-folio .custom-map-pin-player:hover {
+  z-index: 88 !important;
+}
+.custom-gi-folio .custom-map-pin-player .custom-mp-lbl {
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  max-width: 126px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
+}
+.custom-gi-folio .custom-map-pin-player:hover .custom-mp-lbl {
+  max-width: 260px !important;
+}
+
+/* 角色锚点：由 260px 宽巨型长条改为 36px 紧凑圆头像标 + 精简短名，悬停弹出完整地点动态气泡 */
+.custom-gi-folio .custom-map-pin-npc {
+  position: absolute !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 20 !important;
+  transition: transform .18s ease, z-index 0s;
+}
+.custom-gi-folio .custom-map-pin-npc:hover {
+  z-index: 95 !important;
+}
+.custom-gi-folio .custom-map-pin-npc .custom-mp-ring {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  padding: 1.5px !important;
+  background: linear-gradient(145deg, #f6e2b3, #b58d46) !important;
+  box-shadow: 0 3px 10px rgba(10, 14, 24, 0.62), 0 0 0 1.5px rgba(24, 30, 44, 0.85) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.custom-gi-folio .custom-map-pin-npc:hover .custom-mp-ring {
+  transform: scale(1.14) !important;
+  box-shadow: 0 0 0 2px #fff2ce, 0 6px 16px rgba(0, 0, 0, 0.68) !important;
+}
+.custom-gi-folio .custom-map-pin-npc .custom-mp-ring img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  border: none !important;
+  display: block !important;
+}
+.custom-gi-folio .custom-map-pin-npc .custom-mp-ring .custom-gi-mono {
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 10px !important;
+  border: none !important;
+}
+.custom-gi-folio .custom-map-pin-npc .custom-mp-name {
+  display: inline-block !important;
+  padding: 0 6px !important;
+  line-height: 15px !important;
+  border-radius: 999px !important;
+  background: rgba(24, 30, 44, 0.90) !important;
+  border: 1px solid rgba(218, 188, 128, 0.72) !important;
+  color: #f8f1e0 !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  max-width: 64px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+}
+.custom-gi-folio .custom-map-pin-npc .custom-mp-tip {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: calc(100% + 7px) !important;
+  transform: translate(-50%, 4px) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(20, 26, 38, 0.96) !important;
+  border: 1.2px solid #ebd5a6 !important;
+  color: #f7f0e0 !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease !important;
+  z-index: 98 !important;
+}
+.custom-gi-folio .custom-map-pin-npc .custom-mp-tip b {
+  color: #f5d896 !important;
+}
+.custom-gi-folio .custom-map-pin-npc:hover .custom-mp-tip {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-50%, 0) !important;
+}
+
+/* 兼容旧消息里未拆分的 <span>角色·地点</span> 结构（确保老聊天记录也立刻收紧不遮挡！） */
+.custom-gi-folio .custom-map-pin-npc > span:not(.custom-mp-name):not(.custom-mp-tip) {
+  display: inline-block !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+  background: rgba(24, 30, 44, 0.90) !important;
+  border: 1px solid rgba(218, 188, 128, 0.72) !important;
+  color: #f8f1e0 !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  max-width: 72px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.custom-gi-folio .custom-map-pin-npc:hover > span:not(.custom-mp-name):not(.custom-mp-tip) {
+  max-width: 280px !important;
+}
+
+/* 同地标 1~4 名同行角色：居中水平排布于用户箭头正上方（互不重叠、绝不挡用户标！） */
+.custom-gi-folio .custom-map-pin-npc.custom-slot-0 { transform: translate(-50%, -50%) !important; }
+.custom-gi-folio .custom-map-pin-npc.custom-slot-1 { transform: translate(calc(-50% - 28px), calc(-50% - 56px)) !important; }
+.custom-gi-folio .custom-map-pin-npc.custom-slot-2 { transform: translate(calc(-50% + 28px), calc(-50% - 56px)) !important; }
+.custom-gi-folio .custom-map-pin-npc.custom-slot-3 { transform: translate(calc(-50% - 82px), calc(-50% - 56px)) !important; }
+.custom-gi-folio .custom-map-pin-npc.custom-slot-4 { transform: translate(calc(-50% + 82px), calc(-50% - 56px)) !important; }
+.custom-gi-folio .custom-map-pin-npc.custom-slot-1::after,
+.custom-gi-folio .custom-map-pin-npc.custom-slot-2::after,
+.custom-gi-folio .custom-map-pin-npc.custom-slot-3::after,
+.custom-gi-folio .custom-map-pin-npc.custom-slot-4::after {
+  content: none !important;
+  display: none !important;
+}
+/* === GENSHIN ANTI-LEAK SHIELD & COMPACT MAP PINS PATCH END === */
 /* === GENSHIN TEYVAT ZOOT 3.0 // SillyTavern Custom CSS END === */

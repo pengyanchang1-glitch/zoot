@@ -2793,7 +2793,11 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   .custom-gi-folio .custom-map-pin-quest:hover .custom-mq-tag { max-width: 180px !important; }
 }
 
-/* ── B. 冒险家协会 · 每日委托 & 提瓦特坊间论坛面板 V3（彻底封杀 user.css 污染！）── */
+/* ── B. 冒险家协会 · 每日委托 & 提瓦特坊间论坛面板 V3（彻底封杀 user.css 污染 + 容器查询手机必单列！）── */
+.custom-gi-folio #s-board,
+.custom-gi-folio .custom-gi-panel:has(.custom-board-wood) {
+  container-type: inline-size !important;
+}
 .custom-gi-folio .custom-guild-banner {
   display: flex !important;
   align-items: center !important;
@@ -3027,6 +3031,27 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 }
 .custom-gi-folio .custom-pn-rep-txt { color: #3d3428 !important; word-break: break-word !important; }
 
+@container (max-width: 620px) {
+  .custom-gi-folio .custom-board-wood {
+    grid-template-columns: 1fr !important;
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  .custom-gi-folio .custom-guild-banner {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  .custom-gi-folio .custom-gb-right {
+    align-items: flex-start !important;
+    width: 100% !important;
+  }
+  .custom-gi-folio .custom-gb-cats {
+    justify-content: flex-start !important;
+  }
+  .custom-gi-folio .custom-pn-cover {
+    height: 132px !important;
+  }
+}
 @media (max-width: 680px) {
   .custom-gi-folio .custom-board-wood { grid-template-columns: 1fr !important; padding: 10px !important; gap: 10px !important; }
   .custom-gi-folio .custom-gb-right { align-items: flex-start !important; width: 100% !important; }

@@ -3150,9 +3150,12 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 }
 .mes_text .custom-gi-folio .custom-mail-rule br { display: inline !important; }
 
-/* 2. 全卷基础行距与段距精调（修复 .mes_text p margin-bottom:11px 叠加 flex gap 造成 24px~36px 过宽断层） */
+/* 2. 全卷字体族升级（改用支持原生 500 Medium 字重的 Noto Sans SC / PingFang SC，彻底解决 Microsoft YaHei UI 无 500 字重导致正文发细的问题） */
 .mes_text .custom-gi-folio,
 .custom-gi-folio {
+  font-family: "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  font-weight: 500 !important;
+  -webkit-font-smoothing: antialiased;
   line-height: 1.56 !important;
   gap: 7px !important;
 }
@@ -3163,7 +3166,7 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   margin-bottom: 0 !important;
 }
 
-/* 3. 正文剧场阅读韵律：行距 1.92 -> 1.66，段距 24px -> 7px，对话气泡上下留白 36px -> 11px */
+/* 3. 正文剧场阅读韵律：厚实清晰的 500 Medium 字重 + 深墨色 + 行距 1.66 + 段距 7px */
 .custom-gi-folio .custom-story-sheet {
   padding: 18px 24px !important;
   gap: 7px !important;
@@ -3171,10 +3174,12 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 .mes_text .custom-gi-folio p.custom-story-p,
 .custom-gi-folio p.custom-story-p {
   margin: 0 !important;
-  font-size: 14.4px !important;
+  font-family: "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
   line-height: 1.66 !important;
-  letter-spacing: 0.012em !important;
-  color: #352f27 !important;
+  letter-spacing: 0.014em !important;
+  color: #29221b !important;
 }
 .custom-gi-folio .custom-gi-dlg {
   margin: 4px 0 !important;
@@ -3191,13 +3196,15 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   line-height: 1.3 !important;
 }
 .custom-gi-folio .custom-gi-dlg-txt {
+  font-weight: 600 !important;
   line-height: 1.52 !important;
 }
 
-/* 4. 状态栏展厅、委托布告板、书信、舆图底栏与记忆仓统一收紧行距 */
+/* 4. 状态栏展厅、委托布告板、书信、舆图底栏与记忆仓统一 500 字重 + 紧凑行距 */
 .custom-gi-folio .custom-gis-zrow {
   padding: 4px 9px !important;
   line-height: 1.42 !important;
+  font-weight: 500 !important;
 }
 .custom-gi-folio .custom-gis-sbody {
   padding: 6px 12px 8px !important;
@@ -3207,31 +3214,45 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   gap: 1.5px !important;
 }
 .custom-gi-folio .custom-gis-srow span {
+  font-weight: 500 !important;
   line-height: 1.52 !important;
 }
 .custom-gi-folio .custom-pn-body p {
   margin: 0 !important;
+  font-weight: 500 !important;
+  color: #362e24 !important;
   line-height: 1.46 !important;
 }
-.custom-gi-folio .custom-pn-rep {
+.custom-gi-folio .custom-pn-rep,
+.custom-gi-folio .custom-pn-rep-txt {
+  font-weight: 500 !important;
   line-height: 1.42 !important;
 }
 .custom-gi-folio .custom-mail-bubble {
+  font-weight: 500 !important;
+  color: #2c251d !important;
   line-height: 1.48 !important;
   padding: 7px 12px !important;
 }
 .custom-gi-folio .custom-sd-env {
+  font-weight: 500 !important;
   line-height: 1.48 !important;
 }
 .custom-gi-folio table.custom-gi-tbl td {
   padding: 5.5px 9px !important;
+  font-weight: 500 !important;
+  color: #2b241c !important;
   line-height: 1.46 !important;
 }
-.custom-gi-folio .custom-mem-pre {
+.custom-gi-folio .custom-mem-pre,
+.custom-gi-folio details.custom-cot-sub pre {
+  font-family: "Noto Sans SC", "PingFang SC", Consolas, monospace !important;
+  font-weight: 500 !important;
   line-height: 1.5 !important;
 }
 .custom-gi-folio .custom-arc-kv,
 .custom-gi-folio .custom-priv-item {
+  font-weight: 500 !important;
   line-height: 1.48 !important;
   padding-top: 4px !important;
   padding-bottom: 4px !important;

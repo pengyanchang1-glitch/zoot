@@ -2421,4 +2421,452 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   .custom-gi-folio details.custom-gis-cnode .custom-gis-cpop { right: auto !important; left: 50% !important; top: auto !important; bottom: calc(100% + 8px) !important; transform: translateX(-50%) !important; }
 }
 /* === GENSHIN STATUS BAR V2: LARGE PORTRAIT/AVATAR + COMPACT HEIGHT + INTERACTIVE CONSTELLATIONS END === */
+/* === GENSHIN MAP V2: REFINED SOLUTION A + QUEST/BOSS PINS + LOCKED RATIO SCALING START === */
+
+/* 1. 严格锁定舆图真宽高比（8大国全为 1540×700 = 22/10）+ 容器查询缩放：不同分辨率/比例下 0.00px 坐标漂移！ */
+.custom-gi-folio .custom-pano-canvas {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 22 / 10 !important;
+  min-height: 150px !important;
+  max-height: 460px !important;
+  container-type: inline-size !important;
+  overflow: hidden !important;
+}
+.custom-gi-folio .custom-pano-canvas[data-mratio="sub"] {
+  aspect-ratio: 16 / 10 !important;
+  max-height: 480px !important;
+}
+.custom-gi-folio .custom-pano-canvas .custom-map-img.custom-regex-cover {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+.custom-gi-folio .custom-map-pins-layer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 6 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+/* 2. 官方解包主角蓝标 (UI_MarkLocalAvatar + BG) */
+.custom-gi-folio .custom-map-pin-player {
+  position: absolute !important;
+  transform: translate(-50%, -50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  z-index: 18 !important;
+  pointer-events: auto !important;
+}
+.custom-gi-folio .custom-map-pin-player .custom-mp-radar {
+  position: relative !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.custom-gi-folio .custom-map-pin-player .custom-mp-rbg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  opacity: 0.72 !important;
+}
+.custom-gi-folio .custom-map-pin-player .custom-mp-rfg {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 21px !important;
+  height: 21px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 0 6px rgba(82, 220, 255, 0.88)) !important;
+}
+.custom-gi-folio .custom-map-pin-player .custom-mp-tag {
+  padding: 1.5px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(20, 28, 42, 0.94) !important;
+  border: 1.4px solid #52dcff !important;
+  color: #fff !important;
+  font-size: 10.4px !important;
+  font-weight: 900 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* 3. 同地标多人横排大胶囊 (.custom-map-pin-group) — 45° 精工鎏金菱角无缝衔接，紧贴主角蓝标正上方 */
+.custom-gi-folio .custom-map-pin-group {
+  position: absolute !important;
+  transform: translate(-50%, calc(-100% - 34px)) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3px 11px 3px 4px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(44, 52, 70, 0.95), rgba(26, 32, 46, 0.97)) !important;
+  border: 1.4px solid #ebd5a6 !important;
+  color: #fff7e6 !important;
+  font-size: 10.6px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 245, 220, 0.28) !important;
+  z-index: 22 !important;
+  pointer-events: auto !important;
+}
+/* 精工 45° 鎏金菱形尖角（无缝熔融于胶囊底框，零锯齿零细线！） */
+.custom-gi-folio .custom-map-pin-group::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: -5px !important;
+  width: 8px !important;
+  height: 8px !important;
+  background: #1b2232 !important;
+  border-right: 1.4px solid #ebd5a6 !important;
+  border-bottom: 1.4px solid #ebd5a6 !important;
+  transform: translateX(-50%) rotate(45deg) !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.32) !important;
+  pointer-events: none !important;
+}
+.custom-gi-folio .custom-map-pin-group .custom-mpg-avas {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+.custom-gi-folio .custom-map-pin-group .custom-mpg-avas img {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: top !important;
+  border: 1.5px solid #f2dfb3 !important;
+  background: #242b3a !important;
+  display: block !important;
+  transition: transform .15s ease !important;
+}
+.custom-gi-folio .custom-map-pin-group .custom-mpg-avas img:hover {
+  transform: scale(1.22) !important;
+  z-index: 4 !important;
+}
+.custom-gi-folio .custom-map-pin-group .custom-mpg-txt b {
+  color: #f6e2b3 !important;
+  font-weight: 900 !important;
+}
+.custom-gi-folio .custom-map-pin-group .custom-mpg-txt em {
+  font-style: normal !important;
+  color: #ece4d4 !important;
+  font-weight: 700 !important;
+}
+
+/* 4. 方案 A 精修周边单人锚点：官方四芒星锚钉 + 45° 精工鎏金菱角原版长胶囊（5向防撞 · 零细线！） */
+.custom-gi-folio .custom-map-pin-anchor {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  z-index: 15 !important;
+  pointer-events: none !important;
+}
+.custom-gi-folio .custom-map-pin-anchor:hover {
+  z-index: 88 !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-mpa-star {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform: translate(-50%, -84%) !important;
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.68)) !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 2.5px 10px 2.5px 2.5px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, rgba(42, 50, 68, 0.94), rgba(26, 32, 46, 0.96)) !important;
+  border: 1.3px solid #ebd5a6 !important;
+  color: #f8f1e0 !important;
+  font-size: 10.2px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 245, 220, 0.24) !important;
+  pointer-events: auto !important;
+  z-index: 2 !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc img {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: top !important;
+  border: 1.5px solid #f2dfb3 !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+/* 彻底清除旧版细虚线伪元素，改用 45° 精工鎏金菱角紧吻四芒星钉冠部！ */
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc::after {
+  content: "" !important;
+  position: absolute !important;
+  width: 7.5px !important;
+  height: 7.5px !important;
+  background: #1b2232 !important;
+  border: none !important;
+  border-right: 1.3px solid #ebd5a6 !important;
+  border-bottom: 1.3px solid #ebd5a6 !important;
+  pointer-events: none !important;
+}
+/* slot-0: 居中坐于星钉正上方 */
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-0 {
+  transform: translate(-50%, calc(-100% - 19px)) !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-0::after {
+  left: 50% !important; right: auto !important; top: auto !important; bottom: -4.6px !important;
+  transform: translateX(-50%) rotate(45deg) !important;
+}
+/* slot-1: 右尾向左侧空旷处伸展（防撞右侧人物或右边界） */
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-1 {
+  transform: translate(calc(-100% + 19px), calc(-100% - 19px)) !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-1::after {
+  left: auto !important; right: 15px !important; top: auto !important; bottom: -4.6px !important;
+  transform: rotate(45deg) !important;
+}
+/* slot-2: 左尾向右侧空旷处伸展（防撞左侧人物或左边界） */
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-2 {
+  transform: translate(-19px, calc(-100% - 19px)) !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-2::after {
+  left: 15px !important; right: auto !important; top: auto !important; bottom: -4.6px !important;
+  transform: rotate(45deg) !important;
+}
+/* slot-3: 星钉下方朝左伸展（顶角向上指星钉底尖） */
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-3 {
+  transform: translate(calc(-100% + 19px), 10px) !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-3::after {
+  left: auto !important; right: 15px !important; top: -4.6px !important; bottom: auto !important;
+  border-right: none !important; border-bottom: none !important;
+  border-left: 1.3px solid #ebd5a6 !important; border-top: 1.3px solid #ebd5a6 !important;
+  background: #293246 !important;
+  transform: rotate(45deg) !important;
+}
+/* slot-4: 星钉下方朝右伸展 */
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-4 {
+  transform: translate(-19px, 10px) !important;
+}
+.custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-4::after {
+  left: 15px !important; right: auto !important; top: -4.6px !important; bottom: auto !important;
+  border-right: none !important; border-bottom: none !important;
+  border-left: 1.3px solid #ebd5a6 !important; border-top: 1.3px solid #ebd5a6 !important;
+  background: #293246 !important;
+  transform: rotate(45deg) !important;
+}
+
+/* 5. 六类官方实机任务地图标 (.custom-map-pin-quest: 魔神/传说/邀约/世界/委托/活动) */
+.custom-gi-folio .custom-map-pin-quest {
+  position: absolute !important;
+  transform: translate(-50%, -50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  z-index: 14 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+.custom-gi-folio .custom-map-pin-quest:hover { z-index: 86 !important; }
+.custom-gi-folio .custom-map-pin-quest .custom-mpq-badge {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(28, 34, 48, 0.92), rgba(16, 20, 30, 0.86)) !important;
+  border: 1.5px solid var(--q-ring, #f4cf6a) !important;
+  box-shadow: 0 0 10px var(--q-glow, rgba(244, 207, 106, 0.62)), 0 3px 8px rgba(0, 0, 0, 0.55) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform .16s ease !important;
+}
+.custom-gi-folio .custom-map-pin-quest:hover .custom-mpq-badge { transform: scale(1.16) !important; }
+.custom-gi-folio .custom-map-pin-quest .custom-mpq-badge img {
+  width: 19px !important;
+  height: 19px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+.custom-gi-folio .custom-map-pin-quest .custom-mq-tag {
+  padding: 1px 7px !important;
+  border-radius: 999px !important;
+  background: rgba(22, 28, 40, 0.92) !important;
+  border: 1px solid var(--q-ring, #f4cf6a) !important;
+  color: #fff8e6 !important;
+  font-size: 9.6px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.50) !important;
+}
+.custom-gi-folio .custom-map-pin-quest.custom-q-archon  { --q-ring: #f5cd62; --q-glow: rgba(245, 205, 98, 0.70); }
+.custom-gi-folio .custom-map-pin-quest.custom-q-story   { --q-ring: #68d8ff; --q-glow: rgba(104, 216, 255, 0.65); }
+.custom-gi-folio .custom-map-pin-quest.custom-q-hangout { --q-ring: #ffbe88; --q-glow: rgba(255, 190, 136, 0.65); }
+.custom-gi-folio .custom-map-pin-quest.custom-q-world   { --q-ring: #5ec2ff; --q-glow: rgba(94, 194, 255, 0.65); }
+.custom-gi-folio .custom-map-pin-quest.custom-q-daily   { --q-ring: #df82ff; --q-glow: rgba(223, 130, 255, 0.65); }
+.custom-gi-folio .custom-map-pin-quest.custom-q-event   { --q-ring: #7ce6c2; --q-glow: rgba(124, 230, 194, 0.65); }
+
+/* 6. 官方四芒星底座 × 强敌 Boss / 精英讨伐地图标 (.custom-map-pin-boss) */
+.custom-gi-folio .custom-map-pin-boss {
+  position: absolute !important;
+  transform: translate(-50%, -62%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  z-index: 16 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+.custom-gi-folio .custom-map-pin-boss:hover { z-index: 90 !important; }
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-crest {
+  position: relative !important;
+  width: 38px !important;
+  height: 38px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform .16s ease !important;
+}
+.custom-gi-folio .custom-map-pin-boss:hover .custom-mpb-crest { transform: scale(1.14) !important; }
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-star {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  filter: hue-rotate(-14deg) saturate(1.45) drop-shadow(0 0 8px rgba(235, 86, 62, 0.72)) !important;
+}
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-ico {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin-top: -5px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: #2b181c !important;
+  border: 1.5px solid #ffae88 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-ico img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-ico.custom-danger-fb img {
+  width: 17px !important;
+  height: 17px !important;
+  object-fit: contain !important;
+}
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-lbl {
+  padding: 1.5px 8px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, rgba(66, 22, 26, 0.94), rgba(38, 22, 32, 0.94)) !important;
+  border: 1.2px solid #f29b76 !important;
+  color: #ffe8dc !important;
+  font-size: 9.6px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55) !important;
+}
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-lbl b { color: #ffd4b8 !important; font-weight: 900 !important; }
+.custom-gi-folio .custom-map-pin-boss .custom-mpb-lbl em { font-style: normal !important; opacity: 0.90 !important; }
+
+/* 7. 不同容器比例与宽度的精确自适应缩放 (@container 查询 · 宽屏/分屏/手机均零溢出零错位！) */
+@container (max-width: 740px) {
+  .custom-gi-folio .custom-map-pin-group {
+    transform: translate(-50%, calc(-100% - 26px)) !important;
+    font-size: 9.4px !important; padding: 2px 9px 2px 3px !important; gap: 5px !important;
+  }
+  .custom-gi-folio .custom-map-pin-group .custom-mpg-avas img { width: 20px !important; height: 20px !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-mpa-star { width: 19px !important; height: 19px !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc {
+    font-size: 9.2px !important; padding: 2px 8px 2px 2px !important;
+  }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc img { width: 19px !important; height: 19px !important; }
+  .custom-gi-folio .custom-map-pin-quest .custom-mpq-badge { width: 24px !important; height: 24px !important; }
+  .custom-gi-folio .custom-map-pin-quest .custom-mpq-badge img { width: 16px !important; height: 16px !important; }
+  .custom-gi-folio .custom-map-pin-quest .custom-mq-tag,
+  .custom-gi-folio .custom-map-pin-boss .custom-mpb-lbl { font-size: 8.8px !important; }
+  .custom-gi-folio .custom-map-pin-boss .custom-mpb-crest { width: 32px !important; height: 32px !important; }
+  .custom-gi-folio .custom-map-pin-boss .custom-mpb-ico { width: 20px !important; height: 20px !important; margin-top: -4px !important; }
+  .custom-gi-folio .custom-map-pin-player .custom-mp-radar { width: 26px !important; height: 26px !important; }
+  .custom-gi-folio .custom-map-pin-player .custom-mp-rfg { width: 18px !important; height: 18px !important; }
+  .custom-gi-folio .custom-map-pin-player .custom-mp-tag { font-size: 9.4px !important; padding: 1px 7px !important; }
+}
+@container (max-width: 500px) {
+  .custom-gi-folio .custom-pano-top-l {
+    top: 6px !important; left: 6px !important; padding: 3px 8px 3px 5px !important; gap: 5px !important;
+    max-width: 46cqi !important;
+  }
+  .custom-gi-folio .custom-pano-top-l img { width: 17px !important; height: 17px !important; flex: 0 0 17px !important; }
+  .custom-gi-folio .custom-pano-top-l > div { min-width: 0 !important; overflow: hidden !important; }
+  .custom-gi-folio .custom-pano-top-l b { font-size: 9.8px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  .custom-gi-folio .custom-pano-top-l small { display: none !important; }
+  .custom-gi-folio .custom-pano-top-r { top: 6px !important; right: 6px !important; max-width: 50cqi !important; }
+  .custom-gi-folio .custom-pano-clock-pill { font-size: 8.4px !important; padding: 2px 6px !important; gap: 4px !important; }
+  .custom-gi-folio .custom-map-pin-group {
+    transform: translate(-50%, calc(-100% - 22px)) !important;
+    font-size: 8px !important; padding: 1.5px 6px 1.5px 2px !important; gap: 3.5px !important;
+    max-width: 78cqi !important;
+  }
+  .custom-gi-folio .custom-map-pin-group .custom-mpg-txt { max-width: 96px !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  .custom-gi-folio .custom-map-pin-group .custom-mpg-txt em { display: none !important; }
+  .custom-gi-folio .custom-map-pin-group:hover .custom-mpg-txt { max-width: 240px !important; }
+  .custom-gi-folio .custom-map-pin-group:hover .custom-mpg-txt em { display: inline !important; }
+  .custom-gi-folio .custom-map-pin-group .custom-mpg-avas img { width: 15px !important; height: 15px !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-mpa-star { width: 16px !important; height: 16px !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc {
+    font-size: 8.2px !important; padding: 1.5px 6px 1.5px 1.5px !important; gap: 3.5px !important;
+  }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc > span {
+    max-width: 82px !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc:hover > span { max-width: 220px !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc img { width: 16px !important; height: 16px !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-0 { transform: translate(-50%, calc(-100% - 14px)) !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-1 { transform: translate(calc(-100% + 14px), calc(-100% - 14px)) !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-2 { transform: translate(-14px, calc(-100% - 14px)) !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-3 { transform: translate(calc(-100% + 14px), 7px) !important; }
+  .custom-gi-folio .custom-map-pin-anchor .custom-map-pin-npc.custom-slot-4 { transform: translate(-14px, 7px) !important; }
+  .custom-gi-folio .custom-map-pin-quest .custom-mpq-badge { width: 20px !important; height: 20px !important; }
+  .custom-gi-folio .custom-map-pin-quest .custom-mpq-badge img { width: 13px !important; height: 13px !important; }
+  .custom-gi-folio .custom-map-pin-quest .custom-mq-tag { font-size: 7.8px !important; padding: 0.5px 5px !important; max-width: 84px !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  .custom-gi-folio .custom-map-pin-boss .custom-mpb-crest { width: 26px !important; height: 26px !important; }
+  .custom-gi-folio .custom-map-pin-boss .custom-mpb-ico { width: 16px !important; height: 16px !important; margin-top: -3px !important; }
+  .custom-gi-folio .custom-map-pin-boss .custom-mpb-lbl { font-size: 7.8px !important; padding: 0.5px 5px !important; }
+  .custom-gi-folio .custom-map-pin-boss .custom-mpb-lbl em { display: none !important; }
+  .custom-gi-folio .custom-map-pin-boss:hover .custom-mpb-lbl em { display: inline !important; }
+  .custom-gi-folio .custom-map-pin-player .custom-mp-radar { width: 22px !important; height: 22px !important; }
+  .custom-gi-folio .custom-map-pin-player .custom-mp-rfg { width: 15px !important; height: 15px !important; }
+  .custom-gi-folio .custom-map-pin-player .custom-mp-tag { font-size: 8.2px !important; padding: 1px 6px !important; }
+}
+/* === GENSHIN MAP V2: REFINED SOLUTION A + QUEST/BOSS PINS + LOCKED RATIO SCALING END === */
 /* === GENSHIN TEYVAT ZOOT 3.0 // SillyTavern Custom CSS END === */

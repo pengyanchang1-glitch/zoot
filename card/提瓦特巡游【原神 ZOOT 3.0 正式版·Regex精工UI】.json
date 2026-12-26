@@ -2306,7 +2306,7 @@
           "id": "8a008d6a-a64d-581d-8f1c-d0564cadb3b3",
           "scriptName": "GI30-0132 舆图角色像锚点 [GI_CHAR_PIN]",
           "findRegex": "/^\\[GI_CHAR_PIN:\\s*([^|\\]]+?)\\s*\\|\\s*([^|\\]]+?)\\s*\\|\\s*(\\d+(?:\\.\\d+)?)\\s*%?\\s*[,，]\\s*(\\d+(?:\\.\\d+)?)\\s*%?\\s*\\|\\s*([0-4])\\s*\\]\\r?$/gm",
-          "replaceString": "<div class=\"map-pin-npc slot-$5\" style=\"left:$3%;top:$4%\" title=\"$1\"><div class=\"mp-ring\"><img data-gi-ava=\"$1\" src=\"\" data-gi-meta=\"$2\" alt=\"$1\" /></div><span class=\"mp-name\">$1</span><span class=\"mp-tip\"><b>$1</b><span class=\"gi-pin-id\"> · $2</span></span></div>",
+          "replaceString": "<div class=\"map-pin-npc slot-$5\" style=\"left:$3%;top:$4%\"><img data-gi-ava=\"$1\" src=\"\" data-gi-meta=\"$2\" alt=\"$1\" /><span>$1<span class=\"gi-pin-id\"> · $2</span></span></div>",
           "trimStrings": [],
           "placement": [
             2

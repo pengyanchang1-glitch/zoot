@@ -1896,160 +1896,21 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   border-bottom: 1px solid rgba(211, 188, 142, 0.22) !important;
 }
 
-/* 2. 全景舆图锚点重构：原神实机紧凑圆形头像标 + 悬停展开完整动态 + 同地标水平居中排布（彻底根治叠加遮挡！） */
+/* 2. 全景舆图锚点：恢复原版横排金边胶囊样式（保留悬停置顶，防明日方舟覆盖） */
 .custom-gi-folio .custom-map-pins-layer {
   overflow: visible !important;
 }
-.custom-gi-folio .custom-map-pin-player {
-  z-index: 18 !important;
-  gap: 2px !important;
-  pointer-events: auto !important;
-  transition: transform .18s ease;
-}
-.custom-gi-folio .custom-map-pin-player:hover {
-  z-index: 88 !important;
-}
-.custom-gi-folio .custom-map-pin-player .custom-mp-lbl {
-  font-size: 10px !important;
-  padding: 2px 8px !important;
-  max-width: 126px !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45) !important;
-}
-.custom-gi-folio .custom-map-pin-player:hover .custom-mp-lbl {
-  max-width: 260px !important;
-}
-
-/* 角色锚点：由 260px 宽巨型长条改为 36px 紧凑圆头像标 + 精简短名，悬停弹出完整地点动态气泡 */
 .custom-gi-folio .custom-map-pin-npc {
-  position: absolute !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 2px !important;
-  padding: 0 !important;
-  border: none !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
   pointer-events: auto !important;
-  cursor: pointer !important;
-  z-index: 20 !important;
-  transition: transform .18s ease, z-index 0s;
+  transition: transform .16s ease, box-shadow .16s ease;
 }
 .custom-gi-folio .custom-map-pin-npc:hover {
-  z-index: 95 !important;
+  z-index: 88 !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.58) !important;
 }
-.custom-gi-folio .custom-map-pin-npc .custom-mp-ring {
-  width: 30px !important;
-  height: 30px !important;
-  border-radius: 50% !important;
-  padding: 1.5px !important;
-  background: linear-gradient(145deg, #f6e2b3, #b58d46) !important;
-  box-shadow: 0 3px 10px rgba(10, 14, 24, 0.62), 0 0 0 1.5px rgba(24, 30, 44, 0.85) !important;
-  overflow: hidden !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  transition: transform .18s ease, box-shadow .18s ease;
-}
-.custom-gi-folio .custom-map-pin-npc:hover .custom-mp-ring {
-  transform: scale(1.14) !important;
-  box-shadow: 0 0 0 2px #fff2ce, 0 6px 16px rgba(0, 0, 0, 0.68) !important;
-}
-.custom-gi-folio .custom-map-pin-npc .custom-mp-ring img {
-  width: 100% !important;
-  height: 100% !important;
-  border-radius: 50% !important;
-  object-fit: cover !important;
-  object-position: top center !important;
-  border: none !important;
-  display: block !important;
-}
-.custom-gi-folio .custom-map-pin-npc .custom-mp-ring .custom-gi-mono {
-  width: 100% !important;
-  height: 100% !important;
-  font-size: 10px !important;
-  border: none !important;
-}
-.custom-gi-folio .custom-map-pin-npc .custom-mp-name {
-  display: inline-block !important;
-  padding: 0 6px !important;
-  line-height: 15px !important;
-  border-radius: 999px !important;
-  background: rgba(24, 30, 44, 0.90) !important;
-  border: 1px solid rgba(218, 188, 128, 0.72) !important;
-  color: #f8f1e0 !important;
-  font-size: 9.5px !important;
-  font-weight: 800 !important;
-  white-space: nowrap !important;
-  max-width: 64px !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
-}
-.custom-gi-folio .custom-map-pin-npc .custom-mp-tip {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: calc(100% + 7px) !important;
-  transform: translate(-50%, 4px) !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  padding: 4px 10px !important;
-  border-radius: 999px !important;
-  background: rgba(20, 26, 38, 0.96) !important;
-  border: 1.2px solid #ebd5a6 !important;
-  color: #f7f0e0 !important;
-  font-size: 10.5px !important;
-  font-weight: 700 !important;
-  white-space: nowrap !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
-  transition: opacity .16s ease, transform .16s ease, visibility .16s ease !important;
-  z-index: 98 !important;
-}
-.custom-gi-folio .custom-map-pin-npc .custom-mp-tip b {
-  color: #f5d896 !important;
-}
-.custom-gi-folio .custom-map-pin-npc:hover .custom-mp-tip {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translate(-50%, 0) !important;
-}
-
-/* 兼容旧消息里未拆分的 <span>角色·地点</span> 结构（确保老聊天记录也立刻收紧不遮挡！） */
-.custom-gi-folio .custom-map-pin-npc > span:not(.custom-mp-name):not(.custom-mp-tip) {
-  display: inline-block !important;
-  padding: 1px 6px !important;
-  border-radius: 999px !important;
-  background: rgba(24, 30, 44, 0.90) !important;
-  border: 1px solid rgba(218, 188, 128, 0.72) !important;
-  color: #f8f1e0 !important;
-  font-size: 9.5px !important;
-  font-weight: 800 !important;
-  max-width: 72px !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-  white-space: nowrap !important;
-}
-.custom-gi-folio .custom-map-pin-npc:hover > span:not(.custom-mp-name):not(.custom-mp-tip) {
-  max-width: 280px !important;
-}
-
-/* 同地标 1~4 名同行角色：居中水平排布于用户箭头正上方（互不重叠、绝不挡用户标！） */
-.custom-gi-folio .custom-map-pin-npc.custom-slot-0 { transform: translate(-50%, -50%) !important; }
-.custom-gi-folio .custom-map-pin-npc.custom-slot-1 { transform: translate(calc(-50% - 28px), calc(-50% - 56px)) !important; }
-.custom-gi-folio .custom-map-pin-npc.custom-slot-2 { transform: translate(calc(-50% + 28px), calc(-50% - 56px)) !important; }
-.custom-gi-folio .custom-map-pin-npc.custom-slot-3 { transform: translate(calc(-50% - 82px), calc(-50% - 56px)) !important; }
-.custom-gi-folio .custom-map-pin-npc.custom-slot-4 { transform: translate(calc(-50% + 82px), calc(-50% - 56px)) !important; }
-.custom-gi-folio .custom-map-pin-npc.custom-slot-1::after,
-.custom-gi-folio .custom-map-pin-npc.custom-slot-2::after,
-.custom-gi-folio .custom-map-pin-npc.custom-slot-3::after,
-.custom-gi-folio .custom-map-pin-npc.custom-slot-4::after {
-  content: none !important;
-  display: none !important;
+.custom-gi-folio .custom-map-pin-player {
+  pointer-events: auto !important;
+  z-index: 12 !important;
 }
 /* === GENSHIN ANTI-LEAK SHIELD & COMPACT MAP PINS PATCH END === */
 /* === GENSHIN COMBAT STATUS BAR (BOSS_BAR / ENEMY_BAR) START === */

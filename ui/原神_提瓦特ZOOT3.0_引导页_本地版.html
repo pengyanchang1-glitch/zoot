@@ -3787,10 +3787,10 @@ window.__GI_DATA__={"worldMap":{"hd":"gi_guide_hd/maps/teyvat_world.webp","w":32
       `- 姓名：${name}（性别：${gender}｜种族：${race}）`,
       `- 身份定位：${roleTxt}`,
       `- 元素与力量凭证：${elObj.cn} ｜ ${powerSrc}`,
-      `- 官方双标尺战力：后台层级 ${S.tier}/28 ⇄ 前端面板 LV.${uiLv}/12（${tLbl} · ${br.title}）`,
+      `- 官方双标尺战力：后台层级 ${S.tier}/28 ⇄ 前端面板两位纯数字 ${uiLv}（对应 LV.${uiLv}/12 · ${tLbl} · ${br.title}）`,
       `- 随身武装与资产：${assets}`,
       trait ? `- 外貌着装与性格底色：${trait}` : '', '',
-      '■ 剧情切入坐标（请严格按此坐标触发世界书分卷 3 并展开第一幕正文）'
+      '■ 剧情切入坐标（请严格按此坐标触发对应世界书剧情分卷 03A~06 并展开第一幕正文）'
     ];
     if (S.customMode) {
       lines.push(`- 自由起点：${$('inCT').value.trim() || '蒙德城 · 午后'}`);
@@ -3806,11 +3806,11 @@ window.__GI_DATA__={"worldMap":{"hd":"gi_guide_hd/maps/teyvat_world.webp","w":32
     lines.push('', '■ 运行规则、文风渲染与世界树协议开关',
       `- 文学渲染与文风（WRITING_STYLE · 跨回合持久继承）：${stObj.prompt}`,
       '- 活态环境与慢演步速：新地点/跨时段必用 2~3 个独立原子段写活「光影气候 + 标志地标动静 + 背景路人生灵微生态」；单个 [剧情坐标] 驻留 3~8 回合慢演（每轮推进 1~15 分钟，单轮只演局部 1 段，4N 结尾纯陈述句绝不反问甩锅）。',
-      `- 防抢话锁（GI_GUARD · 跨回合持久继承）：${$('optGuard').value}`,
-      `- 正文字数档位：${$('optLen').value}`,
-      `- TEYVAT_ADULT_EXT：${$('optAdult').value}`,
+      `- 防抢话锁（ZOOT_GUARD · 跨回合持久继承）：${$('optGuard').value.includes('开启') ? 'ZOOT_GUARD: 开启（开启防抢话 · 严禁代写主角新言行与心理，玩家本轮原台词仍原字用 »DU| 渲染）' : 'ZOOT_GUARD: 关闭（自然推进互动）'}`,
+      `- 正文字数档位：${$('optLen').value.includes('标准版') ? '标准版（1800~2800纯汉字，»P| 叙述占 ≥60%）' : '【调整正文字数】' + $('optLen').value}`,
+      `- 成人扩展开关（TEYVAT_ADULT_EXT · 跨回合继承）：${$('optAdult').value === '开启' ? '开启（仅限成年角色且双方自愿、遵循好感阻尼与 Anti-OOC 铺垫展开亲密描写）' : '关闭（纯净全年龄冒险，私密栏保持常规礼仪着装白描）'}`,
       '- 严格遵守 IRMSUL_LOCK 与 ZERO_CONTAMINATION：唯一货币「摩拉」，严禁出现源石/龙门币/干员/罗德岛/手机/微信等串台词，正文与角色面板严禁出现 AR/世界等级/树脂/抽卡等手游数值（仅协会每日委托报酬栏可标原石×10+摩拉，保留原神原生「博士」多托雷）；临时路人用 `自然职业#地区档位` 隐形路由防撞脸（正文零露馅）。',
-      '- 请严格按新版《提瓦特冒险之证》0 空格顶格 » 紧凑短标签协议输出：»HEAD → »COT_OPEN~CLOSE（8阶段 PHASE 0~5 + 6项贴底终检）→ [GI_MAP / GI_CHAR_GROUP / GI_CHAR_PIN(方案B短名胶囊·宁缺毋滥防叠加) / GI_QUEST_PIN(6类) / GI_BOSS_PIN] & »MAP_DOCK → »QUEST → （仅交战中输出 »BOSS_BAR / »ENEMY_BAR）→ »STORY_OPEN~CLOSE（全员拆行 »D|/»DU|）→ »MAIL_OPEN~CLOSE → »BOARD_OPEN~CLOSE（V4 官方解包 6 帖黄金配比：2 坊间热议 + 4 随机委托/讨伐/请求，每帖 2~3 楼盖楼）→ »PRO_OPEN~CLOSE 与 »CHAR_OPEN~CLOSE（方案1可点击C1~C6命之座联动展厅 + 好感自动解锁 + 女性7行/男性1行私密栏）→ »MEM_OPEN~CLOSE → »ACT_OPEN~CLOSE（固定 A~F 六槽行动卡）→ »FOOT；严禁直接输出裸 HTML 标签。'
+      '- 请严格按新版《提瓦特冒险之证》0 空格顶格 » 紧凑短标签协议输出：»HEAD → »COT_OPEN~CLOSE（8阶段 PHASE 0~5 + 6项贴底终检）→ [GI_MAP / GI_CHAR_GROUP / GI_CHAR_PIN(方案B短名胶囊·宁缺毋滥防叠加) / GI_QUEST_PIN(6类) / GI_BOSS_PIN] & »MAP_DOCK → »QUEST → （仅交战中输出 »BOSS_BAR / »ENEMY_BAR）→ »STORY_OPEN~CLOSE（全员拆行 »D|/»DU|）→ »MAIL_OPEN~CLOSE → »BOARD_OPEN~CLOSE（V4 官方解包 6 帖黄金配比：2 坊间热议 + 4 随机委托/讨伐/请求，每帖 2~3 楼盖楼）→ »PRO_OPEN~CLOSE 与 »CHAR_OPEN~CLOSE（方案1可点击C1~C6命之座联动展厅 + 好感自动解锁 + 32套官服自动换肤 + 女性7行/男性1行私密栏）→ »MEM_OPEN~CLOSE（STM/LTM/LINK三表末尾各自必写 »MEM_TBL_CLOSE）→ »ACT_OPEN~CLOSE（固定 A~F 六槽行动卡）→ »FOOT；严禁直接输出裸 HTML 标签。'
     );
     const outTxt = lines.filter((x) => x !== null && x !== undefined).join('\n');
     $('promptOut').value = outTxt;

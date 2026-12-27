@@ -3652,7 +3652,7 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
   cursor: pointer !important;
   position: relative !important;
   user-select: none !important;
-  padding-right: 50px !important;
+  padding-right: 10px !important;
   transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease !important;
 }
 .custom-gi-folio details.custom-gis-eq-det > summary.custom-gis-eq-item::-webkit-details-marker { display: none !important; }
@@ -3663,19 +3663,31 @@ details.custom-gis-story.custom-bond .custom-gis-srow b::before { color: #f49eb3
 }
 .custom-gi-folio .custom-gis-eq-hint {
   position: absolute !important;
-  right: 7px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  font-size: 9.2px !important;
+  right: 5px !important;
+  top: 4px !important;
+  font-size: 8.4px !important;
   font-weight: 800 !important;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.03em !important;
   color: #f3dfb0 !important;
   background: rgba(211, 188, 142, 0.16) !important;
   border: 1px solid rgba(211, 188, 142, 0.42) !important;
   border-radius: 999px !important;
-  padding: 1.5px 6px !important;
+  padding: 0.5px 5px !important;
   line-height: 1.25 !important;
   white-space: nowrap !important;
+}
+/* 弹窗打开时自动抬升祖先层叠上下文，彻底避免顶栏/相邻面板穿透遮挡浮窗 */
+.custom-gi-folio .custom-gi-panel:has(details.custom-gis-eq-det[open]),
+.custom-gi-folio .custom-gis-screen:has(details.custom-gis-eq-det[open]),
+.custom-gi-folio .custom-gis-body:has(details.custom-gis-eq-det[open]),
+.custom-gi-folio .custom-gis-main:has(details.custom-gis-eq-det[open]),
+.custom-gi-folio .custom-gis-left:has(details.custom-gis-eq-det[open]),
+.custom-gi-folio .custom-gis-equip-pair:has(details.custom-gis-eq-det[open]) {
+  z-index: 9999 !important;
+  overflow: visible !important;
+}
+.custom-gi-folio .custom-gis-screen:has(details.custom-gis-eq-det[open]) .custom-gis-topbar {
+  z-index: 1 !important;
 }
 .custom-gi-folio details.custom-gis-eq-det > summary.custom-gis-eq-item:hover .custom-gis-eq-hint {
   background: rgba(235, 213, 166, 0.28) !important;

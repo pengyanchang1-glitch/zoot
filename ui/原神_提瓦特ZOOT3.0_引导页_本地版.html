@@ -34,7 +34,7 @@
   --cryo: #64b8e6;
   --el-glow: rgba(58, 169, 138, 0.34);
   --wm-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 2L62 32L32 62L2 32Z' fill='none' stroke='%238c6a32' stroke-opacity='0.06' stroke-width='0.9'/%3E%3Cpath d='M32 25L33.8 30.2L39 32L33.8 33.8L32 39L30.2 33.8L25 32L30.2 30.2Z' fill='%238c6a32' fill-opacity='0.06'/%3E%3Ccircle cx='32' cy='2' r='1.1' fill='%238c6a32' fill-opacity='0.085'/%3E%3C/svg%3E");
-  --sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif;
+  --sans: "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif;
   --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
   --mono: Consolas, ui-monospace, monospace;
   --hdr-h: 58px;
@@ -2197,7 +2197,7 @@ section.sec { padding-bottom: 36px; }
 
   <!-- ── PERSISTENT TEYVAT CHRONICLE FOOTER ── -->
   <footer class="gi-ftr">
-    <span class="gf-l"><i class="gi-led"></i><b>TEYVAT ZOOT 3.0</b> // 01A 暗压纸纹 × 方案1 实机命座展厅 · 1,910 正则直连</span>
+    <span class="gf-l"><i class="gi-led"></i><b>TEYVAT ZOOT 3.0</b> // 01A 暗压纸纹 × 方案1 实机命座展厅 · 2,253 正则直连</span>
     <span class="gf-r" id="giFtrAnchor">COMMISSION // 荧 (LV.5/28) → 蒙德 · 捕风的异乡人</span>
   </footer>
 
@@ -3132,7 +3132,7 @@ window.__GI_DATA__={"worldMap":{"hd":"gi_guide_hd/maps/teyvat_world.webp","w":32
 
   window.buildAvatarCss = function () {
     const url = S.avUrl || (S.avPath ? toCdnAssetUrl(S.avPath) : '');
-    if (!url) return '/* 当前为首字徽章态（自设 OC 默认由 1,910 正则自动渲染金纹字徽 .custom-gi-mono） */';
+    if (!url) return '/* 当前为首字徽章态（自设 OC 默认由 2,253 正则自动渲染金纹字徽 .custom-gi-mono） */';
     const px = 50 + S.avX, py = 50 + S.avY;
     return [
       '/* 原神 ZOOT 3.0（01A + 方案1定稿 · 已适配 SillyTavern .custom-*）· 主角圆框头像覆写 */',

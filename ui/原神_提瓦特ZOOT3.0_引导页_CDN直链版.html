@@ -2197,7 +2197,7 @@ section.sec { padding-bottom: 36px; }
 
   <!-- ── PERSISTENT TEYVAT CHRONICLE FOOTER ── -->
   <footer class="gi-ftr">
-    <span class="gf-l"><i class="gi-led"></i><b>TEYVAT ZOOT 3.0</b> // 01A 暗压纸纹 × 方案1 实机命座展厅 · 2,253 正则直连</span>
+    <span class="gf-l"><i class="gi-led"></i><b>TEYVAT ZOOT 3.0</b> // 01A 暗压纸纹 × 方案1 实机命座展厅 · 2,257 正则直连</span>
     <span class="gf-r" id="giFtrAnchor">COMMISSION // 荧 (LV.5/28) → 蒙德 · 捕风的异乡人</span>
   </footer>
 
@@ -2227,7 +2227,7 @@ window.__GI_DATA__={"worldMap":{"hd":"https://cdn.jsdelivr.net/gh/pengyanchang1-
   const CDN_ASSETS = 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/';
   const ASSET_MODE = 'cdn';
   const CON_MAP_SET = new Set(DATA.conMapCodes || []);
-  const ELEM_TO_TRAV = { anemo: 'Wind', geo: 'Rock', electro: 'Electric', dendro: 'Grass', hydro: 'Water', pyro: 'Fire', cryo: 'Wind' };
+  const ELEM_TO_TRAV = { anemo: 'Wind', geo: 'Rock', electro: 'Electric', dendro: 'Grass', hydro: 'Water', pyro: 'Fire', cryo: 'Ice' };
 
   function mapToRepoRel(p) {
     if (!p) return '';
@@ -3132,7 +3132,7 @@ window.__GI_DATA__={"worldMap":{"hd":"https://cdn.jsdelivr.net/gh/pengyanchang1-
 
   window.buildAvatarCss = function () {
     const url = S.avUrl || (S.avPath ? toCdnAssetUrl(S.avPath) : '');
-    if (!url) return '/* 当前为首字徽章态（自设 OC 默认由 2,253 正则自动渲染金纹字徽 .custom-gi-mono） */';
+    if (!url) return '/* 当前为首字徽章态（自设 OC 默认由 2,257 正则自动渲染金纹字徽 .custom-gi-mono） */';
     const px = 50 + S.avX, py = 50 + S.avY;
     return [
       '/* 原神 ZOOT 3.0（01A + 方案1定稿 · 已适配 SillyTavern .custom-*）· 主角圆框头像覆写 */',

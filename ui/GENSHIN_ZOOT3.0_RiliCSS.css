@@ -3652,7 +3652,7 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
   cursor: pointer !important;
   position: relative !important;
   user-select: none !important;
-  padding-right: 50px !important;
+  padding-right: 10px !important;
   transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease !important;
 }
 .gi-folio details.gis-eq-det > summary.gis-eq-item::-webkit-details-marker { display: none !important; }
@@ -3663,19 +3663,31 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
 }
 .gi-folio .gis-eq-hint {
   position: absolute !important;
-  right: 7px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  font-size: 9.2px !important;
+  right: 5px !important;
+  top: 4px !important;
+  font-size: 8.4px !important;
   font-weight: 800 !important;
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.03em !important;
   color: #f3dfb0 !important;
   background: rgba(211, 188, 142, 0.16) !important;
   border: 1px solid rgba(211, 188, 142, 0.42) !important;
   border-radius: 999px !important;
-  padding: 1.5px 6px !important;
+  padding: 0.5px 5px !important;
   line-height: 1.25 !important;
   white-space: nowrap !important;
+}
+/* 弹窗打开时自动抬升祖先层叠上下文，彻底避免顶栏/相邻面板穿透遮挡浮窗 */
+.gi-folio .gi-panel:has(details.gis-eq-det[open]),
+.gi-folio .gis-screen:has(details.gis-eq-det[open]),
+.gi-folio .gis-body:has(details.gis-eq-det[open]),
+.gi-folio .gis-main:has(details.gis-eq-det[open]),
+.gi-folio .gis-left:has(details.gis-eq-det[open]),
+.gi-folio .gis-equip-pair:has(details.gis-eq-det[open]) {
+  z-index: 9999 !important;
+  overflow: visible !important;
+}
+.gi-folio .gis-screen:has(details.gis-eq-det[open]) .gis-topbar {
+  z-index: 1 !important;
 }
 .gi-folio details.gis-eq-det > summary.gis-eq-item:hover .gis-eq-hint {
   background: rgba(235, 213, 166, 0.28) !important;

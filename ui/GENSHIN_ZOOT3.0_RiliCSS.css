@@ -4258,6 +4258,137 @@ details.gis-story.bond .gis-srow b::before { color: #f49eb3; }
 .gi-folio .gis-eq-modal[data-eq-kind="artifact"][data-eq-key*="影中沉凝的幻灭"]{--eq-bg:linear-gradient(135deg,#5a3615 0%,#945b20 48%,#c68630 100%);--eq-acc:#f7c552;--eq-stars:"★★★★★";--eq-type:"圣遗物套装 · 圣遗物图鉴";--eq-q:"「那是她从有着冰冷双手的友人手中取得，作为礼物的缎带之花。」";--eq-eff:"【2件套】攻击力提高18%。\A 【4件套】超导反应造成的伤害提升80%，星超导反应造成的伤害提升40%；装备者攻击受到超导或星超导反应影响的敌人时，本次攻击的暴击率提高16%。\A 【五件名录】生之花·止于荣礼的缎彩 ／ 死之羽·止于妙想成型的锋毫 ／ 时之沙·止于宏伟梦醒的时刻 ／ 空之杯·止于祝庆的喝礼 ／ 理之冠·止于阔步跌坠的灵摆";--eq-lore:"〔生之花 · 止于荣礼的缎彩〕\A 如今受雪精之中最显赫者执掌的山中之馆已少有来客，\A 而据说从前，多有尊贵的高士手执描金信函来此赴宴。\A 华发如银的少女也曾忝列其中，只不过那时她尚不是影中的法师，\A 也还未叩响隐秘的门扉，仅为一位跟随北国皇帝出席的宫廷侍者。\A 那些妖精们的谈话总是显得陈腐而无趣，更何况，少女身为人类，\A 总要受对她而言的异类们太多的眼光，于是她悄悄从宴厅中脱逃——\A \A 可惜这打造了千年的建筑内部实在是复杂，等一味向上行进的少女回过神来，\A 发现来路已被掩埋在层叠的回廊与长梯，蔽于窗外月光投射入的每一层幻景。\A 在这无人的寂静处，少女却觉得获得了久违的平静。\A 直到宴会主人，雪孃的王公的脚步出现在了她身后，\A 她才知晓，这掌握一切冰雪的女主人也早就厌腻了与会者的陈词滥调，\A 她们不再理会那场晚宴。女主人为她展示藏于馆中的画、雕塑与谜题，\A 华发的少女以那时就已如锥脱出的聪颖灵巧作出应对，直到谈话最后，\A 雪孃的王公为她展示妖精灵巧的技艺，用不融的冰塑造出一整个庭院，\A 如盐堆砌的塔，没有风却轻摇的树，白草，霜花，兔子与高大的驼鹿。\A 一切都在她们的脚下展开，像是陡然从某位眠者枕侧流泻而出的梦境。\A \A 似乎是看到少女眼中的渴望，于是雪孃的王公略带遗憾地提醒：\A 「即便是不受融化的臻冰也不过是法力的造物，终究难以长久」\A 「你所见的只是转瞬即逝的光影，刻写于我等昔日为奴的血脉」\A 「可竟是古老的仆从仍然能使得这样的戏法」\A 「而一度作主的人类再也无法复现旧时荣光」\A \A 别离时，雪孃的王公用丝绸为她作花，相较于不融的臻冰，\A 丝绸虽会褪色，可保存的时间相对来说总是更加长远一些。\A 看着雪孃用纤长的手指为她别于胸前的缎礼，少女笑道：\A 「我以为…您灵巧的只有在驱使冰雪塑造万物时操纵力量的技巧」\A 「阿克西妮娅，」雪孃王公说，「灵巧的从不是技法，从来只是心」\A 「这是友谊的证明，此后，无论何时，我都将为你的到来而欣喜」"}
 /* === GENSHIN CONSTELLATION STATIC + WEAPON & ARTIFACT ARCHIVE MODAL END === */
 
+/* === GENSHIN MODAL CLOSE FIX + ADVENTURER RANK + SPLIT STATUS ACCENTS START === */
+/* 1. 修复武器/圣遗物/尘歌壶典籍弹窗点击空白处与上方展台瞬时关闭（Chromium summary 必须为 display:block + 100vw/100vh 全屏暗幕） */
+.gi-folio:has(details.gis-eq-det[open]) {
+  z-index: 9999 !important;
+  overflow: visible !important;
+}
+.gi-folio details.gis-eq-det > summary.gis-eq-sum {
+  display: block !important;
+  list-style: none !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  border: none !important;
+}
+.gi-folio details.gis-eq-det > summary.gis-eq-sum::-webkit-details-marker { display: none !important; }
+.gi-folio details.gis-eq-det > summary.gis-eq-sum > .gis-eq-item {
+  position: relative !important;
+  user-select: none !important;
+  padding-right: 10px !important;
+  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease !important;
+}
+.gi-folio details.gis-eq-det > summary.gis-eq-sum:hover > .gis-eq-item {
+  border-color: rgba(235, 213, 166, 0.85) !important;
+  background: rgba(34, 40, 56, 0.72) !important;
+  box-shadow: 0 0 12px rgba(235, 213, 166, 0.18) !important;
+}
+.gi-folio details.gis-eq-det > summary.gis-eq-sum:hover .gis-eq-hint {
+  background: rgba(235, 213, 166, 0.28) !important;
+  border-color: #f6e2b3 !important;
+  color: #fff8e6 !important;
+}
+.gi-folio details.gis-eq-det[open] > summary::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9998 !important;
+  background: rgba(12, 16, 26, 0.68) !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+  cursor: pointer !important;
+  animation: giEqFade 0.16s ease !important;
+}
+
+/* 2. 主角状态栏「冒险等阶」翡翠鎏金徽条 + 冒险家协会顶栏联动「冒险等阶」金徽 */
+.gi-folio .gis-ar-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+  padding: 5px 10px !important;
+  border-radius: 7px !important;
+  background: linear-gradient(90deg, rgba(24, 52, 54, 0.72) 0%, rgba(30, 42, 58, 0.64) 100%) !important;
+  border: 1px solid rgba(110, 218, 174, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.gi-folio .gis-ar-lbl {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 10.2px !important;
+  font-weight: 800 !important;
+  color: #96e8c4 !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+.gi-folio .gis-ar-lbl img {
+  width: 13px !important;
+  height: 13px !important;
+  object-fit: contain !important;
+  filter: brightness(1.35) sepia(0.35) hue-rotate(96deg) saturate(1.4) !important;
+}
+.gi-folio .gis-ar-val {
+  font-size: 11.2px !important;
+  font-weight: 900 !important;
+  color: #fff3cf !important;
+  text-shadow: 0 0 8px rgba(110, 218, 174, 0.35) !important;
+  white-space: nowrap !important;
+}
+.gi-folio .gb-ar-badge {
+  color: #96e8c4 !important;
+  font-weight: 900 !important;
+  font-size: 10.8px !important;
+  letter-spacing: 0.03em !important;
+  white-space: nowrap !important;
+}
+.gi-folio .gb-ar-sep {
+  display: inline-block !important;
+  width: 1px !important;
+  height: 11px !important;
+  background: rgba(235, 213, 166, 0.42) !important;
+  margin: 0 3px !important;
+}
+
+/* 3. 拆分独立状态项精工排版：此刻心理（暖金独白条）与核心驱动力（鎏金内核条）专属点亮 */
+.gi-folio .gis-srow[data-kv="此刻心理"],
+.gi-folio .gis-srow[data-kv="内心活动"] {
+  margin: 4px 0 !important;
+  padding: 6px 10px 6px 11px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(90deg, rgba(235, 202, 126, 0.14) 0%, rgba(28, 32, 46, 0.32) 100%) !important;
+  border: 1px solid rgba(235, 202, 126, 0.28) !important;
+  border-left: 3px solid #f0c96e !important;
+}
+.gi-folio .gis-srow[data-kv="此刻心理"] b,
+.gi-folio .gis-srow[data-kv="内心活动"] b {
+  color: #f7d98e !important;
+}
+.gi-folio .gis-srow[data-kv="此刻心理"] span {
+  color: #fff5de !important;
+  font-style: italic !important;
+}
+.gi-folio .gis-srow[data-kv="核心驱动力"] {
+  margin: 3px 0 4px !important;
+  padding: 5.5px 10px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(90deg, rgba(168, 128, 62, 0.22) 0%, rgba(28, 32, 46, 0.28) 100%) !important;
+  border-left: 3px solid var(--gis-gold-hi) !important;
+}
+.gi-folio .gis-srow[data-kv="核心驱动力"] b {
+  color: #ffe3a3 !important;
+}
+/* === GENSHIN MODAL CLOSE FIX + ADVENTURER RANK + SPLIT STATUS ACCENTS END === */
+
 /* === GENSHIN RILI COMPACT CSS ASSET ATLAS START (ZERO-LOSS <=500 REGEX ENGINE) === */
 .gi-folio .gi-ava-css.gi-ava-css.gi-ava-css.gi-ava-css{background-image:var(--gi-ai,radial-gradient(circle at 35% 30%,#4a556d 0%,#272e3e 100%))!important;background-size:var(--gi-sz,cover)!important;background-position:var(--gi-pos,center top)!important;background-repeat:no-repeat!important;background-color:var(--gi-abg,#272e3e)!important;padding:0!important;box-sizing:border-box!important}
 .gi-folio .gi-ava-css{--gi-mon:inline;--gi-sz:cover;--gi-pos:center top;--gi-abg:#272e3e}

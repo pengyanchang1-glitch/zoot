@@ -2491,9 +2491,9 @@
         },
         {
           "id": "243f452f-cd57-5f22-a646-3530055209b4",
-          "scriptName": "GI30-0133 舆图底部通栏一体化实况条与闭合 »MAP_DOCK",
+          "scriptName": "GI30-0133 舆图双迷你底角标与冒险之证风物纪手札折页底栏 »MAP_DOCK",
           "findRegex": "/^»MAP_DOCK\\|([^|\\n]+)\\|([^|\\n]+)\\|([^|\\n]+)\\|([^\\n\\r]+)\\r?$/gm",
-          "replaceString": "</div><div class=\"pano-caption\"><span><b>当前坐标锚定</b> — $1</span><span style=\"color:var(--gold-hi);font-weight:900\">精准校准舆图</span></div></div><div class=\"stele-dock\"><div class=\"sd-bar-head\"><span class=\"sd-bar-title\"><i>✦</i>环境风物与近邻动向 <small>$1</small></span><div class=\"sd-bar-chips\"><span class=\"sd-chip\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/reputation.png\" alt=\"\" /><span>$3</span></span><span class=\"sd-chip\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/guild.png\" alt=\"\" /><span>$4</span></span></div></div><div class=\"sd-env\">$2</div></div></div></details>",
+          "replaceString": "</div><div class=\"pano-bot-l\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/mark_compass.png\" alt=\"\" /><span>$1</span></div><div class=\"pano-bot-r\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/mark_tower.png\" alt=\"\" /><span>$4</span></div></div><div class=\"dock-b\"><div class=\"dock-b-spine\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/compass_gold.png\" alt=\"风物纪\" /><span>风物纪</span></div><div class=\"dock-b-body\"><div class=\"dock-b-top\"><span class=\"dock-b-loc\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/mark_adventurers.png\" alt=\"\" /><span>$1</span></span><div class=\"dock-b-meta\"><span class=\"dock-b-mitem rep\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/reputation.png\" alt=\"\" /><span>$3</span></span><span class=\"dock-b-sep\"></span><span class=\"dock-b-mitem\"><img src=\"https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/icons/mark_tower.png\" alt=\"\" /><span>$4</span></span></div></div><div class=\"dock-b-quote\">$2</div></div></div></div></details>",
           "trimStrings": [],
           "placement": [
             2

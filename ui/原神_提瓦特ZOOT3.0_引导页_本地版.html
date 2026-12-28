@@ -2224,7 +2224,7 @@ window.__GI_DATA__={"worldMap":{"hd":"gi_guide_hd/maps/teyvat_world.webp","w":32
   const setSrc = (id, v) => { const el = $(id); if (el) el.src = v; };
   const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const CDN_ASSETS = 'https://cdn.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/';
+  const CDN_ASSETS = 'https://gcore.jsdelivr.net/gh/pengyanchang1-glitch/zoot@genshin/assets/';
   const ASSET_MODE = 'repo_local';
   const CON_MAP_SET = new Set(DATA.conMapCodes || []);
   const ELEM_TO_TRAV = { anemo: 'Wind', geo: 'Rock', electro: 'Electric', dendro: 'Grass', hydro: 'Water', pyro: 'Fire', cryo: 'Ice' };
@@ -2279,6 +2279,7 @@ window.__GI_DATA__={"worldMap":{"hd":"gi_guide_hd/maps/teyvat_world.webp","w":32
 
   const emb = (k, fb) => EMB[k] || (fb ? EMB[fb] : '') || BLANK_GIF;
 
+  const GI_CDN_EDGES = ['gcore.jsdelivr.net', 'testingcf.jsdelivr.net', 'fastly.jsdelivr.net', 'cdn.jsdelivr.net'];
   window.__giImgErr = function (el, fb) {
     if (!el) return;
     const rawAttr = el.getAttribute('src') || '';
@@ -2286,6 +2287,14 @@ window.__GI_DATA__={"worldMap":{"hd":"gi_guide_hd/maps/teyvat_world.webp","w":32
       el.dataset.cdnTried = '1';
       const idx = rawAttr.indexOf('gi_guide_hd/');
       el.src = toCdnAssetUrl(rawAttr.slice(idx));
+      return;
+    }
+    const curSrc = el.src || rawAttr;
+    const edgeIdx = parseInt(el.dataset.cdnEdge || '0', 10);
+    if (curSrc.indexOf('jsdelivr.net/') >= 0 && edgeIdx < GI_CDN_EDGES.length - 1) {
+      const nextEdge = GI_CDN_EDGES[edgeIdx + 1];
+      el.dataset.cdnEdge = String(edgeIdx + 1);
+      el.src = curSrc.replace(/https?:\/\/[a-z0-9.-]*jsdelivr\.net\//i, 'https://' + nextEdge + '/');
       return;
     }
     if (el.dataset.errDone) return;
